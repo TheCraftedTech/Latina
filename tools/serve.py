@@ -43,3 +43,14 @@ def launch_browser(playwright, **options):
         return playwright.chromium.launch(channel="msedge", **options)
     except Exception:
         return playwright.chromium.launch(**options)
+
+
+if __name__ == "__main__":
+    # python tools/serve.py  ->  lokaler Server mit den richtigen Dateitypen
+    print("Latina läuft unter http://127.0.0.1:8000/  (Beenden mit Strg+C)")
+    handler = functools.partial(_Handler, directory=str(ROOT))
+    with http.server.ThreadingHTTPServer(("127.0.0.1", 8000), handler) as local:
+        try:
+            local.serve_forever()
+        except KeyboardInterrupt:
+            pass
