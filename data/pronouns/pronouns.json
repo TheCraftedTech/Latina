@@ -71,5 +71,179 @@
         ]
       }
     ]
+  },
+  {
+    "id": "se",
+    "title": "se (sich) – Reflexivpronomen",
+    "groups": [
+      {
+        "label": "",
+        "columns": ["Singular", "Plural"],
+        "rows": [
+          ["–", "–"],
+          ["sui", "sui"],
+          ["sibi", "sibi"],
+          ["se", "se"],
+          ["se", "se"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ille",
+    "title": "ille, illa, illud (jener, jene, jenes)",
+    "groups": [
+      {
+        "label": "Singular",
+        "columns": ["maskulin", "feminin", "neutrum"],
+        "rows": [
+          ["ille", "illa", "illud"],
+          ["illius", "illius", "illius"],
+          ["illi", "illi", "illi"],
+          ["illum", "illam", "illud"],
+          ["illo", "illa", "illo"]
+        ]
+      },
+      {
+        "label": "Plural",
+        "columns": ["maskulin", "feminin", "neutrum"],
+        "rows": [
+          ["illi", "illae", "illa"],
+          ["illorum", "illarum", "illorum"],
+          ["illis", "illis", "illis"],
+          ["illos", "illas", "illa"],
+          ["illis", "illis", "illis"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "iste",
+    "title": "iste, ista, istud (dieser da)",
+    "groups": [
+      {
+        "label": "Singular",
+        "columns": ["maskulin", "feminin", "neutrum"],
+        "rows": [
+          ["iste", "ista", "istud"],
+          ["istius", "istius", "istius"],
+          ["isti", "isti", "isti"],
+          ["istum", "istam", "istud"],
+          ["isto", "ista", "isto"]
+        ]
+      },
+      {
+        "label": "Plural",
+        "columns": ["maskulin", "feminin", "neutrum"],
+        "rows": [
+          ["isti", "istae", "ista"],
+          ["istorum", "istarum", "istorum"],
+          ["istis", "istis", "istis"],
+          ["istos", "istas", "ista"],
+          ["istis", "istis", "istis"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ipse",
+    "title": "ipse, ipsa, ipsum (selbst)",
+    "groups": [
+      {
+        "label": "Singular",
+        "columns": ["maskulin", "feminin", "neutrum"],
+        "rows": [
+          ["ipse", "ipsa", "ipsum"],
+          ["ipsius", "ipsius", "ipsius"],
+          ["ipsi", "ipsi", "ipsi"],
+          ["ipsum", "ipsam", "ipsum"],
+          ["ipso", "ipsa", "ipso"]
+        ]
+      },
+      {
+        "label": "Plural",
+        "columns": ["maskulin", "feminin", "neutrum"],
+        "rows": [
+          ["ipsi", "ipsae", "ipsa"],
+          ["ipsorum", "ipsarum", "ipsorum"],
+          ["ipsis", "ipsis", "ipsis"],
+          ["ipsos", "ipsas", "ipsa"],
+          ["ipsis", "ipsis", "ipsis"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "idem",
+    "title": "idem, eadem, idem (derselbe)",
+    "groups": [
+      {
+        "label": "Singular",
+        "columns": ["maskulin", "feminin", "neutrum"],
+        "rows": [
+          ["idem", "eadem", "idem"],
+          ["eiusdem", "eiusdem", "eiusdem"],
+          ["eidem", "eidem", "eidem"],
+          ["eundem", "eandem", "idem"],
+          ["eodem", "eadem", "eodem"]
+        ]
+      },
+      {
+        "label": "Plural",
+        "columns": ["maskulin", "feminin", "neutrum"],
+        "rows": [
+          ["iidem", "eaedem", "eadem"],
+          ["eorundem", "earundem", "eorundem"],
+          ["iisdem", "iisdem", "iisdem"],
+          ["eosdem", "easdem", "eadem"],
+          ["iisdem", "iisdem", "iisdem"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "qui",
+    "title": "qui, quae, quod (der, die, das; welcher)",
+    "groups": [
+      {
+        "label": "Singular",
+        "columns": ["maskulin", "feminin", "neutrum"],
+        "rows": [
+          ["qui", "quae", "quod"],
+          ["cuius", "cuius", "cuius"],
+          ["cui", "cui", "cui"],
+          ["quem", "quam", "quod"],
+          ["quo", "qua", "quo"]
+        ]
+      },
+      {
+        "label": "Plural",
+        "columns": ["maskulin", "feminin", "neutrum"],
+        "rows": [
+          ["qui", "quae", "quae"],
+          ["quorum", "quarum", "quorum"],
+          ["quibus", "quibus", "quibus"],
+          ["quos", "quas", "quae"],
+          ["quibus", "quibus", "quibus"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quis",
+    "title": "quis, quid (wer, was?) – Fragepronomen",
+    "groups": [
+      {
+        "label": "",
+        "columns": ["wer?", "was?"],
+        "rows": [
+          ["quis", "quid"],
+          ["cuius", "cuius rei"],
+          ["cui", "cui rei"],
+          ["quem", "quid"],
+          ["quo", "qua re"]
+        ]
+      }
+    ]
   }
 ]

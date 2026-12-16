@@ -1,0 +1,1046 @@
+# Zusatzwortschatz: häufige Wörter aus dem Anfangsunterricht, die in der Kernliste fehlen.
+# Stichwort[ zweite Stammform]|Art (V N A ADV K P)|deutsche Bedeutung (eigene Formulierung)
+# Die zweite Stammform (Genitiv bzw. Infinitiv) entscheidet bei gleich geschriebenen Wörtern.
+# ---------- Haus und Familie ----------
+atrium|N|die Eingangshalle
+culina|N|die Küche
+cubiculum|N|das Schlafzimmer
+triclinium|N|das Speisezimmer
+tablinum|N|das Arbeitszimmer
+peristylium|N|der Säulengang
+impluvium|N|das Regenbecken
+ianua|N|die Haustür
+fenestra|N|das Fenster
+paries|N|die Wand
+tectum|N|das Dach
+lectus lecti|N|das Bett
+mensa|N|der Tisch
+sella|N|der Stuhl
+scamnum|N|die Bank
+lucerna|N|die Öllampe
+speculum|N|der Spiegel
+vasculum|N|das Gefäß
+amphora|N|die Amphore
+poculum|N|der Becher
+patina|N|die Schüssel
+focus|N|der Herd
+villa|N|das Landhaus
+insula|N|die Insel, der Wohnblock
+casa|N|die Hütte
+taberna|N|der Laden
+popina|N|die Garküche
+familia|N|die Hausgemeinschaft
+matrona|N|die vornehme Ehefrau
+maritus|N|der Ehemann
+avus|N|der Großvater
+avia|N|die Großmutter
+avunculus|N|der Onkel
+amita|N|die Tante
+nepos|N|der Enkel
+neptis|N|die Enkelin
+infans|N|das kleine Kind
+puellula|N|das kleine Mädchen
+domina|N|die Herrin
+ancilla|N|die Dienerin
+famulus|N|der Diener
+vilicus|N|der Gutsverwalter
+libertus|N|der Freigelassene
+paedagogus|N|der Erzieher
+# ---------- Schule ----------
+ludus ludi|N|die Schule, das Spiel
+magister|N|der Lehrer
+magistra|N|die Lehrerin
+discipulus|N|der Schüler
+discipula|N|die Schülerin
+tabula|N|die Tafel
+stilus|N|der Griffel
+cera|N|das Wachs
+charta|N|das Papier
+atramentum|N|die Tinte
+calamus|N|die Schreibfeder
+libellus|N|das Büchlein
+fabula|N|die Geschichte
+pensum|N|die Aufgabe
+schola|N|der Unterricht
+bibliotheca|N|die Bibliothek
+recito|V|vorlesen
+scribo|V|schreiben
+lego legere|V|lesen
+numero|V|zählen
+computo|V|berechnen
+exerceo|V|üben
+# ---------- Stadt ----------
+forum|N|der Marktplatz
+curia|N|das Rathaus, das Senatsgebäude
+basilica|N|die Markthalle
+thermae|N|die Thermen
+balneum|N|das Bad
+amphitheatrum|N|das Amphitheater
+theatrum|N|das Theater
+circus|N|die Rennbahn
+arena|N|der Kampfplatz, der Sand
+aquaeductus|N|die Wasserleitung
+fons|N|die Quelle
+porta|N|das Tor
+murus|N|die Mauer
+turris|N|der Turm
+pons|N|die Brücke
+platea|N|die breite Straße
+vicus|N|das Dorf, das Stadtviertel
+forum|N|das Forum
+templum|N|der Tempel
+ara|N|der Altar
+aedificium|N|das Gebäude
+columna|N|die Säule
+statua|N|die Statue
+rostra|N|die Rednerbühne
+carcer|N|das Gefängnis
+emporium|N|der Handelsplatz
+horreum|N|die Scheune, das Lagerhaus
+# ---------- Menschen und Berufe ----------
+civis|N|der Bürger
+incola|N|der Einwohner
+advena|N|der Fremde
+mercator|N|der Kaufmann
+agricola|N|der Bauer
+colonus|N|der Siedler, der Pächter
+nauta|N|der Seemann
+pirata|N|der Seeräuber
+poeta|N|der Dichter
+scriptor|N|der Schriftsteller
+orator|N|der Redner
+pictor|N|der Maler
+medicus|N|der Arzt
+sutor|N|der Schuster
+pistor|N|der Bäcker
+coquus|N|der Koch
+faber|N|der Handwerker
+piscator|N|der Fischer
+pastor|N|der Hirte
+venator|N|der Jäger
+auriga|N|der Wagenlenker
+gladiator|N|der Gladiator
+lanista|N|der Fechtmeister
+histrio|N|der Schauspieler
+saltatrix|N|die Tänzerin
+praedo|N|der Räuber
+latro|N|der Räuber, der Wegelagerer
+fur|N|der Dieb
+dux|N|der Anführer
+legatus|N|der Gesandte, der Legat
+centurio|N|der Zenturio
+eques|N|der Reiter, der Ritter
+pedes|N|der Fußsoldat
+sagittarius|N|der Bogenschütze
+tiro|N|der Rekrut
+veteranus|N|der Veteran
+sacerdos|N|der Priester
+augur|N|der Vogeldeuter
+vates|N|der Seher
+haruspex|N|der Opferschauer
+consul|N|der Konsul
+praetor|N|der Prätor
+tribunus|N|der Tribun
+quaestor|N|der Quästor
+aedilis|N|der Ädil
+censor|N|der Zensor
+dictator|N|der Diktator
+senator|N|der Senator
+imperator|N|der Feldherr, der Kaiser
+princeps|N|der erste Mann, der Kaiser
+tyrannus|N|der Tyrann
+regina|N|die Königin
+plebs|N|das einfache Volk
+patricius|N|der Patrizier
+# ---------- Körper ----------
+caput|N|der Kopf
+capillus|N|das Haar
+frons frontis|N|die Stirn
+oculus|N|das Auge
+auris|N|das Ohr
+nasus|N|die Nase
+os oris|N|der Mund
+lingua|N|die Zunge, die Sprache
+dens|N|der Zahn
+collum|N|der Hals
+umerus|N|die Schulter
+bracchium|N|der Arm
+manus|N|die Hand
+digitus|N|der Finger
+pectus|N|die Brust
+venter|N|der Bauch
+genu|N|das Knie
+pes|N|der Fuß
+cor|N|das Herz
+sanguis|N|das Blut
+os ossis|N|der Knochen
+cutis|N|die Haut
+barba|N|der Bart
+vulnus|N|die Wunde
+morbus|N|die Krankheit
+dolor|N|der Schmerz
+medicina|N|die Heilkunst, das Heilmittel
+valetudo|N|die Gesundheit
+# ---------- Essen und Trinken ----------
+cibus|N|die Speise
+panis|N|das Brot
+caro|N|das Fleisch
+piscis|N|der Fisch
+ovum|N|das Ei
+caseus|N|der Käse
+lac|N|die Milch
+mel|N|der Honig
+vinum|N|der Wein
+oleum|N|das Öl
+oliva|N|die Olive
+uva|N|die Traube
+pomum|N|das Obst
+malum mali|N|der Apfel
+pirum|N|die Birne
+ficus|N|die Feige
+nux|N|die Nuss
+holus|N|das Gemüse
+frumentum|N|das Getreide
+triticum|N|der Weizen
+sal|N|das Salz
+garum|N|die Fischsoße
+cena|N|das Abendessen
+prandium|N|das Mittagessen
+convivium|N|das Gastmahl
+epulae|N|das Festessen
+fames|N|der Hunger
+sitis|N|der Durst
+# ---------- Kleidung ----------
+toga|N|die Toga
+tunica|N|die Tunika
+stola|N|das Frauengewand
+pallium|N|der Mantel
+vestis|N|die Kleidung
+calceus|N|der Schuh
+solea|N|die Sandale
+cingulum|N|der Gürtel
+anulus|N|der Ring
+gemma|N|der Edelstein
+ornamentum|N|der Schmuck
+# ---------- Tiere ----------
+animal|N|das Tier
+bestia|N|das wilde Tier
+belua|N|das Ungeheuer
+equus|N|das Pferd
+equa|N|die Stute
+asinus|N|der Esel
+mulus|N|das Maultier
+bos|N|das Rind
+taurus|N|der Stier
+vacca|N|die Kuh
+vitulus|N|das Kalb
+ovis|N|das Schaf
+agnus|N|das Lamm
+capra|N|die Ziege
+porcus|N|das Schwein
+sus|N|die Sau
+canis|N|der Hund
+feles|N|die Katze
+mus|N|die Maus
+lupus|N|der Wolf
+lupa|N|die Wölfin
+ursus|N|der Bär
+leo|N|der Löwe
+tigris|N|der Tiger
+elephantus|N|der Elefant
+cervus|N|der Hirsch
+aper|N|der Eber
+lepus|N|der Hase
+vulpes|N|der Fuchs
+simia|N|der Affe
+serpens|N|die Schlange
+draco|N|der Drache
+rana|N|der Frosch
+avis|N|der Vogel
+aquila|N|der Adler
+corvus|N|der Rabe
+columba|N|die Taube
+noctua|N|die Eule
+gallus|N|der Hahn
+gallina|N|das Huhn
+anser|N|die Gans
+passer|N|der Spatz
+apis|N|die Biene
+formica|N|die Ameise
+aranea|N|die Spinne
+musca|N|die Fliege
+delphinus|N|der Delfin
+piscina|N|der Fischteich
+# ---------- Natur ----------
+natura|N|die Natur
+caelum|N|der Himmel
+sidus|N|das Gestirn
+stella|N|der Stern
+sol|N|die Sonne
+luna|N|der Mond
+nubes|N|die Wolke
+pluvia|N|der Regen
+imber|N|der Regenguss
+nix|N|der Schnee
+ventus|N|der Wind
+tempestas|N|der Sturm, das Wetter
+fulmen|N|der Blitz
+tonitrus|N|der Donner
+aer|N|die Luft
+ignis|N|das Feuer
+flamma|N|die Flamme
+fumus|N|der Rauch
+aqua|N|das Wasser
+flumen|N|der Fluss
+fluvius|N|der Strom
+rivus|N|der Bach
+lacus|N|der See
+palus paludis|N|der Sumpf
+mare|N|das Meer
+unda|N|die Welle
+litus|N|der Strand
+ripa|N|das Ufer
+portus|N|der Hafen
+mons|N|der Berg
+collis|N|der Hügel
+vallis|N|das Tal
+campus|N|das Feld
+pratum|N|die Wiese
+ager|N|der Acker
+silva|N|der Wald
+arbor|N|der Baum
+ramus|N|der Ast
+folium|N|das Blatt
+flos|N|die Blume
+herba|N|das Kraut, das Gras
+rosa|N|die Rose
+quercus|N|die Eiche
+pinus|N|die Kiefer
+saxum|N|der Fels
+lapis|N|der Stein
+harena|N|der Sand
+pulvis|N|der Staub
+lutum|N|der Schlamm
+spelunca|N|die Höhle
+antrum|N|die Grotte
+desertum|N|die Wüste
+hortus|N|der Garten
+# ---------- Zeit ----------
+tempus|N|die Zeit
+saeculum|N|das Jahrhundert, das Zeitalter
+annus|N|das Jahr
+mensis|N|der Monat
+dies|N|der Tag
+hora|N|die Stunde
+mane|ADV|am Morgen
+vesper|N|der Abend
+meridies|N|der Mittag
+ver|N|der Frühling
+aestas|N|der Sommer
+autumnus|N|der Herbst
+hiems|N|der Winter
+initium|N|der Anfang
+exitus|N|der Ausgang
+mora|N|die Verzögerung
+# ---------- Krieg ----------
+bellum|N|der Krieg
+pax|N|der Friede
+proelium|N|die Schlacht
+pugna|N|der Kampf
+victoria|N|der Sieg
+clades|N|die Niederlage
+fuga|N|die Flucht
+insidiae|N|der Hinterhalt
+exercitus|N|das Heer
+legio|N|die Legion
+cohors|N|die Kohorte
+agmen|N|der Heereszug
+acies|N|die Schlachtreihe
+castra|N|das Lager
+vallum|N|der Wall
+fossa|N|der Graben
+oppidum|N|die Stadt
+praesidium|N|der Schutz, die Besatzung
+auxilium|N|die Hilfe
+gladius|N|das Schwert
+hasta|N|die Lanze
+pilum|N|der Wurfspieß
+sagitta|N|der Pfeil
+arcus|N|der Bogen
+scutum|N|der Schild
+galea|N|der Helm
+lorica|N|der Panzer
+arma|N|die Waffen
+telum|N|das Geschoss
+tuba|N|die Trompete
+vexillum|N|die Fahne
+triumphus|N|der Triumph
+praeda|N|die Beute
+captivus|N|der Gefangene
+obses|N|die Geisel
+foedus foederis|N|das Bündnis
+# ---------- Staat und Recht ----------
+res|N|die Sache
+respublica|N|der Staat
+civitas|N|die Bürgerschaft, der Staat
+patria|N|das Vaterland
+provincia|N|die Provinz
+colonia|N|die Kolonie
+regnum|N|das Königreich
+imperium|N|der Befehl, die Herrschaft
+potestas|N|die Amtsgewalt
+auctoritas|N|das Ansehen
+senatus|N|der Senat
+comitia|N|die Volksversammlung
+suffragium|N|die Wahlstimme
+magistratus|N|das Amt, der Beamte
+lex|N|das Gesetz
+ius iuris|N|das Recht
+iudicium|N|das Gericht, das Urteil
+iudex|N|der Richter
+reus|N|der Angeklagte
+testis|N|der Zeuge
+crimen|N|der Vorwurf
+scelus|N|das Verbrechen
+poena|N|die Strafe
+exsilium|N|die Verbannung
+libertas|N|die Freiheit
+servitus|N|die Sklaverei
+tributum|N|die Abgabe
+pecunia|N|das Geld
+denarius|N|der Denar
+sestertius|N|der Sesterz
+pretium|N|der Preis
+merx|N|die Ware
+negotium|N|das Geschäft, die Aufgabe
+otium|N|die freie Zeit
+labor labor|N|die Arbeit
+officium|N|die Pflicht
+# ---------- Religion und Sage ----------
+deus|N|der Gott
+dea|N|die Göttin
+numen|N|die göttliche Macht
+sacrum|N|das Opfer, der heilige Brauch
+sacrificium|N|das Opfer
+victima|N|das Opfertier
+omen|N|das Vorzeichen
+oraculum|N|das Orakel
+auspicium|N|die Vogelschau
+votum|N|das Gelübde
+prex|N|die Bitte
+fatum|N|das Schicksal
+fortuna|N|das Glück, das Schicksal
+monstrum|N|das Ungeheuer
+heros|N|der Held
+nympha|N|die Nymphe
+musa|N|die Muse
+umbra|N|der Schatten
+inferi|N|die Unterwelt
+Iuppiter|N|Jupiter
+Iuno|N|Juno
+Minerva|N|Minerva
+Mars Martis|N|Mars
+Venus Veneris|N|Venus
+Apollo|N|Apollo
+Diana|N|Diana
+Mercurius|N|Merkur
+Neptunus|N|Neptun
+Vulcanus|N|Vulkan
+Vesta|N|Vesta
+Ceres|N|Ceres
+Bacchus|N|Bacchus
+# ---------- Gefühle und Eigenschaften (Nomen) ----------
+amor|N|die Liebe
+odium|N|der Hass
+gaudium|N|die Freude
+laetitia|N|die Fröhlichkeit
+tristitia|N|die Traurigkeit
+lacrima|N|die Träne
+risus|N|das Lachen
+timor|N|die Furcht
+metus|N|die Angst
+terror|N|der Schrecken
+pavor|N|das Entsetzen
+ira|N|der Zorn
+furor|N|die Raserei
+invidia|N|der Neid
+superbia|N|der Hochmut
+avaritia|N|die Habgier
+audacia|N|die Kühnheit
+virtus|N|die Tapferkeit, die Tugend
+constantia|N|die Standhaftigkeit
+prudentia|N|die Klugheit
+sapientia|N|die Weisheit
+stultitia|N|die Dummheit
+diligentia|N|die Sorgfalt
+industria|N|der Fleiß
+pietas|N|das Pflichtgefühl
+fides|N|die Treue
+amicitia|N|die Freundschaft
+inimicitia|N|die Feindschaft
+clementia|N|die Milde
+crudelitas|N|die Grausamkeit
+misericordia|N|das Mitleid
+spes|N|die Hoffnung
+desiderium|N|die Sehnsucht
+cupiditas|N|die Gier, das Verlangen
+voluptas|N|das Vergnügen
+pudor|N|die Scham
+gloria|N|der Ruhm
+honor|N|die Ehre
+fama|N|der Ruf, das Gerücht
+dignitas|N|die Würde
+pulchritudo|N|die Schönheit
+magnitudo|N|die Größe
+multitudo|N|die Menge
+celeritas|N|die Schnelligkeit
+inopia|N|der Mangel
+copia|N|die Menge, der Vorrat
+periculum|N|die Gefahr
+salus|N|die Rettung, das Wohl
+# ---------- Sprache und Denken ----------
+verbum|N|das Wort
+vox|N|die Stimme
+sermo|N|das Gespräch
+oratio|N|die Rede
+clamor|N|das Geschrei
+silentium|N|das Schweigen
+responsum|N|die Antwort
+nuntius|N|der Bote, die Nachricht
+epistula|N|der Brief
+consilium|N|der Rat, der Plan
+sententia|N|die Meinung, der Satz
+opinio|N|die Vermutung
+memoria|N|die Erinnerung
+ingenium|N|die Begabung
+animus|N|der Geist, der Mut
+mens|N|der Verstand
+ratio|N|die Vernunft
+somnus|N|der Schlaf
+somnium|N|der Traum
+carmen|N|das Lied, das Gedicht
+cantus|N|der Gesang
+# ---------- Dinge und Reisen ----------
+via|N|der Weg
+iter|N|die Reise
+currus|N|der Wagen
+raeda|N|der Reisewagen
+lectica|N|die Sänfte
+navis|N|das Schiff
+navicula|N|das Boot
+velum|N|das Segel
+remus|N|das Ruder
+ancora|N|der Anker
+rota|N|das Rad
+sarcina|N|das Gepäck
+saccus|N|der Sack
+cista|N|die Kiste
+clavis|N|der Schlüssel
+funis|N|das Seil
+catena|N|die Kette
+securis|N|das Beil
+aratrum|N|der Pflug
+falx|N|die Sichel
+malleus|N|der Hammer
+ferrum|N|das Eisen
+aurum|N|das Gold
+argentum|N|das Silber
+aes aeris|N|das Erz, das Geld
+lignum|N|das Holz
+marmor|N|der Marmor
+donum|N|das Geschenk
+praemium|N|die Belohnung
+# ---------- Verben ----------
+habito|V|wohnen
+ambulo|V|spazieren gehen
+curro|V|laufen, rennen
+salto|V|tanzen
+salio|V|springen
+natare nato|V|schwimmen
+nato natare|V|schwimmen
+volo volare|V|fliegen
+navigo|V|mit dem Schiff fahren
+equito|V|reiten
+saluto|V|grüßen
+valeo|V|gesund sein
+intro|V|eintreten
+exeo|V|hinausgehen
+ineo|V|hineingehen
+abeo|V|weggehen
+redeo|V|zurückgehen
+pereo|V|zugrunde gehen
+transeo|V|hinübergehen
+praetereo|V|vorbeigehen
+adeo adire|V|herangehen
+absum|V|abwesend sein
+adsum|V|da sein
+desum|V|fehlen
+praesum|V|an der Spitze stehen
+prosum|V|nützen
+intersum|V|teilnehmen
+supersum|V|übrig sein
+obsum|V|schaden
+insum|V|darin sein
+affero|V|herbeibringen
+aufero|V|wegtragen
+confero|V|zusammentragen
+defero|V|überbringen
+differo|V|aufschieben
+effero|V|hinaustragen
+infero|V|hineintragen
+offero|V|anbieten
+perfero|V|ertragen
+refero|V|zurückbringen
+malo malle|V|lieber wollen
+nolo|V|nicht wollen
+fio|V|werden, geschehen
+rideo|V|lachen
+lacrimo|V|weinen
+ploro|V|jammern
+gaudeo|V|sich freuen
+doleo|V|Schmerz empfinden
+timeo|V|fürchten
+paveo|V|sich ängstigen
+irascor|V|zornig werden
+miror|V|sich wundern
+admiror|V|bewundern
+hortor|V|ermahnen
+conor|V|versuchen
+moror|V|sich aufhalten
+precor|V|bitten
+imitor|V|nachahmen
+arbitror|V|meinen
+opinor|V|vermuten
+recordor|V|sich erinnern
+obliviscor|V|vergessen
+loquor|V|sprechen
+sequor|V|folgen
+proficiscor|V|aufbrechen
+nascor|V|geboren werden
+morior|V|sterben
+patior|V|leiden, zulassen
+egredior|V|hinausgehen
+ingredior|V|hineingehen
+progredior|V|vorrücken
+orior|V|entstehen, aufgehen
+experior|V|versuchen, erfahren
+utor|V|benutzen
+fruor|V|genießen
+fungor|V|verrichten
+potior potiri|V|sich bemächtigen
+queror|V|sich beklagen
+audeo|V|wagen
+soleo|V|gewohnt sein
+confido|V|vertrauen
+licet|V|es ist erlaubt
+oportet|V|es gehört sich
+decet|V|es ziemt sich
+placet|V|es gefällt
+coepi|V|angefangen haben
+memini|V|sich erinnern
+odi|V|hassen
+ceno|V|zu Abend essen
+edo edere|V|essen
+bibo|V|trinken
+coquo|V|kochen
+gusto|V|kosten
+dormio|V|schlafen
+vigilo|V|wachen
+excito|V|wecken
+lavo|V|waschen
+vestio|V|bekleiden
+induo|V|anziehen
+exuo|V|ausziehen
+sedeo|V|sitzen
+consido|V|sich setzen
+surgo|V|aufstehen
+iaceo|V|liegen
+sto stare|V|stehen
+porto|V|tragen
+vexo|V|quälen
+emo|V|kaufen
+vendo|V|verkaufen
+solvo|V|bezahlen, lösen
+aro|V|pflügen
+sero serere|V|säen
+meto metere|V|ernten
+pasco|V|weiden lassen
+piscor|V|fischen
+venor|V|jagen
+aedifico|V|bauen
+exstruo|V|errichten
+deleo|V|zerstören
+everto|V|umstürzen
+incendo|V|anzünden
+exstinguo|V|löschen
+seco|V|schneiden
+pingo|V|malen
+sculpo|V|meißeln
+texo|V|weben
+narro|V|erzählen
+clamo|V|rufen, schreien
+exclamo|V|ausrufen
+susurro|V|flüstern
+taceo|V|schweigen
+rogo|V|fragen, bitten
+interrogo|V|befragen
+respondeo|V|antworten
+nuntio|V|melden
+renuntio|V|berichten
+laudo|V|loben
+vitupero|V|tadeln
+accuso|V|anklagen
+excuso|V|entschuldigen
+suadeo|V|raten
+persuadeo|V|überreden, überzeugen
+moneo|V|mahnen
+admoneo|V|erinnern
+impero|V|befehlen
+pareo|V|gehorchen
+oboedio|V|gehorchen
+libero|V|befreien
+opprimo|V|unterdrücken
+oppugno|V|angreifen, bestürmen
+expugno|V|erobern
+defendo|V|verteidigen
+vulnero|V|verwunden
+neco|V|töten
+occido occidere|V|niederschlagen, töten
+fugo|V|in die Flucht schlagen
+circumdo|V|umgeben
+munio|V|befestigen
+custodio|V|bewachen
+exploro|V|erkunden
+triumpho|V|triumphieren
+regno|V|als König herrschen
+guberno|V|lenken, steuern
+administro|V|verwalten
+sacrifico|V|opfern
+immolo|V|opfern
+veneror|V|verehren
+voveo|V|geloben
+sano|V|heilen
+aegroto|V|krank sein
+convalesco|V|gesund werden
+studeo|V|sich bemühen
+cogito|V|nachdenken
+puto|V|glauben, meinen
+existimo|V|einschätzen
+dubito|V|zögern, zweifeln
+ignoro|V|nicht wissen
+nescio|V|nicht wissen
+disco discere|V|lernen
+doceo|V|lehren
+erudio|V|ausbilden
+monstro|V|zeigen
+demonstro|V|darlegen
+specto|V|anschauen
+aspicio|V|erblicken
+conspicio|V|erblicken
+audio|V|hören
+sentio|V|fühlen, merken
+olfacio|V|riechen
+tango|V|berühren
+apporto|V|herbeitragen
+asporto|V|wegtragen
+advolo|V|herbeifliegen
+accurro|V|herbeilaufen
+concurro|V|zusammenlaufen
+discurro|V|auseinanderlaufen
+effugio|V|entkommen
+convoco|V|zusammenrufen
+provoco|V|herausfordern
+invito|V|einladen
+exspecto|V|warten
+propero|V|eilen
+festino|V|sich beeilen
+cunctor|V|zögern
+# ---------- Adjektive ----------
+pulcher|A|schön
+formosus|A|wohlgestaltet
+foedus|A|hässlich
+miser|A|unglücklich
+beatus|A|glückselig
+felix|A|glücklich
+infelix|A|unselig
+laetus|A|fröhlich
+tristis|A|traurig
+maestus|A|betrübt
+iratus|A|zornig
+territus|A|erschrocken
+timidus|A|ängstlich
+fortis|A|tapfer
+ignavus|A|feige
+strenuus|A|tüchtig
+piger|A|faul
+impiger|A|fleißig
+sedulus|A|emsig
+prudens|A|klug
+sapiens|A|weise
+stultus|A|dumm
+doctus|A|gelehrt
+indoctus|A|ungebildet
+callidus|A|schlau
+superbus|A|stolz, hochmütig
+modestus|A|bescheiden
+severus|A|streng
+clemens|A|milde
+crudelis|A|grausam
+saevus|A|wild, wütend
+ferox|A|wild, trotzig
+mitis|A|sanft
+placidus|A|friedlich
+quietus|A|ruhig
+improbus|A|schlecht, unredlich
+probus|A|rechtschaffen
+honestus|A|ehrenhaft
+turpis|A|schändlich
+nobilis|A|vornehm, berühmt
+humilis|A|niedrig
+clarus|A|berühmt, hell
+praeclarus|A|hervorragend
+illustris|A|glänzend
+obscurus|A|dunkel
+ater|A|schwarz
+niger|A|schwarz glänzend
+albus|A|weiß
+candidus|A|strahlend weiß
+ruber|A|rot
+flavus|A|blond
+viridis|A|grün
+caeruleus|A|blau
+aureus|A|golden
+argenteus|A|silbern
+ferreus|A|eisern
+ligneus|A|hölzern
+altus|A|hoch, tief
+humidus|A|feucht
+siccus|A|trocken
+calidus|A|warm
+frigidus|A|kalt
+gelidus|A|eiskalt
+serenus|A|heiter
+lucidus|A|hell
+latus lata|A|breit
+angustus|A|eng
+amplus|A|weit, ansehnlich
+ingens|A|ungeheuer groß
+immensus|A|unermesslich
+exiguus|A|winzig
+tenuis|A|dünn
+crassus|A|dick
+gravis|A|schwer
+levis levis|A|leicht
+durus|A|hart
+mollis|A|weich
+asper|A|rau
+acutus|A|spitz, scharf
+rectus|A|gerade, richtig
+curvus|A|krumm
+celer|A|schnell
+velox|A|flink
+tardus|A|langsam
+validus|A|kräftig
+robustus|A|stark
+infirmus|A|schwach
+debilis|A|gebrechlich
+aeger|A|krank
+sanus|A|gesund
+vivus|A|lebendig
+mortuus|A|tot
+iuvenis|A|jung
+senex|A|alt
+vetus|A|alt
+antiquus|A|altertümlich
+pristinus|A|früher
+recens|A|frisch, neu
+dives|A|reich
+pauper|A|arm
+inops|A|mittellos
+plenus|A|voll
+vacuus|A|leer
+nudus|A|nackt
+liber libera|A|frei
+securus|A|sorglos
+tutus|A|sicher
+periculosus|A|gefährlich
+utilis|A|nützlich
+inutilis|A|nutzlos
+idoneus|A|geeignet
+necessarius|A|notwendig
+facilis|A|leicht
+difficilis|A|schwierig
+dulcis|A|süß
+amarus|A|bitter
+iucundus|A|angenehm
+molestus|A|lästig
+gratus|A|dankbar, angenehm
+ingratus|A|undankbar
+carus|A|lieb, teuer
+dilectus|A|geliebt
+fidus|A|treu
+infidus|A|treulos
+familiaris|A|vertraut
+hostilis|A|feindlich
+publicus|A|öffentlich
+privatus|A|privat
+sacer|A|heilig
+divinus|A|göttlich
+humanus|A|menschlich
+mortalis|A|sterblich
+immortalis|A|unsterblich
+Romanus|A|römisch
+Graecus|A|griechisch
+Latinus|A|lateinisch
+militaris|A|militärisch
+navalis|A|zur See gehörig
+rusticus|A|ländlich
+urbanus|A|städtisch, fein
+maritimus|A|am Meer gelegen
+extremus|A|äußerste
+medius|A|mittlere
+summus|A|oberste
+infimus|A|unterste
+primus|A|erste
+secundus|A|zweite, günstig
+tertius|A|dritte
+quartus|A|vierte
+quintus|A|fünfte
+decimus|A|zehnte
+ultimus|A|letzte
+dexter|A|rechts
+sinister|A|links
+omnis|A|jeder, ganz
+totus|A|ganz
+solus|A|allein
+cunctus|A|gesamt
+ceteri|A|die übrigen
+pauci|A|wenige
+multus|A|viel
+magnus|A|groß
+parvus|A|klein
+bonus|A|gut
+malus|A|schlecht
+acer|A|scharf, heftig
+atrox|A|schrecklich
+dirus|A|grässlich
+mirus|A|wunderbar
+mirabilis|A|erstaunlich
+notus|A|bekannt
+ignotus|A|unbekannt
+novus|A|neu
+paratus|A|bereit
+peritus|A|erfahren
+imperitus|A|unerfahren
+cupidus|A|begierig
+avidus|A|gierig
+avarus|A|geizig
+liberalis|A|großzügig
+# ---------- Adverbien, Konjunktionen, Präpositionen ----------
+saepe|ADV|oft
+semper|ADV|immer
+numquam|ADV|niemals
+interdum|ADV|manchmal
+raro|ADV|selten
+hodie|ADV|heute
+heri|ADV|gestern
+cras|ADV|morgen
+nunc|ADV|jetzt
+tunc|ADV|damals, dann
+mox|ADV|bald
+statim|ADV|sofort
+subito|ADV|plötzlich
+repente|ADV|unerwartet
+tandem|ADV|endlich
+denique|ADV|schließlich
+postremo|ADV|zuletzt
+primo|ADV|anfangs
+deinde|ADV|dann, darauf
+postea|ADV|später
+antea|ADV|vorher
+interea|ADV|inzwischen
+diu|ADV|lange
+iterum|ADV|wieder
+rursus|ADV|wiederum
+ibi|ADV|dort
+hic hic|ADV|hier
+huc|ADV|hierher
+illuc|ADV|dorthin
+procul|ADV|fern
+prope|ADV|nahe
+foris|ADV|draußen
+intus|ADV|drinnen
+cur|ADV|warum
+quando|ADV|wann
+quomodo|ADV|auf welche Weise
+quo|ADV|wohin
+unde|ADV|woher
+ubi|ADV|wo
+valde|ADV|sehr
+admodum|ADV|ganz besonders
+paene|ADV|fast
+fere|ADV|ungefähr
+vix|ADV|kaum
+solum|ADV|nur
+tantum|ADV|nur, so sehr
+etiam|ADV|auch, sogar
+quoque|ADV|auch
+praecipue|ADV|vor allem
+profecto|ADV|wirklich
+certe|ADV|gewiss
+fortasse|ADV|vielleicht
+frustra|ADV|vergeblich
+libenter|ADV|gern
+clam|ADV|heimlich
+palam|ADV|offen
+simul|ADV|zugleich
+una|ADV|zusammen
+nam|K|denn
+enim|K|nämlich
+igitur|K|also
+itaque|K|deshalb
+ergo|K|folglich
+tamen|K|trotzdem
+autem|K|aber
+sed|K|sondern, aber
+at|K|jedoch
+atque|K|und auch
+neque|K|und nicht
+aut|K|oder
+vel|K|oder auch
+quia|K|weil
+quod|K|weil, dass
+quoniam|K|da ja
+cum|K|als, weil, obwohl
+dum|K|während
+postquam|K|nachdem
+antequam|K|bevor
+ubi|K|sobald
+si|K|wenn
+nisi|K|wenn nicht
+quamquam|K|obwohl
+etsi|K|auch wenn
+ut|K|damit, dass, wie
+ne|K|damit nicht
+a|P|von
+ad|P|zu, bei
+ante|P|vor
+apud|P|bei
+circum|P|um … herum
+contra|P|gegen
+cum|P|mit
+de|P|von … herab, über
+e|P|aus
+in|P|in
+inter|P|zwischen
+ob|P|wegen
+per|P|durch
+post|P|nach
+prae|P|vor
+praeter|P|außer
+pro|P|für
+propter|P|wegen
+sine|P|ohne
+sub|P|unter
+super|P|über
+trans|P|jenseits

@@ -2,7 +2,7 @@
 // Die Liste zwischen den Markierungen schreibt tools/build_precache.py – nach jeder Änderung ausführen.
 
 /* precache:start */
-const VERSION = 'c2a473109a67';
+const VERSION = 'f608b6c77494';
 const FILES = [
   "index.html",
   "offline.html",
@@ -45,9 +45,14 @@ const FILES = [
   "js/exercises/ui/board.js",
   "js/exercises/ui/connect.js",
   "js/exercises/ui/render.js",
+  "js/games/leitner.js",
   "js/games/logic.js",
   "js/grammar/dictionary.js",
   "js/grammar/lexicon.js",
+  "js/grammar/morph/index.js",
+  "js/grammar/morph/nominal.js",
+  "js/grammar/morph/tables.js",
+  "js/grammar/morph/verb.js",
   "js/grammar/nouns.js",
   "js/grammar/tables.js",
   "js/grammar/verbs.js",
@@ -65,16 +70,21 @@ const FILES = [
   "js/views/progress.js",
   "js/views/session.js",
   "js/views/settings.js",
+  "js/views/trainer.js",
+  "js/views/words.js",
   "js/views/worksheets.js",
+  "data/adjectives/adjectives-extra.json",
   "data/adjectives/adjectives.json",
   "data/dictionary/words.json",
   "data/exercises/pdfs.json",
   "data/exercises/sentences.json",
   "data/grammar/topics.json",
   "data/nouns/declensions.json",
+  "data/nouns/nouns-extra.json",
   "data/nouns/nouns.json",
   "data/pronouns/pronouns.json",
   "data/verbs/paradigms.json",
+  "data/verbs/verbs-extra.json",
   "data/verbs/verbs.json",
   "data/vocabulary/words.json"
 ];

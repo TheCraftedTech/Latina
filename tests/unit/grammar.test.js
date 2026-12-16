@@ -8,6 +8,7 @@ import { conjugate, imperative, infinitive, germanForm, analyzeVerbForm } from '
 import { decline, declineAdjective, analyzeNounForm } from '../../js/grammar/nouns.js';
 import { buildTables, staticTable } from '../../js/grammar/tables.js';
 import { buildLexicon, searchLexicon } from '../../js/grammar/lexicon.js';
+import { conjugateVerb } from '../../js/grammar/morph/verb.js';
 
 const data = await loadTestData();
 const verb = (id) => byId(data.verbs, id);
@@ -229,20 +230,20 @@ test('das große Wörterbuch ergänzt die geprüften Wörter, ohne sie zu verdop
   assert.ok(lexicon.length > 900);
   assert.equal(find('amavit').filter((hit) => hit.entry.kind === 'Verb' && hit.analyses.length).length, 1);
   assert.equal(find('tulerunt')[0].entry.word, 'fero');
+  assert.match(find('amandum')[0].analyses.join(), /Gerundium/);
+  assert.match(find('fortiorem')[0].analyses.join(), /Komparativ/);
   assert.deepEqual(find('civium')[0].analyses, ['Genitiv Plural']);
   assert.ok(find('secutus sum').length > 0);
 });
 
-test('jede geprüfte Form stimmt mit dem großen Wörterbuch überein', async () => {
-  const dictionary = JSON.parse(await readFile(new URL('../../data/dictionary/words.json', import.meta.url), 'utf8'));
+test('die einfache Übungs-Konjugation stimmt mit der Formen-Maschine überein', () => {
   let compared = 0;
-  for (const verb of data.verbs) {
-    const head = conjugate(verb, data.paradigms, 'praesens')[0].text;
-    const other = dictionary.entries.find((e) => e.v?.inf === infinitive(verb, data.paradigms) && e.v.t.praesens?.[0] === head);
-    if (!other) continue;
+  for (const verb of data.verbs.filter((v) => v.conjugation !== 'unregelmaessig')) {
+    const first = (tense) => conjugate(verb, data.paradigms, tense)[0].text;
+    const full = conjugateVerb({ p1: first('praesens'), inf: infinitive(verb, data.paradigms), perf: first('perfekt') });
     for (const tense of ['praesens', 'imperfekt', 'perfekt']) {
       conjugate(verb, data.paradigms, tense).forEach((form, i) => {
-        assert.equal(form.text, other.v.t[tense][i], `${head} ${tense} ${i + 1}`);
+        assert.equal(full.forms[`ind.act.${tense}`][i].join(''), form.text, `${verb.id} ${tense} ${i + 1}`);
         compared += 1;
       });
     }

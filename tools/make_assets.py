@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright
 
 from serve import ROOT, launch_browser, serve
 
-RED, CREAM = "#993a31", "#fbf7ee"
+RED, CREAM = "#8e2e22", "#fbf7ee"
 
 
 def laurel() -> str:

@@ -1,19 +1,21 @@
-/* Designsystem „Rubrik“: warmes Pergament, Tinte, und Rot für das, worauf es ankommt. */
+/* Designsystem „Rubrik“: kalkweißer Putz, Tinte, pompejanisches Rot und etwas Ocker.
+   Rot steht für das, worauf es ankommt: die Kopfzeile, Endungen, die nächste Aktion. */
 :root {
-  --paper: #f3ebdd;
-  --surface: #fbf7ee;
-  --surface-sunk: #ebdfca;
-  --ink: #2f2522;
-  --ink-soft: #62544c;
-  --line: #d6c5ab;
-  --line-strong: #b29e81;
+  --paper: #f6f2ea;
+  --surface: #fffdf8;
+  --surface-sunk: #ede6d8;
+  --ink: #231c19;
+  --ink-soft: #5c514b;
+  --line: #dbd1bf;
+  --line-strong: #a6927a;
 
-  --rubrica: #993a31;
-  --rubrica-dark: #762a23;
-  --rubrica-soft: #f1ddd4;
-  --terra: #b4634a;
-  --olive: #4e6237;
-  --olive-soft: #e2e8d3;
+  --rubrica: #8e2e22;
+  --rubrica-dark: #6c2119;
+  --rubrica-soft: #f4e2da;
+  --terra: #b0603f;
+  --ochre: #c99a4b;
+  --olive: #45603c;
+  --olive-soft: #e1e8d6;
   --wrong: #a8201a;
   --wrong-soft: #f5d9d3;
 
@@ -34,9 +36,9 @@
   --space-5: 2.25rem;
   --space-6: 3.25rem;
 
-  --radius: 0.6rem;
-  --radius-small: 0.35rem;
+  --radius: 4px;
+  --radius-small: 3px;
   --touch: 3.25rem;
   --content: 72rem;
-  --shadow: 0 1px 2px rgb(47 37 34 / 0.08), 0 4px 14px rgb(47 37 34 / 0.06);
+  --shadow: 0 2px 8px rgb(35 28 25 / 0.14);
 }

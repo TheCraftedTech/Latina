@@ -1,8 +1,9 @@
 /* Kopfzeile, Navigation, Seitengerüst, Startseite */
 .site-header {
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
+  background: var(--rubrica);
+  color: #fbf0e2;
 }
+.site-header :focus-visible { outline-color: #fbf0e2; }
 .site-header-inner {
   display: flex;
   align-items: center;
@@ -21,10 +22,11 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-decoration: none;
-  color: var(--ink);
+  color: #fbf0e2;
   min-height: var(--touch);
 }
-.brand:hover { color: var(--ink); }
+.brand:hover { color: #fff; }
+.site-header .brand img { outline: 1px solid rgb(251 240 226 / 0.5); }
 
 .main-nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 2px; }
 .main-nav a {
@@ -32,13 +34,12 @@
   align-items: center;
   min-height: var(--touch);
   padding: 0 0.7rem;
-  border-radius: var(--radius-small);
-  color: var(--ink);
+  color: #fbf0e2;
   text-decoration: none;
   border-bottom: 3px solid transparent;
 }
-.main-nav a:hover { background: var(--surface-sunk); }
-.main-nav a[aria-current="page"] { border-bottom-color: var(--rubrica); color: var(--rubrica-dark); font-weight: 600; }
+.main-nav a:hover { background: var(--rubrica-dark); color: #fff; }
+.main-nav a[aria-current="page"] { border-bottom-color: var(--ochre); color: #fff; font-weight: 600; }
 
 .net-status {
   display: inline-flex;
@@ -56,7 +57,8 @@
 }
 .net-status[data-online="false"]::before { background: var(--terra); }
 
-.site-header .menu-button { display: none; }
+.site-header .menu-button { display: none; color: #fbf0e2; }
+.site-header .menu-button:hover { background: var(--rubrica-dark); }
 
 @media (max-width: 68rem) {
   .site-header .menu-button { display: inline-flex; margin-left: auto; }
@@ -66,9 +68,8 @@
 
 /* Mäanderband als einziger Schmuck der Kopfzeile */
 .meander {
-  height: 10px;
-  background: url("../assets/meander.svg") repeat-x left center / auto 10px;
-  opacity: 0.55;
+  height: 12px;
+  background: var(--rubrica-dark) url("../assets/meander.svg") repeat-x left center / auto 10px;
 }
 
 main { max-width: var(--content); margin: 0 auto; padding: var(--space-4) var(--space-3) var(--space-6); }
@@ -108,11 +109,27 @@ main:focus { outline: none; }
 .hero h1 { font-size: var(--step-4); margin-bottom: var(--space-3); }
 .hero p { font-size: var(--step-1); color: var(--ink-soft); }
 
-.overview {
+/* Verzeichnis: Spalten mit linierten Einträgen, gruppiert nach Zweck */
+.directory {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
-  gap: var(--space-3);
-  padding: 0;
-  margin: 0;
-  list-style: none;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-4) var(--space-5);
+  align-items: start;
 }
+.directory h2 { font-size: var(--step-1); margin: 0; padding-bottom: var(--space-2); border-bottom: 2px solid var(--ink); }
+.directory ul { list-style: none; margin: 0; padding: 0; }
+.directory li { border-bottom: 1px solid var(--line); }
+.directory a {
+  display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
+  min-height: var(--touch);
+  padding: var(--space-2) var(--space-1);
+  color: var(--ink);
+  text-decoration: none;
+}
+.directory a:hover { background: var(--surface); color: var(--rubrica-dark); }
+.directory strong { display: block; font-family: var(--font-display); font-size: var(--step-1); line-height: 1.25; }
+.directory span { display: block; color: var(--ink-soft); font-size: var(--step--1); line-height: 1.4; }
+.directory .numeral { flex: none; min-width: 2.4rem; font-size: var(--step-0); }
+.directory .arrow { margin-left: auto; align-self: center; color: var(--rubrica); }

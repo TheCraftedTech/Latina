@@ -48,7 +48,7 @@
   color: var(--ink);
   text-decoration: none;
 }
-.link-card:hover { border-color: var(--rubrica); color: var(--ink); box-shadow: var(--shadow); }
+.link-card:hover { border-color: var(--rubrica); color: var(--ink); }
 .link-card svg { width: 2.2rem; height: 2.2rem; color: var(--terra); margin-top: 0.15rem; }
 .link-card strong { display: block; font-family: var(--font-display); font-size: var(--step-1); }
 .link-card span { color: var(--ink-soft); }
@@ -122,7 +122,7 @@
   min-width: var(--touch);
   padding: 0.4rem 1rem;
   border: 2px solid var(--line);
-  border-radius: 2rem;
+  border-radius: var(--radius);
   background: var(--surface);
   text-decoration: none;
   color: var(--ink);
@@ -166,7 +166,7 @@ details.advanced[open] summary::before { content: "–"; }
 
 .field { display: flex; flex-direction: column; gap: var(--space-1); }
 .field > span { font-weight: 600; font-size: var(--step--1); color: var(--ink-soft); }
-select, input[type="text"], input[type="search"] {
+select, textarea, input[type="text"], input[type="search"] {
   min-height: var(--touch);
   padding: 0.4rem 0.7rem;
   border: 2px solid var(--line-strong);
@@ -202,10 +202,9 @@ table.grammar td { font-family: var(--font-display); font-size: var(--step-1); }
 table.grammar.prose td { font-family: var(--font-body); font-size: var(--step-0); }
 
 .tip {
-  border-left: 4px solid var(--rubrica);
-  background: var(--rubrica-soft);
+  border-block: 1px solid var(--ochre);
+  background: var(--surface);
   padding: var(--space-3) var(--space-4);
-  border-radius: 0 var(--radius) var(--radius) 0;
   margin: 0 0 var(--space-4);
   max-width: 56rem;
   font-family: var(--font-display);
@@ -215,8 +214,6 @@ table.grammar.prose td { font-family: var(--font-body); font-size: var(--step-0)
 .examples li { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); padding: var(--space-2) 0; border-bottom: 1px solid var(--line); max-width: 56rem; }
 .examples .latin { font-size: var(--step-1); font-weight: 700; min-width: 14rem; }
 
-.topic-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr)); gap: var(--space-2); }
-@media (max-width: 30rem) { .topic-list { grid-template-columns: 1fr; } }
 
 /* Wörterliste */
 .word-search { max-width: 32rem; margin-bottom: var(--space-2); }
@@ -289,9 +286,10 @@ a.word-row:hover { background: var(--surface); }
 .share-icon svg { width: 1.25rem; height: 1.25rem; }
 .share-toast { padding: var(--space-3) var(--space-4); }
 
-/* Übungsarten zum Aufklappen */
-.type-list { display: grid; gap: var(--space-2); margin-bottom: var(--space-4); }
-.type-list details { padding: 0 var(--space-4); }
+/* Übungsarten zum Aufklappen: linierte Liste statt Kästen */
+.type-list { margin-bottom: var(--space-4); max-width: 56rem; border-top: 2px solid var(--ink); }
+.type-list details { padding: 0 var(--space-1); border-bottom: 1px solid var(--line); }
+.type-list summary:hover strong { color: var(--rubrica); }
 .type-list summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-3); padding: var(--space-3) 0; cursor: pointer; list-style: none; }
 .type-list summary::-webkit-details-marker { display: none; }
 .type-list summary::before { content: "+"; font-weight: 700; color: var(--rubrica); width: 0.8em; }
@@ -302,3 +300,53 @@ a.word-row:hover { background: var(--surface); }
 
 .pdf-list { margin-top: var(--space-5); }
 .pdf-list svg { width: 1.1em; height: 1.1em; }
+
+/* Bereiche unter „Wörter“ */
+.tabs { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); border-bottom: 1px solid var(--line-strong); margin-bottom: var(--space-4); }
+.tabs a { display: inline-flex; align-items: center; min-height: var(--touch); color: var(--ink-soft); text-decoration: none; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.tabs a:hover { color: var(--ink); }
+.tabs a[aria-current="page"] { color: var(--rubrica-dark); border-bottom-color: var(--rubrica); font-weight: 600; }
+
+.hint { color: var(--ink-soft); }
+.word-facts { color: var(--ink-soft); font-size: var(--step-1); max-width: none; }
+.word-facts .latin { color: var(--ink); font-weight: 700; }
+.word-title { margin-top: var(--space-4); }
+.examples-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-3); max-width: none; color: var(--ink-soft); }
+.link-button { min-height: var(--touch); padding: 0 0.2rem; border: 0; background: none; color: var(--rubrica); text-decoration: underline; }
+
+/* Formentabellen: Abschnitte wählen, Tabellen nebeneinander */
+.form-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-bottom: var(--space-4); }
+.form-section h2 { font-size: var(--step-1); border-bottom: 2px solid var(--ink); padding-bottom: var(--space-1); }
+.form-tables { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); align-items: flex-start; }
+.form-tables .table-wrap { flex: 1 1 24rem; max-width: 100%; }
+.form-tables table.grammar { min-width: 0; }
+.form-tables table.grammar th, .form-tables table.grammar td { padding: 0.25rem 0.6rem; }
+.form-tables table.grammar td { font-size: var(--step-0); }
+
+/* Vokabeltrainer */
+.trainer-options { margin-bottom: var(--space-3); }
+.trainer-list { flex: 1 1 20rem; max-width: 32rem; }
+.boxes { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: 0; margin: 0 0 var(--space-4); }
+.leitner-box { min-width: 5.5rem; padding: var(--space-2) var(--space-3); text-align: center; background: var(--surface); border: 1px solid var(--line-strong); border-top-width: 6px; }
+.leitner-box strong { display: block; font-family: var(--font-display); font-size: var(--step-2); font-variant-numeric: tabular-nums; }
+.leitner-box span { color: var(--ink-soft); font-size: var(--step--1); }
+.leitner-box.done { border-top-color: var(--olive); }
+.trainer-stage { max-width: 40rem; }
+.flashcard { text-align: center; background: var(--surface); border: 2px solid var(--line-strong); outline: 1px solid var(--line); outline-offset: -0.5rem; padding: var(--space-5) var(--space-4); margin-bottom: var(--space-3); min-height: 13rem; display: flex; flex-direction: column; justify-content: center; }
+.flashcard p { max-width: none; margin: 0; }
+.card-front { font-family: var(--font-display); font-size: var(--step-3); }
+.card-back { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--line); font-size: var(--step-2); }
+.card-kind { color: var(--ink-soft); font-size: var(--step--1); }
+.card-rating { justify-content: center; }
+.trainer-count { color: var(--ink-soft); }
+.trainer-result { font-family: var(--font-display); font-size: var(--step-2); }
+
+/* Offline-Speicher auf der Hilfeseite */
+.switch { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--touch); cursor: pointer; font-weight: 600; }
+.switch input { appearance: none; margin: 0; width: 3.4rem; height: 1.9rem; border-radius: 1rem; background: var(--line-strong); position: relative; cursor: pointer; }
+.switch input::after { content: ""; position: absolute; top: 0.2rem; left: 0.2rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: #fff; transition: transform 0.15s; }
+.switch input:checked { background: var(--olive); }
+.switch input:checked::after { transform: translateX(1.5rem); }
+.offline-facts { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-1) var(--space-4); margin: 0 0 var(--space-3); }
+.offline-facts dt { color: var(--ink-soft); }
+.offline-facts dd { margin: 0; }

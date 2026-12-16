@@ -6,13 +6,22 @@ import { conjugate, germanForm } from '../grammar/verbs.js';
 
 const SEGMENT_NAMES = { stem: 'Stamm', vowel: 'Vokal', sign: 'Zeitzeichen', ending: 'Endung' };
 
-const AREAS = [
-  ['grammatik', 'grammar', 'Grammatik', 'Erklärungen, Tabellen und Merksätze'],
-  ['uebungen', 'exercise', 'Übungen', 'Sieben Übungsarten zum direkten Loslegen'],
-  ['spiele', 'games', 'Lernspiele', 'Tauziehen, Paare finden, Formenwürfel'],
-  ['unterricht', 'classroom', 'Unterricht', 'Gemeinsam an der Tafel üben'],
-  ['arbeitsblaetter', 'worksheet', 'Arbeitsblätter', 'Drucken oder als PDF speichern'],
-  ['fortschritt', 'progress', 'Fortschritt', 'Was auf diesem Gerät schon geübt wurde']
+const DIRECTORY = [
+  ['Im Unterricht', [
+    ['unterricht', 'Unterricht', 'Thema wählen und gemeinsam an der Tafel üben'],
+    ['arbeitsblaetter', 'Arbeitsblätter', 'Drucken oder als PDF speichern']
+  ]],
+  ['Selbst üben', [
+    ['uebungen', 'Übungen', 'Sieben Übungsarten'],
+    ['woerter/trainer', 'Vokabeltrainer', 'Karteikasten mit über 1500 Wörtern'],
+    ['spiele', 'Lernspiele', 'Tauziehen, Paare finden, Formenwürfel'],
+    ['fortschritt', 'Fortschritt', 'Was auf diesem Gerät schon geübt wurde']
+  ]],
+  ['Nachschlagen', [
+    ['grammatik', 'Grammatik', 'Erklärungen und Tabellen in zwölf Kapiteln'],
+    ['woerter', 'Wörter', 'Jede Form bestimmen, jedes Wort beugen'],
+    ['grammatik/merksaetze', 'Merksprüche', 'Reime und Eselsbrücken']
+  ]]
 ];
 
 /** Zerlegt eine Verbform in ihre Bausteine; Person und Zeit sind umschaltbar. */
@@ -90,13 +99,20 @@ export function render({ data }) {
       anatomy(data)
     ),
     h(
-      'ul',
-      { class: 'overview' },
-      AREAS.map(([route, iconName, title, text]) =>
+      'nav',
+      { class: 'directory', 'aria-label': 'Alle Bereiche' },
+      DIRECTORY.map(([title, links]) =>
         h(
-          'li',
+          'div',
           {},
-          h('a', { class: 'link-card', href: `#/${route}` }, icon(iconName), h('div', {}, h('strong', {}, title), h('span', {}, text)))
+          h('h2', {}, title),
+          h(
+            'ul',
+            {},
+            links.map(([route, name, text]) =>
+              h('li', {}, h('a', { href: `#/${route}` }, h('div', {}, h('strong', {}, name), h('span', {}, text))))
+            )
+          )
         )
       )
     )

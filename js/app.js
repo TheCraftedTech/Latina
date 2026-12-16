@@ -12,11 +12,13 @@ import * as games from './views/games.js';
 import * as worksheets from './views/worksheets.js';
 import * as progress from './views/progress.js';
 import * as help from './views/help.js';
+import * as words from './views/words.js';
 
 const ROUTES = {
   '': [home, 'Latein-Grammatik für den Unterricht'],
   grammatik: [grammar, 'Grammatik'],
   uebungen: [exercises, 'Übungen'],
+  woerter: [words, 'Wörter'],
   unterricht: [classroom, 'Unterricht'],
   uebung: [session, 'Übung'],
   spiele: [games, 'Lernspiele'],

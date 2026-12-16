@@ -9,9 +9,8 @@ Quellen:
 Aufruf:
     python tools/import_vocabulary.py <core.csv> <zwischenordner> [--report]
 
-Grundsatz: Es werden keine Formen gebildet. Jede Tabelle stammt aus der Quelle. Einzige
-Ausnahme sind die zusammengesetzten Formen der Deponentien (hortatus sum), die aus dem
-Partizip und den Formen von „sum“ aus derselben Quelle zusammengesetzt werden.
+Grundsatz: Gespeichert werden nur die Stammformen aus der Quelle. Die Formen bildet die App
+(js/grammar/morph). tools/verify_morphology.mjs vergleicht jede gebildete Form mit der Quelle.
 """
 import collections
 import csv
@@ -27,27 +26,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MEANINGS = ROOT / "tools" / "vocab" / "meanings.txt"
+EXTRA = ROOT / "tools" / "vocab" / "extra-words.txt"
+EXTRA_CLASSES = {"V": "Verb", "N": "Noun", "A": "Adjective", "ADV": "Adverb", "K": "Conjunction", "P": "Preposition"}
 TARGET = ROOT / "data" / "dictionary" / "words.json"
 PAGES = "https://kaikki.org/dictionary/Latin/meaning"
 
-CASES = ["nominative", "genitive", "dative", "accusative", "ablative"]
-NUMBERS = {"sg": "singular", "pl": "plural"}
 GENDER_TAGS = ["masculine", "feminine", "neuter"]
-PERSONS = [(p, n) for n in ("singular", "plural") for p in ("first-person", "second-person", "third-person")]
-# Zeit -> (Zeit-Kennzeichen der Quelle, Kennzeichen, die nicht dabei sein dürfen)
-TENSES = {
-    "praesens": ({"present"}, {"perfect", "future"}),
-    "imperfekt": ({"imperfect"}, set()),
-    "perfekt": ({"perfect"}, {"future"}),
-    "futur": ({"future"}, {"perfect"}),
-    "plusquamperfekt": ({"pluperfect"}, set()),
-    "futur2": ({"future", "perfect"}, set()),
-}
-# Hilfsverb der zusammengesetzten Formen: Zeit des Deponens -> Zeit von „sum“.
-AUXILIARY_TENSE = {"perfekt": "praesens", "plusquamperfekt": "imperfekt", "futur2": "futur"}
-
 # Diese Pronomen hat die App schon als eigene, geprüfte Tabellen.
-OWN_PRONOUNS = {"ego": "personal", "tu": "personal", "nos": "personal", "vos": "personal", "hic": "hic", "is": "is-ea-id"}
+OWN_PRONOUNS = {
+    "ego": "personal", "tu": "personal", "nos": "personal", "vos": "personal", "hic": "hic", "is": "is-ea-id",
+    "ille": "ille", "iste": "iste", "ipse": "ipse", "idem": "idem", "qui": "qui", "quis": "quis", "sui": "se",
+}
+# Diese Pronomen werden wie Adjektive dekliniert.
+POSSESSIVES = {"meus", "tuus", "suus", "noster", "vester", "quantus", "tantus"}
 
 WORD_CLASSES = {
     "Adverb": "Adverb", "Conjunction": "Konjunktion / Subjunktion", "Preposition": "Präposition",
@@ -82,7 +73,7 @@ def macrons(text):
 
 def page(word, cache):
     """Alle Einträge einer Wortseite; leere Liste, wenn es die Seite nicht gibt."""
-    if not re.fullmatch(r"[a-z]+", word):
+    if not re.fullmatch(r"[A-Za-z]+", word):
         return []
     target = cache / f"{word}.jsonl"
     if not target.exists():
@@ -115,72 +106,75 @@ def first(forms, required, forbidden=frozenset()):
     return ""
 
 
-# ---------- Tabellen ----------
+# ---------- Stammformen ----------
 
-def noun_table(forms):
-    return {
-        short: [first(forms, {case, number}) for case in CASES] for short, number in NUMBERS.items()
-    }
-
-
-def gender_table(forms):
-    def cell(case, number, gender):
-        others = set(GENDER_TAGS) - {gender}
-        for text, tags in forms:
-            if case in tags and number in tags and (gender in tags or not tags & others):
-                return "" if text == "-" else unmarked(text)
-        return ""
-
-    return {
-        short: [[cell(case, number, gender) for gender in GENDER_TAGS] for case in CASES]
-        for short, number in NUMBERS.items()
-    }
+def head_forms(entry):
+    """Formen der Kopfzeile (ohne die Tabellen): Stammformen, Genitiv, Geschlecht."""
+    return [(f["form"], set(f.get("tags") or [])) for f in entry.get("forms") or [] if not f.get("source")]
 
 
-def verb_table(forms, sum_tables, participle=None):
-    tenses = {}
-    for tense, (wanted, unwanted) in TENSES.items():
-        base = wanted | {"indicative"}
-        banned = unwanted | {"passive", "subjunctive"}
-        cells = [first(forms, base | {person, number}, banned) for person, number in PERSONS]
-        # Deponentien und Semideponentien: immer zusammengesetzt, sonst stünde „ausi“ da.
-        if participle and tense in AUXILIARY_TENSE:
-            cells = composite(participle, sum_tables[AUXILIARY_TENSE[tense]])
-        if any(cells):
-            tenses[tense] = cells
-    result = {"t": tenses}
-    infinitive = first(forms, {"infinitive", "present"}, {"passive", "future", "perfect"})
-    if infinitive:
-        result["inf"] = infinitive
-    imperative = [
-        first(forms, {"imperative", "present", "second-person", number}, {"passive", "future"})
-        for number in ("singular", "plural")
-    ]
-    if all(imperative):
-        result["imp"] = imperative
+def head_form(entry, required, forbidden=frozenset()):
+    for text, tags in head_forms(entry):
+        if required <= tags and not forbidden & tags and text != "-":
+            return unmarked(text)
+    return ""
+
+
+def has_cell(forms, required, forbidden=frozenset()):
+    return any(required <= tags and not forbidden & tags and text != "-" for text, tags in forms)
+
+
+def verb_parts(entry, forms):
+    lemma = unmarked(canonical(entry))
+    present = first(forms, {"indicative", "present", "active", "first-person", "singular"}, {"perfect", "future", "subjunctive"})
+    infinitive = head_form(entry, {"infinitive", "present"}, {"alternative"}) or first(forms, {"infinitive", "present"}, {"perfect", "future"})
+    perfect = head_form(entry, {"perfect"}, {"infinitive", "participle", "alternative"})
+    supine = head_form(entry, {"supine"})
+    result = {"pp": [lemma if present in ("", "-") else present, infinitive, perfect, supine]}
+    # moriturus, iuvaturus: das Partizip Futur folgt nicht immer dem Supinum.
+    future = head_form(entry, {"future", "participle"}, {"passive"}) or first(
+        forms, {"future", "participle", "active"}, {"passive", "infinitive", "perfect"}
+    )
+    if future.endswith("urus") and future[: -len("urus")] != supine[: -len("um")]:
+        result["fs"] = future[: -len("urus")]
+    # Kein persönliches Passiv: in der 1. Person steht nirgends eine Form.
+    if not has_cell(forms, {"passive", "indicative", "present", "first-person", "singular"}):
+        result["np"] = 1
     return result
 
 
-def deponent_participle(entry, partial):
-    """Partizip aus den Stammformen der Quelle, passend zur Kurzangabe der Kernliste.
+def noun_parts(entry, lemma):
+    nom = unmarked(canonical(entry))
+    genitive = head_form(entry, {"genitive"}, {"alternative"})
+    tags = next((t for _, t in head_forms(entry) if "canonical" in t), set())
+    gender = "".join(g[0] + "." for g in GENDER_TAGS if g in tags)
+    if not genitive:
+        forms = table_forms(entry)
+        genitive = first(forms, {"genitive", "singular"}) or first(forms, {"genitive", "plural"})
+    result = {"pp": [nom, genitive]}
+    if gender:
+        result["gender"] = gender[:2]
+    else:
+        expansion = (entry.get("head_templates") or [{}])[0].get("expansion", "")
+        match = re.match(r"\S+\s+([mfn])\b", expansion)
+        if match:
+            result["gender"] = match.group(1) + "."
+    if not has_cell(table_forms(entry), {"singular"}):
+        result["pl"] = 1
+    return result
 
-    Die Quelle nennt oft auch alte Nebenformen (sequutus, gnatus) – daher der Abgleich.
-    """
-    found = [
-        unmarked(f["form"])[: -len(" sum")]
-        for f in entry.get("forms") or []
-        if "perfect" in (f.get("tags") or []) and f["form"].endswith(" sum") and "+" not in f["form"]
-    ]
-    matching = [p for p in found if ends_like(p, partial)]
-    return (matching or found or [None])[0]
 
-
-def composite(participle, auxiliary):
-    """hortatus + „sum“ -> hortatus sum, …, hortati sumus, …"""
-    if not participle or not participle.endswith("us"):
-        return [""] * 6
-    plural = participle[:-2] + "i"
-    return [f"{participle if i < 3 else plural} {auxiliary[i]}" for i in range(6)]
+def adjective_parts(entry):
+    forms = table_forms(entry)
+    nom = unmarked(canonical(entry))
+    feminine = head_form(entry, {"feminine"}, {"alternative", "comparative", "superlative"})
+    neuter = head_form(entry, {"neuter"}, {"alternative", "comparative", "superlative"})
+    if feminine and neuter:
+        return {"pp": [nom, feminine, neuter]}
+    genitive = head_form(entry, {"genitive"}, {"alternative"}) or first(forms, {"genitive", "singular"})
+    if neuter:
+        return {"pp": [nom, neuter]}
+    return {"pp": [nom, genitive]} if genitive else None
 
 
 # ---------- Den richtigen Eintrag wählen ----------
@@ -213,7 +207,8 @@ def choose(entries, family, parts):
         # Adjektive wie „aptus“ führt die Quelle teils als Partizip (Verbform mit Deklination).
         templates = {t.get("name") for t in entry.get("inflection_templates") or []}
         participle = family == "Adjective" and "la-adecl" in templates
-        if entry.get("pos") not in SOURCE_CLASSES[family] and not participle:
+        proper = parts[0][:1].isupper() and entry.get("pos") == "name"
+        if entry.get("pos") not in SOURCE_CLASSES[family] and not participle and not proper:
             continue
         forms = table_forms(entry)
         if not forms:
@@ -249,6 +244,31 @@ def load_meanings(rows):
     return meanings
 
 
+def load_extra():
+    """Zusatzwörter: Stichwort[ zweite Stammform]|Art|Bedeutung."""
+    rows = []
+    for line in EXTRA.read_text(encoding="utf-8").splitlines():
+        if line and not line.startswith("#"):
+            head, kind, german = line.split("|")
+            rows.append((head.split(), EXTRA_CLASSES[kind], german))
+    return rows
+
+
+def attach_parts(entry, family, found):
+    forms = table_forms(found)
+    if family == "Verb":
+        entry.update(verb_parts(found, forms))
+    elif family == "Noun":
+        listed = re.search(r"\b([mfn]\.)", entry["la"] or "")
+        entry.update(noun_parts(found, entry["id"]))
+        if listed:
+            entry["gender"] = listed.group(1)
+    elif family == "Adjective" or entry["id"] in POSSESSIVES:
+        parts = adjective_parts(found)
+        if parts:
+            entry.update(parts)
+
+
 def main():
     csv_path, cache = sys.argv[1], Path(sys.argv[2])
     cache.mkdir(parents=True, exist_ok=True)
@@ -256,77 +276,72 @@ def main():
         rows = list(csv.DictReader(handle))
     meanings = load_meanings(rows)
 
-    sum_entry = choose(page("sum", cache), "Verb", ["sum", "esse"])
-    sum_tables = verb_table(table_forms(sum_entry), None)["t"]
-
     problems = collections.defaultdict(list)
-    entries, seen = [], collections.Counter()
+    entries, seen, known, reference = [], collections.Counter(), set(), {}
+
+    def add(head, family, german, parts, label, rank):
+        seen[head] += 1
+        entry = {"id": head if seen[head] == 1 else f"{head}-{seen[head]}", "la": label, "de": german, "k": WORD_CLASSES[family]}
+        if rank:
+            entry["r"] = rank
+        if family in ("Pronoun", "Adjective") and head in OWN_PRONOUNS:
+            entry["pron"] = OWN_PRONOUNS[head]
+        elif family in SOURCE_CLASSES:
+            word = unmarked(parts[0]).strip("-,")
+            found = choose(page(word if word[:1].isupper() else head, cache), family, parts)
+            if not found:
+                if not rank:
+                    seen[head] -= 1
+                    problems["nicht gefunden"].append(f"{head} ({family})")
+                    return
+                problems[f"{family} ohne Tabelle"].append(label)
+            else:
+                attach_parts(entry, family, found)
+                reference[entry["id"]] = table_forms(found)
+        known.add((head, family))
+        entries.append(entry)
+        if len(entries) % 200 == 0:
+            print(len(entries), flush=True)
+
     for number, row in enumerate(rows):
         parts = headword_parts(row["Headword"])
         family = row["Part of Speech"].split(":")[0]
         head = plain(parts[0]).strip("-,")
-        seen[head] += 1
-        entry = {
-            "id": head if seen[head] == 1 else f"{head}-{seen[head]}",
-            "la": unmarked(row["Headword"].strip().rstrip(":")),
-            "de": meanings[number],
-            "k": WORD_CLASSES[family],
-        }
-        entries.append(entry)
+        rank = int(row["Frequency Rank"] or 0)
+        add(head, family, meanings[number], parts, unmarked(row["Headword"].strip().rstrip(":")), rank)
 
-        if family == "Pronoun" and head in OWN_PRONOUNS:
-            entry["pron"] = OWN_PRONOUNS[head]
+    for parts, family, german in load_extra():
+        head = plain(parts[0])
+        if (head, family) in known:
+            problems["schon in der Kernliste"].append(head)
             continue
-        if family not in SOURCE_CLASSES:
-            continue
-        found = choose(page(head, cache), family, parts)
-        if not found:
-            problems[f"{family} ohne Tabelle"].append(row["Headword"])
-            continue
-        forms = table_forms(found)
-        if family == "Verb":
-            participle = None
-            if parts[-1] == "sum" and head != "sum":
-                participle = deponent_participle(found, parts[-2])
-            entry["v"] = verb_table(forms, sum_tables, participle)
-        elif family == "Noun":
-            entry["t"] = noun_table(forms)
-            gender = next((p for p in parts if p in ("m.", "f.", "n.", "m./f.", "f./m.")), None)
-            if gender:
-                entry["gender"] = gender
-        else:
-            table = gender_table(forms)
-            # „nemo“ hat keine drei Genera, nur eine Form je Fall.
-            if head != "nemo" and any(any(cells) for rows_ in table.values() for cells in rows_):
-                entry["g"] = table
-            else:
-                entry["t"] = noun_table(forms)
-        if (number + 1) % 100 == 0:
-            print(f"{number + 1}/{len(rows)}", flush=True)
+        add(head, family, german, parts, None, 0)
 
     data = {
         "source": {
-            "words": "Dickinson College Commentaries, Latin Core Vocabulary (CC BY-SA)",
-            "forms": "Englisches Wiktionary (CC BY-SA 4.0), ausgelesen mit wiktextract / kaikki.org",
+            "words": "Dickinson College Commentaries, Latin Core Vocabulary (CC BY-SA); Zusatzwörter eigene Auswahl",
+            "forms": "Stammformen aus dem englischen Wiktionary (CC BY-SA 4.0), ausgelesen mit wiktextract / kaikki.org",
             "meanings": "Eigene Kurzbedeutungen für Latina",
             "license": "CC BY-SA 4.0",
         },
-        "entries": entries,
+        "entries": [e for e in entries if e["la"] is not None or "pp" in e or e["k"] not in ("Verb", "Nomen", "Adjektiv")],
     }
-    TARGET.parent.mkdir(parents=True, exist_ok=True)
-    TARGET.write_text(
-        json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace('},{"id"', '},\n{"id"') + "\n",
-        encoding="utf-8",
-        newline="\n",
-    )
+    for e in data["entries"]:
+        if e["la"] is None:
+            parts = [p for p in e.get("pp", [e["id"].split("-")[0]]) if p]
+            e["la"] = ", ".join(parts) + (f" {e['gender']}" if "gender" in e else "")
+    TARGET.write_text(dump(data), encoding="utf-8", newline="\n")
+    (cache / "reference.json").write_text(json.dumps(reference, ensure_ascii=False, default=sorted), encoding="utf-8")
 
-    with_table = sum(1 for e in entries if any(k in e for k in ("v", "t", "g", "pron")))
-    print(f"{len(entries)} Wörter, davon {with_table} mit Formen -> {TARGET.name}")
+    print(f"{len(data['entries'])} Wörter, {sum('pp' in e for e in data['entries'])} mit Stammformen -> {TARGET.name}")
     for title, items in problems.items():
         print(f"{title}: {len(items)}")
         if "--report" in sys.argv:
-            for item in items:
-                print("   ", item)
+            print("   ", ", ".join(items))
+
+
+def dump(data):
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace('},{"id"', '},\n{"id"') + "\n"
 
 
 if __name__ == "__main__":

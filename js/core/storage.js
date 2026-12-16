@@ -7,7 +7,9 @@ export const DEFAULT_SETTINGS = {
   autoAdvance: false,
   largeText: false,
   tenses: ['praesens'],
-  declensions: ['a', 'o', 'kons']
+  declensions: ['a', 'o', 'kons'],
+  // 'basis' = geprüfter Grundwortschatz, 'gross' = dazu die Wörter aus dem großen Wörterbuch.
+  wordset: 'basis'
 };
 
 const emptyState = () => ({
@@ -16,7 +18,8 @@ const emptyState = () => ({
   totals: { answered: 0, correct: 0, sessions: 0 },
   topics: {},
   read: [],
-  history: []
+  history: [],
+  cards: {}
 });
 
 function parseState(raw) {
@@ -31,7 +34,8 @@ function parseState(raw) {
       totals: { ...state.totals, ...saved.totals },
       topics: saved.topics ?? {},
       read: Array.isArray(saved.read) ? saved.read : [],
-      history: Array.isArray(saved.history) ? saved.history : []
+      history: Array.isArray(saved.history) ? saved.history : [],
+      cards: saved.cards ?? {}
     };
   } catch {
     return state;
@@ -81,6 +85,14 @@ export function createStore(storage) {
       topicStats(topic).sessions += 1;
       state.history.unshift({ date: now.toISOString(), topic, type, total, correct });
       state.history.length = Math.min(state.history.length, HISTORY_LIMIT);
+      save();
+    },
+    /** Karteikasten des Vokabeltrainers: { wortId: { box, due } }. */
+    get cards() {
+      return state.cards;
+    },
+    saveCard(id, card) {
+      state.cards[id] = card;
       save();
     },
     markRead(topicId) {
