@@ -1,5 +1,6 @@
 // Unterricht: Thema, Übungsart, Anzahl – Start. Alles vorausgewählt.
-import { h, clear, chipGroup, pageHead } from '../ui/dom.js';
+import { h, clear, chipGroup } from '../ui/dom.js';
+import { pageHead } from '../ui/page.js';
 import { icon } from '../ui/icons.js';
 import { TOPICS, TYPES, MIXED, COUNTS, defaultCount, typeName, topicName } from '../exercises/catalog.js';
 import { resolveSelection } from '../exercises/session.js';

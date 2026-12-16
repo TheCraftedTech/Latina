@@ -1,5 +1,6 @@
 // Lokale Statistik: Kennzahlen, Themen, letzte Runden.
-import { h, clear, pageHead } from '../ui/dom.js';
+import { h, clear } from '../ui/dom.js';
+import { pageHead } from '../ui/page.js';
 import { topicName, typeName, TOPICS } from '../exercises/catalog.js';
 
 const percent = (part, whole) => (whole ? Math.round((part / whole) * 100) : 0);

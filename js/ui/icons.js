@@ -19,7 +19,8 @@ const PATHS = {
   cards: 'M4 7h10v13H4zM8 4h12v13h-3',
   rope: 'M2 12h20M6 8l-4 4 4 4M18 8l4 4-4 4M12 8v8',
   download: 'M12 3v12M7 10l5 5 5-5M5 21h14',
-  share: 'M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2'
+  share: 'M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2',
+  copy: 'M9 9h11v11H9zM5 15H4V4h11v1'
 };
 
 const NS = 'http://www.w3.org/2000/svg';

@@ -3,8 +3,6 @@ import { loadData } from './core/data.js';
 import { createStore } from './core/storage.js';
 import { initOffline } from './core/offline.js';
 import { h, clear } from './ui/dom.js';
-import { icon } from './ui/icons.js';
-import { openShareDialog } from './ui/share.js';
 import * as home from './views/home.js';
 import * as grammar from './views/grammar.js';
 import * as exercises from './views/exercises.js';
@@ -116,9 +114,6 @@ async function start() {
   }
 
   menuButton.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-  const shareButton = document.getElementById('share-button');
-  shareButton.prepend(icon('share'));
-  shareButton.addEventListener('click', openShareDialog);
   nav.addEventListener('click', (event) => {
     if (event.target.closest('a')) setMenu(false);
   });

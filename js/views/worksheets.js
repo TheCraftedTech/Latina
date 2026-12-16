@@ -1,5 +1,6 @@
 // Arbeitsblätter zusammenstellen, Vorschau ansehen, drucken oder als PDF speichern.
-import { h, clear, chipGroup, pageHead } from '../ui/dom.js';
+import { h, clear, chipGroup } from '../ui/dom.js';
+import { pageHead } from '../ui/page.js';
 import { icon } from '../ui/icons.js';
 import { byId } from '../core/data.js';
 import { TOPICS, TYPES, topicById, topicName } from '../exercises/catalog.js';
@@ -196,19 +197,14 @@ export function render({ data, store }, { query }) {
     ),
     sheet,
     h(
-      'section',
-      { class: 'section no-print', style: 'margin-top: var(--space-5)' },
-      h('h2', {}, 'Fertige PDF-Blätter'),
-      h('p', {}, 'Liegen im Projekt und funktionieren auch ohne Internet.'),
+      'details',
+      { class: 'advanced pdf-list no-print' },
+      h('summary', {}, `Fertige PDF-Blätter (${data.pdfs.length})`),
       h(
-        'ul',
-        { class: 'overview' },
+        'div',
+        { class: 'chips' },
         data.pdfs.map((pdf) =>
-          h(
-            'li',
-            {},
-            h('a', { class: 'link-card', href: `assets/pdf/${pdf.file}`, download: pdf.file }, icon('download'), h('div', {}, h('strong', {}, pdf.title), h('span', {}, 'PDF herunterladen')))
-          )
+          h('a', { class: 'chip', href: `assets/pdf/${pdf.file}`, download: pdf.file }, icon('download'), pdf.title)
         )
       )
     )

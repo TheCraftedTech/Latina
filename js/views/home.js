@@ -1,7 +1,8 @@
 import { h, clear, chipGroup } from '../ui/dom.js';
+import { shareActions } from '../ui/page.js';
 import { icon } from '../ui/icons.js';
 import { byId } from '../core/data.js';
-import { conjugate, germanForm, infinitive } from '../grammar/verbs.js';
+import { conjugate, germanForm } from '../grammar/verbs.js';
 
 const SEGMENT_NAMES = { stem: 'Stamm', vowel: 'Vokal', sign: 'Zeitzeichen', ending: 'Endung' };
 
@@ -16,11 +17,11 @@ const AREAS = [
 
 /** Zerlegt eine Verbform in ihre Bausteine; Person und Zeit sind umschaltbar. */
 function anatomy(data) {
-  const state = { verb: 'amare', tense: 'imperfekt', person: 3 };
+  const state = { tense: 'imperfekt', person: 3 };
   const output = h('div', { 'aria-live': 'polite' });
 
   const update = () => {
-    const verb = byId(data.verbs, state.verb);
+    const verb = byId(data.verbs, 'amare');
     const form = conjugate(verb, data.paradigms, state.tense)[state.person];
     clear(
       output,
@@ -59,11 +60,9 @@ function anatomy(data) {
     { class: 'tabula anatomy' },
     output,
     persons,
-    h('div', { class: 'button-row', style: 'margin-top: var(--space-3); justify-content: space-between' },
-      group('verb', 'Verb', ['amare', 'monere', 'regere', 'audire'].map((id) => ({
-        value: id,
-        label: infinitive(byId(data.verbs, id), data.paradigms)
-      }))),
+    h(
+      'div',
+      { class: 'anatomy-tense' },
       group('tense', 'Zeit', data.paradigms.tenses.map((t) => ({ value: t.id, label: t.name })))
     )
   );
@@ -85,7 +84,7 @@ export function render({ data }) {
           'div',
           { class: 'button-row' },
           h('a', { class: 'button primary big', href: '#/unterricht' }, icon('play'), 'Übung starten'),
-          h('a', { class: 'button big', href: '#/grammatik' }, 'Grammatik nachschlagen')
+          shareActions()
         )
       ),
       anatomy(data)

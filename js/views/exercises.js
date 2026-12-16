@@ -1,5 +1,6 @@
 // Übersicht nach Übungsart: ein Tipp auf ein Thema startet sofort.
-import { h, pageHead } from '../ui/dom.js';
+import { h } from '../ui/dom.js';
+import { pageHead } from '../ui/page.js';
 import { TYPES, TOPICS, MIXED } from '../exercises/catalog.js';
 import { tenseSetting, declensionSetting } from './settings.js';
 
@@ -7,7 +8,7 @@ export function render({ data, store }) {
   return h(
     'div',
     {},
-    pageHead('Übungen', 'Übungsart aussuchen und ein Thema antippen – die Runde startet sofort.'),
+    pageHead('Übungen', 'Übungsart antippen, Thema wählen – die Runde startet sofort.'),
     h(
       'details',
       { class: 'advanced' },
@@ -15,17 +16,21 @@ export function render({ data, store }) {
       tenseSetting(data, store),
       declensionSetting(store)
     ),
-    Object.entries(TYPES).map(([id, type]) =>
-      h(
-        'section',
-        { class: 'card section', id: `art-${id}` },
-        h('h2', {}, type.name),
-        h('p', {}, type.hint),
+    h(
+      'div',
+      { class: 'type-list' },
+      Object.entries(TYPES).map(([id, type]) =>
         h(
-          'div',
-          { class: 'chips' },
-          TOPICS.filter((t) => t.types.includes(id)).map((t) =>
-            h('a', { class: 'chip', href: `#/uebung?thema=${t.id}&art=${id}&n=${type.count}` }, t.title)
+          'details',
+          // Gleicher Name: Es ist immer nur eine Übungsart aufgeklappt.
+          { class: 'card', id: `art-${id}`, name: 'uebungsart' },
+          h('summary', {}, h('strong', {}, type.name), h('span', {}, type.hint)),
+          h(
+            'div',
+            { class: 'chips' },
+            TOPICS.filter((t) => t.types.includes(id)).map((t) =>
+              h('a', { class: 'chip', href: `#/uebung?thema=${t.id}&art=${id}&n=${type.count}` }, t.title)
+            )
           )
         )
       )

@@ -65,6 +65,3 @@ export function chipGroup({ options, selected, multiple = false, label, classNam
   );
   return h('div', { class: className, role: 'group', 'aria-label': label }, buttons);
 }
-
-export const pageHead = (title, intro) =>
-  h('header', { class: 'page-head' }, h('h1', {}, title), intro ? h('p', {}, intro) : null);

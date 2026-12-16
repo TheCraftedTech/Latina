@@ -1,7 +1,7 @@
 // Kurze Anleitung für Lehrkräfte.
-import { h, pageHead } from '../ui/dom.js';
+import { h } from '../ui/dom.js';
+import { pageHead } from '../ui/page.js';
 import { icon } from '../ui/icons.js';
-import { openShareDialog } from '../ui/share.js';
 
 const section = (title, ...content) => h('section', { class: 'card section' }, h('h2', {}, title), content);
 const list = (ordered, items) => h(ordered ? 'ol' : 'ul', {}, items.map((item) => h('li', {}, item)));
@@ -35,8 +35,8 @@ export function render() {
     ),
     section(
       'Ohne Internet',
-      h('p', {}, 'Öffne Latina einmal mit Internet und warte, bis oben „Offline bereit“ steht. Danach funktionieren Grammatik, Übungen, Spiele, Arbeitsblätter und die fertigen PDFs auch ohne Verbindung.'),
-      h('p', {}, 'Im Teilen-Menü kannst du Latina als App installieren, wenn der Browser das anbietet. Auf dem iPad: Teilen → „Zum Home-Bildschirm“.')
+      h('p', {}, 'Öffne Latina einmal mit Internet und warte, bis unten auf der Seite „Offline bereit“ steht. Danach funktionieren Grammatik, Übungen, Spiele, Arbeitsblätter und die fertigen PDFs auch ohne Verbindung.'),
+      h('p', {}, 'Wer mag, installiert Latina über das Browsermenü als App. Auf dem iPad: Teilen → „Zum Home-Bildschirm“.')
     ),
     section(
       'Drucken und PDF',
@@ -45,7 +45,6 @@ export function render() {
     section(
       'Datenschutz',
       h('p', {}, 'Latina hat keine Konten, keine Cookies und keine Statistik-Dienste. Ergebnisse und Einstellungen liegen nur im Speicher dieses Browsers und lassen sich unter „Fortschritt“ löschen. Der Webserver, der die Seite ausliefert (z. B. GitHub Pages), protokolliert wie jeder Webserver die Abrufe.')
-    ),
-    h('button', { type: 'button', class: 'button', onclick: openShareDialog }, icon('share'), 'Latina teilen')
+    )
   );
 }

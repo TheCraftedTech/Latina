@@ -112,6 +112,8 @@
 .anatomy-part.seg-sign small { border-color: var(--olive); }
 .anatomy-part.seg-ending small, .anatomy-part.seg-sign small { font-weight: 400; }
 .anatomy-german { font-size: var(--step-1); margin: 0 auto var(--space-3); }
+.anatomy .chips { justify-content: center; }
+.anatomy-tense { margin-top: var(--space-3); }
 
 /* Auswahl-Chips (Radio/Checkbox-Ersatz) */
 .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: 0; margin: 0; border: 0; }
@@ -245,22 +247,36 @@ table.grammar.prose td { font-family: var(--font-body); font-size: var(--step-0)
 
 .notice { border: 2px solid var(--terra); border-radius: var(--radius); padding: var(--space-3) var(--space-4); background: var(--surface); }
 
-/* Teilen-Menü */
-dialog.share {
-  width: min(34rem, calc(100vw - 1.5rem));
-  max-height: calc(100vh - 1.5rem);
-  overflow: auto;
-  border: 2px solid var(--line-strong);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--ink);
-  padding: var(--space-4);
+/* Titelzeile mit kleinem Teilen-Symbol */
+.title-row { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3); }
+.title-row h1 { margin: 0; min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+.share-actions { display: inline-flex; flex: none; }
+.share-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-soft);
 }
-dialog.share::backdrop { background: rgb(47 37 34 / 0.6); }
-.share-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); }
-.share-head h2 { margin: 0; }
-.share-qr { display: flex; justify-content: center; margin-bottom: var(--space-3); }
-.share-qr .qr { width: min(100%, 17rem, 40vh); height: auto; background: #fff; fill: #000; border-radius: var(--radius-small); }
-.share-link { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3); }
-.share-link input { flex: 1 1 14rem; min-width: 0; }
-.share-status { min-height: 1.5rem; margin: var(--space-2) 0 0; color: var(--olive); font-weight: 600; }
+.share-icon:hover { background: var(--surface-sunk); color: var(--rubrica); }
+.share-icon svg { width: 1.25rem; height: 1.25rem; }
+.share-toast { padding: var(--space-3) var(--space-4); }
+
+/* Übungsarten zum Aufklappen */
+.type-list { display: grid; gap: var(--space-2); margin-bottom: var(--space-4); }
+.type-list details { padding: 0 var(--space-4); }
+.type-list summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-3); padding: var(--space-3) 0; cursor: pointer; list-style: none; }
+.type-list summary::-webkit-details-marker { display: none; }
+.type-list summary::before { content: "+"; font-weight: 700; color: var(--rubrica); width: 0.8em; }
+.type-list details[open] summary::before { content: "–"; }
+.type-list summary strong { font-family: var(--font-display); font-size: var(--step-1); }
+.type-list summary span { color: var(--ink-soft); }
+.type-list details[open] .chips { padding-bottom: var(--space-4); }
+
+.pdf-list { margin-top: var(--space-5); }
+.pdf-list svg { width: 1.1em; height: 1.1em; }

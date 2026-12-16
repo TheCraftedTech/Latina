@@ -40,7 +40,7 @@
   html.no-margin-boxes .print-credit { display: block; position: fixed; right: 0; bottom: 0; margin: 0; font-size: 7.5pt; color: #777; }
   html, html.large-text { font-size: 11pt; }
   body { background: #fff; color: #000; min-height: 0; }
-  .site-header, .site-footer, .no-print, .toast, dialog, button, .button, .visually-hidden { display: none !important; }
+  .site-header, .site-footer, .no-print, .toast, button, .button, .visually-hidden { display: none !important; }
   main { max-width: none; margin: 0; padding: 0; }
   .page-head p { font-size: 11pt; }
   h1 { font-size: 18pt; }

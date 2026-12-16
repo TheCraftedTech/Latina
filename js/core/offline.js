@@ -25,7 +25,8 @@ export function initOffline(statusElement) {
   let ready = false;
   const show = () => {
     statusElement.dataset.online = String(navigator.onLine);
-    statusElement.textContent = !navigator.onLine ? 'Offline' : ready ? 'Offline bereit' : 'Online';
+    const text = !navigator.onLine ? 'Offline' : ready ? 'Offline bereit' : 'Online';
+    statusElement.textContent = text;
   };
   window.addEventListener('online', show);
   window.addEventListener('offline', show);
@@ -36,6 +37,7 @@ export function initOffline(statusElement) {
   navigator.serviceWorker
     .register('service-worker.js')
     .then((registration) => {
+      if (!registration) return;
       if (registration.waiting && navigator.serviceWorker.controller) updateToast(registration.waiting);
       registration.addEventListener('updatefound', () => {
         const worker = registration.installing;

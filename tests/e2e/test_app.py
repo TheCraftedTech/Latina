@@ -272,21 +272,34 @@ class AppTest(unittest.TestCase):
         expect(page.locator("main h1")).to_have_text("Unterricht")
         expect(page.locator("#main-nav")).to_be_hidden()
 
-    def test_share_dialog_and_footer(self):
+    def test_share_and_footer(self):
         page = self.open("#/unterricht", permissions=["clipboard-read", "clipboard-write"])
         expect(page.locator(".tct")).to_contain_text("TheCraftedTech")
-        page.click("#share-button")
-        dialog = page.locator("dialog.share")
-        expect(dialog.locator("svg.qr")).to_be_visible()
-        self.assertTrue(dialog.locator("input").input_value().endswith("#/unterricht"))
-        dialog.get_by_role("button", name="Link kopieren").click()
-        expect(dialog.locator(".share-status")).to_have_text("Link kopiert.")
+        page.get_by_role("button", name="Link kopieren").click()
+        expect(page.locator(".share-toast")).to_have_text("Link kopiert.")
         self.assertTrue(page.evaluate("navigator.clipboard.readText()").endswith("#/unterricht"))
-        dialog.get_by_role("button", name="Schließen").click()
-        expect(dialog).to_have_count(0)
+
+    def test_native_share_menu(self):
+        page = self.open("#/")
+        # System-Teilen (Apple, Android, Windows) nachstellen und den Aufruf abfangen.
+        page.context.add_init_script("navigator.share = async (data) => { window.shared = data; };")
+        self.goto(page, "#/grammatik")
+        page.reload()
+        page.wait_for_selector("html[data-ready]")
+        page.get_by_role("button", name="Teilen", exact=True).click()
+        self.assertTrue(page.evaluate("window.shared.url").endswith("#/grammatik"))
+
+    def test_exercise_overview(self):
+        page = self.open("#/uebungen")
+        expect(page.locator(".type-list .chip:visible")).to_have_count(0)
+        page.locator("#art-build summary").click()
+        page.locator("#art-build").get_by_role("link", name="Deklinationen").click()
+        expect(page.locator(".session-head h1")).to_have_text("Deklinationen · Tabelle zusammensetzen")
 
     def test_worksheet_print(self):
-        import pymupdf
+        import io
+
+        from pypdf import PdfReader
 
         page = self.open("#/arbeitsblaetter?art=uebung&thema=konjugationen&arten=mc,cloze,table&nummer=5&loesung=1")
         expect(page.locator(".sheet .sheet-section")).to_have_count(6)
@@ -294,11 +307,24 @@ class AppTest(unittest.TestCase):
         for selector in (".site-header", ".site-footer", "main .card", ".print-credit"):
             expect(page.locator(selector).first).to_be_hidden()
         expect(page.locator(".sheet")).to_be_visible()
-        document = pymupdf.open(stream=page.pdf(prefer_css_page_size=True), filetype="pdf")
-        self.assertGreaterEqual(document.page_count, 2)
-        for number, sheet in enumerate(document, start=1):
-            self.assertIn("TheCraftedTech", sheet.get_text(), f"Seite {number}")
-        self.assertIn("Lösungen", "".join(p.get_text() for p in document))
+        texts = [p.extract_text() for p in PdfReader(io.BytesIO(page.pdf(prefer_css_page_size=True))).pages]
+        self.assertGreaterEqual(len(texts), 2)
+        for number, text in enumerate(texts, start=1):
+            self.assertIn("TheCraftedTech", text, f"Seite {number}")
+        self.assertIn("Lösungen", "".join(texts))
+
+    def test_static_pdfs(self):
+        import json
+
+        from pypdf import PdfReader
+
+        root = Path(__file__).resolve().parents[2]
+        for entry in json.loads((root / "data/exercises/pdfs.json").read_text(encoding="utf-8")):
+            with self.subTest(file=entry["file"]):
+                pages = PdfReader(root / "assets/pdf" / entry["file"]).pages
+                self.assertGreaterEqual(len(pages), 1)
+                for page in pages:
+                    self.assertIn("TheCraftedTech", page.extract_text())
 
     def test_worksheet_options(self):
         page = self.open("#/arbeitsblaetter")

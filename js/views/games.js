@@ -1,5 +1,6 @@
 // Lernspiele für die ganze Klasse.
-import { h, clear, chipGroup, latin, pageHead } from '../ui/dom.js';
+import { h, clear, chipGroup, latin } from '../ui/dom.js';
+import { pageHead } from '../ui/page.js';
 import { icon } from '../ui/icons.js';
 import { createRandom } from '../core/random.js';
 import { TOPICS } from '../exercises/catalog.js';

@@ -26,7 +26,7 @@
 }
 .brand:hover { color: var(--ink); }
 
-.main-nav { display: flex; flex-wrap: wrap; gap: 2px; }
+.main-nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 2px; }
 .main-nav a {
   display: inline-flex;
   align-items: center;
@@ -41,7 +41,6 @@
 .main-nav a[aria-current="page"] { border-bottom-color: var(--rubrica); color: var(--rubrica-dark); font-weight: 600; }
 
 .net-status {
-  margin-right: auto;
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
@@ -60,7 +59,7 @@
 .site-header .menu-button { display: none; }
 
 @media (max-width: 68rem) {
-  .site-header .menu-button { display: inline-flex; }
+  .site-header .menu-button { display: inline-flex; margin-left: auto; }
   .main-nav { display: none; order: 3; width: 100%; margin: 0; }
   .main-nav.open { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
 }
