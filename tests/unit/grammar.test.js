@@ -6,6 +6,7 @@ import { byId } from '../../js/core/data.js';
 import { conjugate, imperative, infinitive, germanForm, analyzeVerbForm } from '../../js/grammar/verbs.js';
 import { decline, declineAdjective, analyzeNounForm } from '../../js/grammar/nouns.js';
 import { buildTables, staticTable } from '../../js/grammar/tables.js';
+import { buildLexicon, searchLexicon } from '../../js/grammar/lexicon.js';
 
 const data = await loadTestData();
 const verb = (id) => byId(data.verbs, id);
@@ -203,4 +204,18 @@ test('IDs sind eindeutig und Sätze passen zu ihren Teilen', () => {
     assert.equal(sentence.parts.map((p) => p.text).join(' ') + '.', sentence.la);
     for (const part of sentence.parts) assert.ok(roles.has(part.role), part.role);
   }
+});
+
+test('die Wörterliste findet gebeugte Formen und deutsche Bedeutungen', () => {
+  const lexicon = buildLexicon(data);
+  const find = (query) => searchLexicon(lexicon, query);
+
+  assert.deepEqual(find('amavit')[0].analyses, ['3. Person Singular Perfekt']);
+  assert.match(find('Amavit')[0].entry.la, /^amare/);
+  assert.deepEqual(find('puellae')[0].analyses, ['Genitiv Singular', 'Dativ Singular', 'Nominativ Plural']);
+  assert.ok(find('Garten').some((hit) => hit.entry.la.startsWith('hortus')));
+  assert.ok(find('duc')[0].analyses.includes('Imperativ Singular'));
+  assert.ok(find('vestrum')[0].analyses.length > 0);
+  assert.equal(find('xyz').length, 0);
+  assert.equal(find('').length, lexicon.length);
 });

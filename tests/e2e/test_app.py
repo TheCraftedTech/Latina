@@ -20,6 +20,7 @@ FIXED_CLOCK = f"Date.now = () => {SEED};"
 
 ROUTES = [
     "#/", "#/grammatik", "#/grammatik/konjugationen", "#/grammatik/kasus", "#/grammatik/tabellen",
+    "#/grammatik/woerter",
     "#/uebungen", "#/unterricht", "#/spiele", "#/spiele/tauziehen", "#/spiele/paare", "#/spiele/wuerfel",
     "#/arbeitsblaetter", "#/fortschritt", "#/hilfe",
     "#/uebung?thema=konjugationen&art=table&n=3",
@@ -143,6 +144,17 @@ class AppTest(unittest.TestCase):
         return right
 
     # ---------- Tests ----------
+
+    def test_word_list(self):
+        page = self.open("#/grammatik")
+        page.get_by_role("link", name="Wörterliste").click()
+        page.locator("#word-search").fill("amavit")
+        first = page.locator(".word-list li").first
+        expect(first).to_contain_text("amare, amo, amavi")
+        expect(first).to_contain_text("3. Person Singular Perfekt")
+        first.locator("a").click()
+        expect(page.locator("table.grammar caption")).to_contain_text("amare")
+        self.assertEqual(self.errors, [])
 
     def test_navigation(self):
         page = self.open()

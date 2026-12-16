@@ -5,6 +5,7 @@ import { tableElement } from '../ui/table.js';
 import { byId } from '../core/data.js';
 import { buildTables, staticTable, verbTable, nounTable, adjectiveTables, pronounTables } from '../grammar/tables.js';
 import { principalParts } from '../grammar/verbs.js';
+import { buildLexicon, searchLexicon } from '../grammar/lexicon.js';
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI'];
 const PROSE_KINDS = new Set(['cases', 'prepositions', 'roles']);
@@ -60,9 +61,14 @@ function index(data) {
         )
       )
     ),
-    h('h2', {}, 'Tabellengenerator'),
-    h('p', {}, 'Konjugation oder Deklination für ein einzelnes Wort anzeigen und drucken.'),
-    h('a', { class: 'button', href: '#/grammatik/tabellen' }, 'Tabelle erzeugen')
+    h('h2', {}, 'Wörter und Formen'),
+    h('p', {}, 'Ein Wort oder eine Form nachschlagen, oder eine einzelne Tabelle erzeugen und drucken.'),
+    h(
+      'div',
+      { class: 'button-row' },
+      h('a', { class: 'button', href: '#/grammatik/woerter' }, 'Wörterliste'),
+      h('a', { class: 'button', href: '#/grammatik/tabellen' }, 'Tabellengenerator')
+    )
   );
 }
 
@@ -89,6 +95,51 @@ function topicPage(data, topic, position) {
       previous ? h('a', { class: 'button', href: `#/grammatik/${previous.id}` }, icon('back'), previous.title) : h('span'),
       next ? h('a', { class: 'button', href: `#/grammatik/${next.id}` }, next.title, icon('next')) : h('span')
     )
+  );
+}
+
+function wordRow({ entry, analyses }) {
+  const content = [
+    h('span', { class: 'latin', lang: 'la' }, entry.la),
+    h('span', { class: 'word-meaning' }, entry.de),
+    h('span', { class: 'word-kind' }, entry.kind),
+    analyses.length ? h('span', { class: 'word-analysis' }, analyses.join(' · ')) : null
+  ];
+  if (!entry.table) return h('li', {}, h('div', { class: 'word-row' }, content));
+  const href = `#/grammatik/tabellen?art=${entry.table.art}&wort=${entry.table.wort}`;
+  return h('li', {}, h('a', { class: 'word-row', href }, content));
+}
+
+function wordList(data, query) {
+  const lexicon = buildLexicon(data);
+  const count = h('p', { class: 'word-count', role: 'status' });
+  const list = h('ul', { class: 'word-list' });
+  const input = h('input', {
+    type: 'search',
+    id: 'word-search',
+    value: query.get('q') ?? '',
+    autocomplete: 'off',
+    autocapitalize: 'off',
+    spellcheck: 'false',
+    placeholder: 'z. B. amavit, puellae oder Garten',
+    oninput: () => show()
+  });
+  function show() {
+    const hits = searchLexicon(lexicon, input.value);
+    count.textContent = hits.length
+      ? `${hits.length} ${hits.length === 1 ? 'Eintrag' : 'Einträge'}`
+      : 'Nichts gefunden. Die Liste enthält nur den Wortschatz von Latina.';
+    clear(list, hits.map(wordRow));
+  }
+  show();
+  return h(
+    'div',
+    {},
+    h('p', {}, h('a', { href: '#/grammatik' }, 'Alle Themen')),
+    pageHead('Wörterliste', 'Lateinisches Wort, gebeugte Form oder deutsche Bedeutung eingeben.'),
+    h('label', { class: 'field word-search' }, h('span', {}, 'Suchen'), input),
+    count,
+    list
   );
 }
 
@@ -180,6 +231,7 @@ export function render({ data, store }, { args, query }) {
   const [id] = args;
   if (!id) return index(data);
   if (id === 'tabellen') return generator(data, query);
+  if (id === 'woerter') return wordList(data, query);
   const topic = byId(data.topics, id);
   if (!topic) return index(data);
   store.markRead(topic.id);
