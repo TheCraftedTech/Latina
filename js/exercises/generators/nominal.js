@@ -15,6 +15,7 @@ const DECLENSION_GROUPS = {
   e: { types: ['e'], name: 'e-Deklination' }
 };
 export const DECLENSION_OPTIONS = Object.entries(DECLENSION_GROUPS).map(([value, g]) => ({ value, label: g.name }));
+export const DECLENSION_TYPES = Object.fromEntries(Object.entries(DECLENSION_GROUPS).map(([id, g]) => [id, g.types]));
 
 const groupOf = (noun) => Object.values(DECLENSION_GROUPS).find((g) => g.types.includes(noun.type));
 

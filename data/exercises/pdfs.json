@@ -1,0 +1,9 @@
+[
+  { "file": "personalendungen-uebersicht.pdf", "title": "Übersicht: Personalendungen", "route": "#/arbeitsblaetter?art=grammatik&thema=personalendungen" },
+  { "file": "konjugationen-uebersicht.pdf", "title": "Übersicht: Konjugationen", "route": "#/arbeitsblaetter?art=grammatik&thema=konjugationen" },
+  { "file": "deklinationen-uebersicht.pdf", "title": "Übersicht: Deklinationen", "route": "#/arbeitsblaetter?art=grammatik&thema=deklinationen" },
+  { "file": "kasus-uebersicht.pdf", "title": "Übersicht: Kasus", "route": "#/arbeitsblaetter?art=grammatik&thema=kasus" },
+  { "file": "uebungsblatt-personalendungen.pdf", "title": "Übungsblatt Personalendungen (mit Lösungen)", "route": "#/arbeitsblaetter?art=uebung&thema=personalendungen&arten=mc,cloze,assign&nummer=61&loesung=1" },
+  { "file": "uebungsblatt-deklinationen.pdf", "title": "Übungsblatt Deklinationen (mit Lösungen)", "route": "#/arbeitsblaetter?art=uebung&thema=deklinationen&arten=mc,cloze,table&nummer=17&loesung=1" },
+  { "file": "tabelle-amare.pdf", "title": "Leere Konjugationstabelle: amare (mit Lösungen)", "route": "#/arbeitsblaetter?art=tabelle&wortart=verb&wort=amare&leer=1&loesung=1" }
+]

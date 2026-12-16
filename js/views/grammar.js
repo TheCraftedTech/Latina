@@ -8,7 +8,7 @@ import { principalParts } from '../grammar/verbs.js';
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI'];
 const PROSE_KINDS = new Set(['cases', 'prepositions', 'roles']);
 
-function renderBlock(data, block) {
+export function renderBlock(data, block) {
   switch (block.type) {
     case 'h':
       return h('h2', {}, block.text);

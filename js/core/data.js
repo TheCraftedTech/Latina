@@ -9,7 +9,8 @@ export const DATA_FILES = {
   pronouns: 'data/pronouns/pronouns.json',
   vocabulary: 'data/vocabulary/words.json',
   sentences: 'data/exercises/sentences.json',
-  topics: 'data/grammar/topics.json'
+  topics: 'data/grammar/topics.json',
+  pdfs: 'data/exercises/pdfs.json'
 };
 
 export async function loadData(readJson = fetchJson) {

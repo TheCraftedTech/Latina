@@ -6,14 +6,33 @@
   <title>Latina – Latein-Grammatik für den Unterricht</title>
   <meta name="description" content="Latein-Grammatik gemeinsam üben: Erklärungen, Übungen, Spiele und Arbeitsblätter. Läuft im Browser, auch offline.">
   <meta name="theme-color" content="#993a31">
+  <meta name="color-scheme" content="light">
+  <meta name="author" content="TheCraftedTech">
+  <meta name="application-name" content="Latina">
+  <meta name="apple-mobile-web-app-title" content="Latina">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="canonical" href="https://thecraftedtech.github.io/Latina/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Latina">
+  <meta property="og:title" content="Latina – Latein-Grammatik für den Unterricht">
+  <meta property="og:description" content="Grammatik gemeinsam üben: Erklärungen, Übungen, Lernspiele und Arbeitsblätter. Kostenlos, ohne Konto, auch offline.">
+  <meta property="og:url" content="https://thecraftedtech.github.io/Latina/">
+  <meta property="og:image" content="https://thecraftedtech.github.io/Latina/assets/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Latina: die Verbform amabamus, in Stamm und Endungen zerlegt">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/exercises.css">
+  <link rel="stylesheet" href="css/brand.css">
   <link rel="stylesheet" href="css/print.css">
   <script type="module" src="js/app.js"></script>
 </head>
@@ -22,12 +41,11 @@
   <header class="site-header">
     <div class="site-header-inner">
       <a class="brand" href="#/">
-        <svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor">
-          <path d="M15 29C6 27 3 19 5 8c1 1 1.500 2 1.700 3C8 9 9.500 8 11 8c-.5 2-1.800 3.500-3.800 4.500.2 1.400.5 2.600 1 3.700 1-2 2.500-3 4.300-3-.3 2.200-1.600 3.800-3.500 4.700.8 1.500 1.800 2.700 3 3.600.5-2.100 1.800-3.500 3.700-3.900 0 2.300-1 4-2.800 5.300 1 .6 2 1 3.100 1.200zM17 29c9-2 12-10 10-21-1 1-1.500 2-1.700 3C24 9 22.500 8 21 8c.5 2 1.800 3.500 3.800 4.500-.2 1.400-.5 2.600-1 3.700-1-2-2.500-3-4.300-3 .3 2.200 1.600 3.800 3.500 4.700-.8 1.500-1.800 2.700-3 3.600-.5-2.100-1.800-3.500-3.700-3.900 0 2.300 1 4 2.800 5.300-1 .6-2 1-3.100 1.200z"/>
-        </svg>
+        <img src="assets/icons/icon.svg" alt="" width="36" height="36">
         Latina
       </a>
       <span class="net-status" id="net-status" role="status"></span>
+      <button type="button" class="button quiet share-button" id="share-button">Teilen</button>
       <button type="button" class="button quiet menu-button" id="menu-button" aria-expanded="false" aria-controls="main-nav">Menü</button>
       <nav class="main-nav" id="main-nav" aria-label="Hauptnavigation">
         <a href="#/" data-route="">Start</a>
@@ -48,7 +66,30 @@
   </main>
 
   <footer class="site-footer">
-    Alle Daten bleiben auf diesem Gerät. Kein Konto, keine Datensammlung.
+    <div class="footer-inner">
+      <div>
+        <p>Alle Daten bleiben auf diesem Gerät. Kein Konto, keine Datensammlung.</p>
+        <p><a href="#/hilfe">Hilfe</a> · © 2026 TheCraftedTech</p>
+      </div>
+      <div class="tct">
+        <a class="tct-logo" href="https://thecraftedtech.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Website von TheCraftedTech öffnen">
+          <img src="assets/brand/tct-logo.webp" alt="" width="46" height="46">
+        </a>
+        <div class="tct-who">
+          <span class="tct-role">Powered by</span>
+          <span class="tct-name">TheCraftedTech</span>
+        </div>
+        <div class="tct-links">
+          <a class="tct-link" href="https://thecraftedtech.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Website" title="Website">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+          </a>
+          <a class="tct-link" href="https://github.com/TheCraftedTech" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
   </footer>
+  <p class="print-credit" aria-hidden="true">© TheCraftedTech</p>
 </body>
 </html>

@@ -1,9 +1,46 @@
+/* Arbeitsblatt-Vorschau am Bildschirm */
+.sheet { background: #fff; color: #111; max-width: 52rem; margin: 0 auto; padding: clamp(1rem, 4vw, 3rem); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.sheet table.grammar { background: #fff; }
+.sheet table.grammar td { height: 2.4rem; }
+.sheet-head { border-bottom: 2px solid #333; margin-bottom: var(--space-4); }
+.sheet-head h2 { margin-bottom: var(--space-2); }
+.sheet-brand { font-family: var(--font-display); color: var(--rubrica); font-weight: 700; margin: 0; letter-spacing: 0.08em; }
+.sheet-name { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--space-4); max-width: none; }
+.sheet-name span { border-bottom: 1px solid #555; padding-top: var(--space-3); }
+.sheet-section h3 { font-size: var(--step-0); margin-top: var(--space-4); }
+.sheet-questions { padding-left: 1.4rem; }
+.sheet-questions > li { margin-bottom: var(--space-3); break-inside: avoid; }
+.sheet-questions p { margin-bottom: var(--space-1); }
+.sheet-context { color: #444; font-style: italic; }
+.sheet-options { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
+.sheet-options li { display: flex; align-items: center; gap: var(--space-1); }
+.sheet-options .marked { font-weight: 700; }
+.box { display: inline-grid; place-items: center; width: 0.95em; height: 0.95em; border: 1.5px solid #333; font-size: 0.9em; line-height: 1; }
+.sheet-gap { font-size: var(--step-1); }
+.write-line { display: inline-block; min-width: 7rem; border-bottom: 1.5px solid #333; }
+.filled-in { color: var(--rubrica); text-decoration: underline; text-underline-offset: 0.15em; }
+.sheet-bank { border: 1px dashed #777; padding: var(--space-2); max-width: none; white-space: pre-wrap; }
+.sheet-pairs { border-collapse: collapse; margin-bottom: var(--space-2); }
+.sheet-pairs th, .sheet-pairs td { border: 1px solid #777; padding: 0.35rem 0.8rem; text-align: left; min-width: 11rem; height: 2.2rem; }
+.sheet-pairs th { font-weight: 600; }
+.sheet-connect { display: flex; justify-content: space-between; gap: 3rem; max-width: 34rem; }
+.sheet-connect ul { list-style: none; padding: 0; margin: 0; }
+.sheet-connect li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: 2rem; }
+.sheet-connect i { display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #333; }
+.solution-page { margin-top: var(--space-5); border-top: 3px dashed var(--line-strong); padding-top: var(--space-4); }
+
 /* Druckansicht: nur Inhalt, keine Bedienelemente. */
 @media print {
-  @page { size: A4; margin: 16mm; }
+  /* Kleiner Vermerk unten auf jeder gedruckten Seite. */
+  @page {
+    size: A4;
+    margin: 16mm;
+    @bottom-right { content: "\00A9  TheCraftedTech"; font-family: sans-serif; font-size: 7.5pt; color: #777; }
+  }
+  html.no-margin-boxes .print-credit { display: block; position: fixed; right: 0; bottom: 0; margin: 0; font-size: 7.5pt; color: #777; }
   html, html.large-text { font-size: 11pt; }
   body { background: #fff; color: #000; min-height: 0; }
-  .site-header, .site-footer, .no-print, .toast, button, .button, .visually-hidden { display: none !important; }
+  .site-header, .site-footer, .no-print, .toast, dialog, button, .button, .visually-hidden { display: none !important; }
   main { max-width: none; margin: 0; padding: 0; }
   .page-head p { font-size: 11pt; }
   h1 { font-size: 18pt; }
@@ -17,4 +54,8 @@
   .examples li { border-color: #ccc; }
   .examples .latin { font-size: 11pt; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { border: 0; box-shadow: none; padding: 0; max-width: none; }
+  .sheet table.grammar td { height: 22pt; }
+  .solution-page { break-before: page; border: 0; margin: 0; padding: 0; }
+  .sheet-section h3 { break-after: avoid; }
 }

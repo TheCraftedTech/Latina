@@ -1,19 +1,30 @@
 // Einstieg: Daten laden, Navigation und Routing.
 import { loadData } from './core/data.js';
 import { createStore } from './core/storage.js';
+import { initOffline } from './core/offline.js';
 import { h, clear } from './ui/dom.js';
+import { icon } from './ui/icons.js';
+import { openShareDialog } from './ui/share.js';
 import * as home from './views/home.js';
 import * as grammar from './views/grammar.js';
 import * as exercises from './views/exercises.js';
 import * as classroom from './views/classroom.js';
 import * as session from './views/session.js';
+import * as games from './views/games.js';
+import * as worksheets from './views/worksheets.js';
+import * as progress from './views/progress.js';
+import * as help from './views/help.js';
 
 const ROUTES = {
   '': [home, 'Latein-Grammatik für den Unterricht'],
   grammatik: [grammar, 'Grammatik'],
   uebungen: [exercises, 'Übungen'],
   unterricht: [classroom, 'Unterricht'],
-  uebung: [session, 'Übung']
+  uebung: [session, 'Übung'],
+  spiele: [games, 'Lernspiele'],
+  arbeitsblaetter: [worksheets, 'Arbeitsblätter'],
+  fortschritt: [progress, 'Fortschritt'],
+  hilfe: [help, 'Hilfe']
 };
 
 const main = document.getElementById('main');
@@ -40,6 +51,9 @@ function setMenu(open) {
 }
 
 async function start() {
+  // Browser ohne Seitenränder-Text (@page) bekommen den Druckvermerk als Element.
+  if (!('CSSMarginRule' in window)) document.documentElement.classList.add('no-margin-boxes');
+  initOffline(document.getElementById('net-status'));
   const store = createStore(safeStorage());
   document.documentElement.classList.toggle('large-text', store.settings.largeText);
 
@@ -102,6 +116,9 @@ async function start() {
   }
 
   menuButton.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  const shareButton = document.getElementById('share-button');
+  shareButton.prepend(icon('share'));
+  shareButton.addEventListener('click', openShareDialog);
   nav.addEventListener('click', (event) => {
     if (event.target.closest('a')) setMenu(false);
   });

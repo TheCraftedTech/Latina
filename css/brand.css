@@ -1,0 +1,74 @@
+/*
+ * „Powered by TheCraftedTech“: Nachbau der Footer-Leiste aus der digitalen Visitenkarte
+ * (thecraftedtech.github.io/business-card.html?powered) im Design „sand“, fest eingebaut und
+ * offline nutzbar. Die Akzentfarben sind auf Latina abgestimmt – nur hier oben ändern.
+ * Schrift: Plus Jakarta Sans (SIL OFL 1.1, assets/brand/OFL-PlusJakartaSans.txt).
+ */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../assets/brand/jakarta.woff2") format("woff2");
+}
+
+.tct {
+  --tct-bg: #e3d2ae;
+  --tct-fg: #241d12;
+  --tct-line: #c9b58c;
+  --tct-field: rgb(255 250 238 / 0.62);
+  --tct-grid: #d5c197;
+  --tct-accent: #8c2f27;
+  --tct-accent2: #b4634a;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 340px;
+  max-width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--tct-line);
+  border-radius: 12px;
+  background: var(--tct-bg);
+  color: var(--tct-fg);
+  font-family: "Plus Jakarta Sans", system-ui, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  text-align: left;
+}
+.tct::before, .tct::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.tct::before {
+  background:
+    radial-gradient(320px 220px at 0% 0%, color-mix(in srgb, var(--tct-accent) 24%, transparent), transparent 70%),
+    radial-gradient(340px 260px at 100% 100%, color-mix(in srgb, var(--tct-accent2) 34%, transparent), transparent 70%);
+}
+.tct::after {
+  background-image: linear-gradient(var(--tct-grid) 1px, transparent 1px), linear-gradient(90deg, var(--tct-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.75;
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 75%);
+  mask-image: linear-gradient(180deg, #000, transparent 75%);
+}
+.tct a { color: inherit; text-decoration: none; }
+.tct a:focus-visible { outline: 2px solid var(--tct-accent); outline-offset: 2px; }
+.tct-logo { display: block; flex: none; border-radius: 12px; transition: transform 0.15s, filter 0.15s; }
+.tct-logo:hover { transform: translateY(-2px) scale(1.03); filter: brightness(1.08); }
+.tct-logo img { display: block; width: 46px; height: 46px; border-radius: 12px; border: 2px solid rgb(36 29 18 / 0.14); }
+.tct-who { flex: 1; min-width: 0; }
+.tct-role, .tct-name { display: block; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tct-role { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tct-accent); }
+.tct-name { font-size: 16px; font-weight: 800; line-height: 1.2; }
+.tct-links { display: flex; gap: 6px; }
+.tct .tct-link {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--tct-line);
+  border-radius: 12px;
+  background: var(--tct-field);
+  color: var(--tct-accent);
+  transition: border-color 0.15s, transform 0.15s;
+}
+.tct .tct-link:hover { border-color: var(--tct-accent); transform: translateY(-1px); color: var(--tct-accent); }
+.tct-link svg { width: 17px; height: 17px; }

@@ -1,0 +1,332 @@
+"""Browsertests (Playwright, Microsoft Edge).
+
+    .venv/Scripts/python tests/e2e/test_app.py
+
+Damit die Tests die richtigen Antworten kennen, wird Date.now() festgehalten: Die Seite
+würfelt dann dieselben Aufgaben, die der Test mit denselben Modulen nachbaut.
+"""
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+
+from playwright.sync_api import expect, sync_playwright  # noqa: E402
+
+from serve import launch_browser, serve  # noqa: E402
+
+SEED = 424242
+FIXED_CLOCK = f"Date.now = () => {SEED};"
+
+ROUTES = [
+    "#/", "#/grammatik", "#/grammatik/konjugationen", "#/grammatik/kasus", "#/grammatik/tabellen",
+    "#/uebungen", "#/unterricht", "#/spiele", "#/spiele/tauziehen", "#/spiele/paare", "#/spiele/wuerfel",
+    "#/arbeitsblaetter", "#/fortschritt", "#/hilfe",
+    "#/uebung?thema=konjugationen&art=table&n=3",
+]
+
+# Ein Thema je Übungsart, dazu die übrigen Themen gemischt.
+SESSIONS = [
+    ("personalendungen", "mc"), ("personalendungen", "assign"), ("personalendungen", "connect"),
+    ("personalendungen", "cloze"), ("konjugationen", "table"), ("deklinationen", "errors"),
+    ("esse", "build"), ("kasus", "mixed"), ("pronomen", "mixed"), ("hic", "mixed"), ("adjektive", "mixed"),
+    ("praepositionen", "mixed"), ("wortarten", "mixed"), ("satzglieder", "mixed"), ("alles", "mixed"),
+]
+
+BUILD_QUESTIONS = """async ({ topic, type, count, seed }) => {
+  const at = (path) => new URL(path, document.baseURI).href;
+  const { loadData } = await import(at('js/core/data.js'));
+  const { buildSession } = await import(at('js/exercises/session.js'));
+  const { createRandom } = await import(at('js/core/random.js'));
+  const { createStore } = await import(at('js/core/storage.js'));
+  return buildSession({ topic, type, count }, await loadData(), createStore(localStorage).settings, createRandom(seed));
+}"""
+
+
+class AppTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.server = serve()
+        cls.base = cls.server.__enter__()
+        cls.playwright = sync_playwright().start()
+        cls.browser = launch_browser(cls.playwright)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.browser.close()
+        cls.playwright.stop()
+        cls.server.__exit__(None, None, None)
+
+    def open(self, route="#/", clock=True, workers="block", **options):
+        options.setdefault("viewport", {"width": 1366, "height": 850})
+        context = self.browser.new_context(service_workers=workers, locale="de-DE", **options)
+        self.addCleanup(context.close)
+        if clock:
+            context.add_init_script(FIXED_CLOCK)
+        page = context.new_page()
+        page.set_default_timeout(8000)
+        self.errors = []
+        page.on("console", lambda m: self.errors.append(m.text) if m.type == "error" else None)
+        page.on("pageerror", lambda e: self.errors.append(str(e)))
+        self.goto(page, route)
+        return page
+
+    def goto(self, page, route):
+        page.goto(self.base + route)
+        page.wait_for_selector("html[data-ready]")
+
+    # ---------- Hilfen zum Lösen ----------
+
+    def solve(self, page, question, press):
+        """Löst die sichtbare Aufgabe richtig. press ist 'click' oder 'tap'."""
+        do = lambda locator: getattr(locator, press)()
+        card = page.locator(".question")
+        kind = question["type"]
+        if kind == "mc":
+            do(card.locator(f'[data-option="{question["answer"] + 1}"]'))
+            return
+        if kind == "cloze":
+            card.locator("input.gap").fill(question["answer"])
+        elif kind == "connect":
+            for pair in question["pairs"]:
+                do(card.locator('[data-side="left"]').and_(card.locator(f'[data-text="{pair["left"]}"]')))
+                do(card.locator('[data-side="right"]').and_(card.locator(f'[data-text="{pair["right"]}"]')))
+        elif kind == "errors":
+            columns = len(question["table"]["columns"])
+            for error in question["errors"]:
+                row, column = error["cell"]
+                do(card.locator("button.slot").nth(row * columns + column))
+        else:
+            if kind == "assign":
+                expected = [slot["answer"] for slot in question["slots"]]
+            else:
+                expected = [question["table"]["rows"][r]["cells"][c]["text"] for r, c in question["blanks"]]
+            for index, text in enumerate(expected):
+                do(card.locator(".bank .tile").get_by_text(text, exact=True).first)
+                do(card.locator("[data-slot]").nth(index))
+        do(card.locator("[data-check]"))
+
+    def fail(self, msg=None):  # unittest
+        raise self.failureException(msg)
+
+    def give_up(self, page, question):
+        card = page.locator(".question")
+        if question["type"] == "mc":
+            wrong = (question["answer"] + 1) % len(question["options"])
+            card.locator(f'[data-option="{wrong + 1}"]').click()
+        else:
+            card.get_by_role("button", name="Lösung zeigen").click()
+
+    def play(self, page, topic, kind, count=5, press="click", wrong_every=0):
+        questions = page.evaluate(BUILD_QUESTIONS, {"topic": topic, "type": kind, "count": count, "seed": SEED})
+        self.goto(page, f"#/uebung?thema={topic}&art={kind}&n={count}")
+        page.reload()
+        page.wait_for_selector("html[data-ready] .question")
+        right = 0
+        for number, question in enumerate(questions, start=1):
+            where = f"{topic}/{kind} Frage {number} ({question['type']})"
+            expect(page.locator(".session-count")).to_have_text(f"Frage {number} von {count}")
+            expect(page.locator(".question-prompt")).to_have_text(question["prompt"])
+            if wrong_every and number % wrong_every == 0:
+                self.give_up(page, question)
+                expect(page.locator(".feedback"), where).to_have_class("feedback is-wrong")
+            else:
+                self.solve(page, question, press)
+                expect(page.locator(".feedback"), where).to_have_class("feedback is-right")
+                right += 1
+            expect(page.locator(".progress-steps li").nth(number - 1)).to_have_class(
+                "step-wrong" if wrong_every and number % wrong_every == 0 else "step-right"
+            )
+            button = page.locator(".feedback button")
+            getattr(button, press)()
+        expect(page.locator(".result-score")).to_have_text(f"{right} von {count}")
+        return right
+
+    # ---------- Tests ----------
+
+    def test_navigation(self):
+        page = self.open()
+        for route in ROUTES:
+            self.goto(page, route)
+            expect(page.locator("main h1"), route).to_be_visible()
+            self.assertNotIn("konnte nicht", page.locator("main").inner_text(), route)
+        page.click('#main-nav a[href="#/grammatik"]')
+        expect(page.locator('#main-nav a[aria-current="page"]')).to_have_text("Grammatik")
+        self.assertEqual(self.errors, [])
+
+    def test_all_exercise_types_right_and_wrong(self):
+        page = self.open()
+        for topic, kind in SESSIONS:
+            with self.subTest(topic=topic, kind=kind):
+                self.play(page, topic, kind, count=5, wrong_every=3)
+        self.assertEqual(self.errors, [])
+
+    def test_progress_is_saved(self):
+        page = self.open()
+        self.play(page, "kasus", "mc", count=5, wrong_every=5)
+        page.reload()
+        self.goto(page, "#/fortschritt")
+        stats = page.locator(".stat strong").all_inner_texts()
+        self.assertEqual(stats, ["1", "5", "4", "1", "80 %"])
+        expect(page.locator(".meter-row")).to_contain_text("80 % · 4 von 5")
+        page.get_by_role("button", name="Fortschritt löschen").click()
+        page.get_by_role("button", name="Endgültig löschen").click()
+        expect(page.locator(".stat strong").first).to_have_text("0")
+
+    def test_touch(self):
+        page = self.open(viewport={"width": 1280, "height": 800}, has_touch=True)
+        for kind in ("mc", "assign", "connect"):
+            with self.subTest(kind=kind):
+                self.play(page, "personalendungen", kind, count=3, press="tap")
+        self.play(page, "konjugationen", "table", count=3, press="tap")
+
+    def test_drag_and_drop(self):
+        page = self.open("#/uebung?thema=kasus&art=assign&n=3")
+        tile = page.locator(".bank .tile").first
+        text = tile.inner_text()
+        target = page.locator("[data-slot]").nth(2)
+        start, end = tile.bounding_box(), target.bounding_box()
+        page.mouse.move(start["x"] + start["width"] / 2, start["y"] + start["height"] / 2)
+        page.mouse.down()
+        page.mouse.move(end["x"] + end["width"] / 2, end["y"] + end["height"] / 2, steps=8)
+        page.mouse.up()
+        expect(target).to_have_text(text)
+        expect(page.locator(".bank .tile")).to_have_count(4)
+
+    def test_keyboard(self):
+        page = self.open("#/uebung?thema=personalendungen&art=mc&n=3")
+        page.keyboard.press("1")
+        expect(page.locator(".feedback")).to_be_visible()
+        page.keyboard.press("Enter")
+        expect(page.locator(".session-count")).to_have_text("Frage 2 von 3")
+
+    def test_classroom_start(self):
+        page = self.open("#/unterricht")
+        page.get_by_role("button", name="Konjugationen").click()
+        page.get_by_role("button", name="Lückentext").click()
+        page.get_by_role("group", name="Anzahl der Fragen").get_by_role("button", name="5", exact=True).click()
+        page.click("#start-session")
+        expect(page.locator(".progress-steps li")).to_have_count(5)
+        expect(page.locator(".session-head h1")).to_have_text("Konjugationen · Lückentext")
+
+    def test_tug_of_war(self):
+        page = self.open("#/spiele/tauziehen")
+        questions = page.evaluate(BUILD_QUESTIONS, {"topic": "personalendungen", "type": "mc", "count": 20, "seed": SEED})
+        page.get_by_role("button", name="Spiel starten").click()
+        # Romulus antwortet immer richtig, Remus immer falsch: Sieg nach vier Zügen.
+        for turn in range(7):
+            question = questions[turn]
+            answer = question["answer"] if turn % 2 == 0 else (question["answer"] + 1) % len(question["options"])
+            page.locator(f'[data-option="{answer + 1}"]').click()
+            page.locator(".question-controls button").click()
+        expect(page.locator(".result")).to_contain_text("Team Romulus gewinnt.")
+
+    def test_memory(self):
+        page = self.open("#/spiele/paare")
+        page.get_by_role("button", name="Spiel starten").click()
+        cards = page.locator(".memory-card")
+        expect(cards).to_have_count(12)
+        positions = {}
+        for index in range(12):
+            positions.setdefault(cards.nth(index).get_attribute("data-pair"), []).append(index)
+        for first, second in positions.values():
+            cards.nth(first).click()
+            cards.nth(second).click()
+        expect(page.locator(".memory-status")).to_contain_text("Team Romulus gewinnt!")
+
+    def test_dice(self):
+        page = self.open("#/spiele/wuerfel")
+        page.get_by_role("button", name="Aufdecken").click()
+        expect(page.locator(".dice-solution .latin")).to_be_visible()
+        page.get_by_role("button", name="Nomen").click()
+        expect(page.locator(".dice-hidden")).to_be_visible()
+
+    def test_responsive(self):
+        page = self.open()
+        for width, height in ((360, 740), (768, 1024), (1366, 768), (1920, 1080), (3840, 2160)):
+            page.set_viewport_size({"width": width, "height": height})
+            for route in ROUTES:
+                with self.subTest(width=width, route=route):
+                    self.goto(page, route)
+                    overflow = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+                    self.assertLessEqual(overflow, 0)
+
+    def test_touch_targets(self):
+        page = self.open(viewport={"width": 390, "height": 844}, has_touch=True)
+        for route in ROUTES:
+            with self.subTest(route=route):
+                self.goto(page, route)
+                small = page.evaluate(
+                    """() => [...document.querySelectorAll('main button, main .button, main .chip, main select, main input[type=text]')]
+                          .filter(e => e.offsetParent)
+                          .map(e => ({ text: e.textContent.trim().slice(0, 30), h: e.getBoundingClientRect().height }))
+                          .filter(e => e.h < 40)"""
+                )
+                self.assertEqual(small, [])
+
+    def test_mobile_menu(self):
+        page = self.open(viewport={"width": 390, "height": 844})
+        expect(page.locator("#main-nav")).to_be_hidden()
+        page.click("#menu-button")
+        page.click('#main-nav a[href="#/unterricht"]')
+        expect(page.locator("main h1")).to_have_text("Unterricht")
+        expect(page.locator("#main-nav")).to_be_hidden()
+
+    def test_share_dialog_and_footer(self):
+        page = self.open("#/unterricht", permissions=["clipboard-read", "clipboard-write"])
+        expect(page.locator(".tct")).to_contain_text("TheCraftedTech")
+        page.click("#share-button")
+        dialog = page.locator("dialog.share")
+        expect(dialog.locator("svg.qr")).to_be_visible()
+        self.assertTrue(dialog.locator("input").input_value().endswith("#/unterricht"))
+        dialog.get_by_role("button", name="Link kopieren").click()
+        expect(dialog.locator(".share-status")).to_have_text("Link kopiert.")
+        self.assertTrue(page.evaluate("navigator.clipboard.readText()").endswith("#/unterricht"))
+        dialog.get_by_role("button", name="Schließen").click()
+        expect(dialog).to_have_count(0)
+
+    def test_worksheet_print(self):
+        import pymupdf
+
+        page = self.open("#/arbeitsblaetter?art=uebung&thema=konjugationen&arten=mc,cloze,table&nummer=5&loesung=1")
+        expect(page.locator(".sheet .sheet-section")).to_have_count(6)
+        page.emulate_media(media="print")
+        for selector in (".site-header", ".site-footer", "main .card", ".print-credit"):
+            expect(page.locator(selector).first).to_be_hidden()
+        expect(page.locator(".sheet")).to_be_visible()
+        document = pymupdf.open(stream=page.pdf(prefer_css_page_size=True), filetype="pdf")
+        self.assertGreaterEqual(document.page_count, 2)
+        for number, sheet in enumerate(document, start=1):
+            self.assertIn("TheCraftedTech", sheet.get_text(), f"Seite {number}")
+        self.assertIn("Lösungen", "".join(p.get_text() for p in document))
+
+    def test_worksheet_options(self):
+        page = self.open("#/arbeitsblaetter")
+        page.get_by_role("button", name="Tabelle", exact=True).click()
+        expect(page.locator(".sheet table")).to_have_count(1)
+        page.get_by_label("Leer zum Ausfüllen").check()
+        self.assertEqual(page.locator(".sheet tbody td").all_inner_texts(), [""] * 6)
+        page.get_by_role("button", name="Grammatikübersicht").click()
+        expect(page.locator(".sheet-head h2")).to_have_text("Personalendungen")
+
+    def test_offline(self):
+        page = self.open(workers="allow", clock=False)
+        expect(page.locator("#net-status")).to_have_text("Offline bereit", timeout=20000)
+        page.context.set_offline(True)
+        page.reload()
+        page.wait_for_selector("html[data-ready]")
+        expect(page.locator("#net-status")).to_have_text("Offline")
+        for route in ROUTES:
+            self.goto(page, route)
+            self.assertNotIn("konnte nicht", page.locator("main").inner_text(), route)
+        self.goto(page, "#/uebung?thema=deklinationen&art=mc&n=3")
+        expect(page.locator(".option").first).to_be_visible()
+        for path in ("assets/pdf/kasus-uebersicht.pdf", "assets/brand/tct-logo.webp", "assets/icons/icon.svg"):
+            self.assertEqual(page.evaluate("async (p) => (await fetch(p)).status", path), 200, path)
+        # Auch der Aufruf ohne „index.html“ muss offline gehen.
+        page.goto(self.base.replace("index.html", ""))
+        page.wait_for_selector("html[data-ready]")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

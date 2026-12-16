@@ -173,3 +173,34 @@
 .review li div { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
 .review li.is-right svg { color: var(--olive); }
 .review li.is-wrong svg { color: var(--wrong); }
+
+/* Tauziehen */
+.tug-board { display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-3); align-items: center; margin-bottom: var(--space-3); }
+.team { display: inline-block; padding: var(--space-2) var(--space-4); border: 3px solid var(--line); border-radius: var(--radius); background: var(--surface); font-family: var(--font-display); font-size: var(--step-1); font-weight: 700; }
+.team-0 { color: var(--rubrica); }
+.team-1 { color: var(--olive); }
+.team.active { border-color: currentColor; box-shadow: 0 0 0 2px currentColor; }
+.rope { display: flex; justify-content: space-between; align-items: center; min-height: 3rem; background: linear-gradient(var(--terra), var(--terra)) center / 100% 6px no-repeat; }
+.rope-step { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--paper); border: 2px solid var(--line-strong); }
+.rope-step.goal { width: 0.5rem; height: 2.4rem; border-radius: 3px; border-color: var(--ink); background: var(--ink); }
+.rope-step.knot { width: 2.4rem; height: 2.4rem; background: var(--rubrica); border: 4px solid var(--surface); box-shadow: 0 0 0 2px var(--ink); }
+.tug-verdict { font-size: var(--step-1); margin: 0; align-self: center; }
+@media (max-width: 40rem) { .tug-board { grid-template-columns: 1fr 1fr; } .tug-board .rope { grid-column: 1 / -1; order: 3; } }
+
+/* Paare finden */
+.memory-status { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
+.memory-status p, .memory-status h2 { margin: 0; }
+.memory-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
+@media (max-width: 34rem) { .memory-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.memory-card { min-height: clamp(5.5rem, 16vh, 9rem); padding: var(--space-2); border: 3px solid var(--line-strong); border-radius: var(--radius); background: var(--surface-sunk); font-size: var(--step-2); overflow-wrap: anywhere; line-height: 1.2; }
+.memory-card.open { background: var(--surface); border-color: var(--rubrica); }
+.memory-card.found { border-color: var(--olive); background: var(--olive-soft); color: var(--ink); }
+.memory-back { font-family: var(--font-display); color: var(--ink-soft); }
+
+/* Formenwürfel */
+.dice { text-align: center; }
+.dice .question-latin { margin-bottom: var(--space-2); }
+.dice-row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); margin: var(--space-4) 0; }
+.die { padding: var(--space-3) var(--space-4); border: 3px solid var(--rubrica); border-radius: var(--radius); background: var(--paper); font-family: var(--font-display); font-size: var(--step-2); font-weight: 700; }
+.dice-solution { min-height: 9rem; display: grid; place-content: center; }
+.dice-hidden { font-size: var(--step-4); color: var(--line-strong); margin: 0 auto; }

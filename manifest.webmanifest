@@ -1,0 +1,30 @@
+{
+  "id": "./",
+  "name": "Latina – Latein-Grammatik",
+  "short_name": "Latina",
+  "description": "Latein-Grammatik gemeinsam üben: Erklärungen, Übungen, Lernspiele und Arbeitsblätter. Ohne Konto, auch offline.",
+  "lang": "de",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3ebdd",
+  "theme_color": "#993a31",
+  "categories": ["education"],
+  "icons": [
+    { "src": "assets/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Übung starten", "short_name": "Unterricht", "url": "./#/unterricht", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Grammatik nachschlagen", "short_name": "Grammatik", "url": "./#/grammatik", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Lernspiele", "url": "./#/spiele", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] }
+  ],
+  "screenshots": [
+    { "src": "assets/screenshots/tafel.png", "sizes": "1280x800", "type": "image/png", "form_factor": "wide", "label": "Übung an der Tafel" },
+    { "src": "assets/screenshots/handy.png", "sizes": "390x844", "type": "image/png", "form_factor": "narrow", "label": "Übung in drei Schritten starten" }
+  ]
+}
