@@ -1,0 +1,20 @@
+/* Druckansicht: nur Inhalt, keine Bedienelemente. */
+@media print {
+  @page { size: A4; margin: 16mm; }
+  html, html.large-text { font-size: 11pt; }
+  body { background: #fff; color: #000; min-height: 0; }
+  .site-header, .site-footer, .no-print, .toast, button, .button, .visually-hidden { display: none !important; }
+  main { max-width: none; margin: 0; padding: 0; }
+  .page-head p { font-size: 11pt; }
+  h1 { font-size: 18pt; }
+  h2 { font-size: 13pt; break-after: avoid; }
+  table.grammar { background: #fff; max-width: none; }
+  table.grammar th, table.grammar td { border-color: #777; padding: 3pt 6pt; }
+  table.grammar thead th { background: #eee; }
+  table.grammar td { font-size: 11pt; }
+  .table-wrap { overflow: visible; break-inside: avoid; }
+  .tip { background: #fff; font-size: 11pt; break-inside: avoid; }
+  .examples li { border-color: #ccc; }
+  .examples .latin { font-size: 11pt; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
