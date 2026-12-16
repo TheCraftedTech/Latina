@@ -77,6 +77,34 @@ export function questionKey(q) {
   return `${q.type}|${pairs.sort().join(';')}`;
 }
 
+/** Sichtbare Lösung einer Einzelfrage; null bei Aufgaben mit mehreren Lösungen. */
+export function solutionText(q) {
+  if (q.type === 'cloze') return q.answer;
+  if (q.type === 'mc') return q.options[q.answer];
+  return null;
+}
+
+/** Ergäbe das Einfügen an dieser Stelle dreimal dieselbe Lösung nacheinander? */
+function makesTriple(list, at, question) {
+  const near = [...list.slice(Math.max(0, at - 2), at), question, ...list.slice(at, at + 2)].map(solutionText);
+  return near.some((value, i) => i > 1 && value !== null && near[i - 1] === value && near[i - 2] === value);
+}
+
+/** Ordnet so um, dass dieselbe Lösung nicht dreimal direkt nacheinander kommt. */
+export function spreadSolutions(questions) {
+  const ordered = [];
+  const waiting = [];
+  for (const question of questions) {
+    (makesTriple(ordered, ordered.length, question) ? waiting : ordered).push(question);
+  }
+  for (const question of waiting) {
+    let at = ordered.length;
+    while (at >= 0 && makesTriple(ordered, at, question)) at -= 1;
+    ordered.splice(at < 0 ? ordered.length : at, 0, question);
+  }
+  return ordered;
+}
+
 /** Reihenfolge der Übungsarten im gemischten Modus. */
 function mixedPlan(available, count, rng) {
   const bag = available.flatMap((type) => Array(MIX_WEIGHTS[type] ?? 0).fill(type));
@@ -128,5 +156,5 @@ export function buildSession({ topic: topicId, type: wanted, count }, data, sett
     }
     if (fallback ?? repeat) questions.push(fallback ?? repeat);
   }
-  return questions;
+  return spreadSolutions(questions);
 }

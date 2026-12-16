@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadTestData } from './helpers.js';
 import { TOPICS, TYPES } from '../../js/exercises/catalog.js';
-import { buildSession, resolveSelection, GENERATORS } from '../../js/exercises/session.js';
+import { buildSession, resolveSelection, solutionText, spreadSolutions, GENERATORS } from '../../js/exercises/session.js';
 import { createRandom } from '../../js/core/random.js';
 import { createStore, STORAGE_KEY } from '../../js/core/storage.js';
 import { analyzeNounForm } from '../../js/grammar/nouns.js';
@@ -131,4 +131,19 @@ test('kaputter oder gesperrter Speicher stört nicht', () => {
   store.recordAnswer('kasus', true);
   assert.equal(store.snapshot().totals.correct, 1);
   createStore(null).recordAnswer('kasus', true);
+});
+
+test('dieselbe Lösung kommt nicht dreimal direkt nacheinander', () => {
+  const q = (answer) => ({ type: 'cloze', answer });
+  const spread = spreadSolutions(['a', 'a', 'a', 'a', 'b', 'c'].map(q)).map(solutionText);
+  assert.deepEqual(spread, ['a', 'a', 'b', 'c', 'a', 'a']);
+
+  for (let seed = 1; seed <= 200; seed += 1) {
+    const round = buildSession({ topic: 'personalendungen', type: 'cloze', count: 8 }, data, {}, createRandom(seed));
+    const answers = round.map(solutionText);
+    assert.equal(answers.length, 8);
+    answers.forEach((answer, i) => {
+      assert.ok(!(i > 1 && answers[i - 1] === answer && answers[i - 2] === answer), `Startwert ${seed}`);
+    });
+  }
 });
