@@ -2,7 +2,7 @@
 // Die Liste zwischen den Markierungen schreibt tools/build_precache.py – nach jeder Änderung ausführen.
 
 /* precache:start */
-const VERSION = 'f608b6c77494';
+const VERSION = '2f9836c569b4';
 const FILES = [
   "index.html",
   "offline.html",
@@ -67,6 +67,7 @@ const FILES = [
   "js/views/grammar.js",
   "js/views/help.js",
   "js/views/home.js",
+  "js/views/offline-panel.js",
   "js/views/progress.js",
   "js/views/session.js",
   "js/views/settings.js",

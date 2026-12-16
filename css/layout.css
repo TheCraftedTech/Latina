@@ -56,6 +56,7 @@
   background: var(--olive);
 }
 .net-status[data-online="false"]::before { background: var(--terra); }
+.offline-link { color: inherit; }
 
 .site-header .menu-button { display: none; color: #fbf0e2; }
 .site-header .menu-button:hover { background: var(--rubrica-dark); }
