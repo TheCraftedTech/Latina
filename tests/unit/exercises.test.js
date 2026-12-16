@@ -147,3 +147,12 @@ test('dieselbe Lösung kommt nicht dreimal direkt nacheinander', () => {
     });
   }
 });
+
+test('nach dem Nominativ Singular wird nicht gefragt, weil er in der Frage steht', () => {
+  for (const type of ['mc', 'cloze']) {
+    for (let seed = 1; seed <= 100; seed += 1) {
+      const round = buildSession({ topic: 'deklinationen', type, count: 10 }, data, {}, createRandom(seed));
+      for (const q of round) assert.ok(!q.prompt.includes('Nominativ Singular von „'), q.prompt);
+    }
+  }
+});

@@ -41,6 +41,13 @@ function pickNounForm(ctx, noun = ctx.rng.pick(enabledNouns(ctx))) {
   return { noun, forms, number, caseIndex, case: CASE_IDS[caseIndex], form: forms[number][caseIndex] };
 }
 
+/** Wie pickNounForm, aber nie der Nominativ Singular – der steht schon in der Frage. */
+function pickAskedForm(ctx) {
+  let picked = pickNounForm(ctx);
+  while (picked.number === 'sg' && picked.caseIndex === 0) picked = pickNounForm(ctx, picked.noun);
+  return picked;
+}
+
 const textsOf = (forms) => unique([...forms.sg, ...forms.pl].map((f) => f.text));
 
 export const deklinationen = {
@@ -56,7 +63,7 @@ export const deklinationen = {
         explanation: `${lemma(ctx, noun)} (${noun.de}) gehört zur ${groupOf(noun).name}. Der Genitiv verrät es.`
       });
     }
-    const { noun, form, number, case: caseId } = pickNounForm(ctx);
+    const { noun, form, number, case: caseId } = variant === 'form' ? pickAskedForm(ctx) : pickNounForm(ctx);
     if (variant === 'form') {
       const wanted = determination(ctx, { case: caseId, number });
       return choice(ctx, {
@@ -77,7 +84,7 @@ export const deklinationen = {
     });
   },
   cloze(ctx) {
-    const picked = pickNounForm(ctx);
+    const picked = pickAskedForm(ctx);
     const { noun, forms, number, case: caseId, form } = picked;
     if (!endingOf(form)) return null;
     const wanted = determination(ctx, { case: caseId, number });
