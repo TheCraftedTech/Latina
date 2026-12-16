@@ -1,0 +1,12 @@
+{
+  "name": "latina",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interaktive Latein-Grammatikplattform für den Unterricht",
+  "scripts": {
+    "test": "node --test tests/unit/",
+    "serve": "python -m http.server 8000",
+    "precache": "python tools/build_precache.py"
+  }
+}

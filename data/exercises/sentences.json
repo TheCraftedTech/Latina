@@ -1,0 +1,83 @@
+{
+  "roles": [
+    { "id": "subjekt", "name": "Subjekt", "question": "Wer oder was tut etwas?" },
+    { "id": "praedikat", "name": "Prädikat", "question": "Was wird getan? Was geschieht?" },
+    { "id": "akkobjekt", "name": "Akkusativobjekt", "question": "Wen oder was?" },
+    { "id": "datobjekt", "name": "Dativobjekt", "question": "Wem?" },
+    { "id": "genattribut", "name": "Genitivattribut", "question": "Wessen?" },
+    { "id": "adjattribut", "name": "Adjektivattribut", "question": "Was für ein? Welcher?" },
+    { "id": "adverbiale", "name": "Adverbiale", "question": "Wo? Wohin? Wie? Wann? Mit wem?" },
+    { "id": "praedikatsnomen", "name": "Prädikatsnomen", "question": "Was oder wie ist jemand?" }
+  ],
+  "sentences": [
+    { "la": "Dominus servum vocat.", "de": "Der Herr ruft den Sklaven.", "parts": [
+      { "text": "Dominus", "role": "subjekt", "case": "nom" },
+      { "text": "servum", "role": "akkobjekt", "case": "akk" },
+      { "text": "vocat", "role": "praedikat" } ] },
+    { "la": "Puella in horto sedet.", "de": "Das Mädchen sitzt im Garten.", "parts": [
+      { "text": "Puella", "role": "subjekt", "case": "nom" },
+      { "text": "in horto", "role": "adverbiale", "case": "abl" },
+      { "text": "sedet", "role": "praedikat" } ] },
+    { "la": "Mercator servo donum dat.", "de": "Der Kaufmann gibt dem Sklaven ein Geschenk.", "parts": [
+      { "text": "Mercator", "role": "subjekt", "case": "nom" },
+      { "text": "servo", "role": "datobjekt", "case": "dat" },
+      { "text": "donum", "role": "akkobjekt", "case": "akk" },
+      { "text": "dat", "role": "praedikat" } ] },
+    { "la": "Marcus amicus est.", "de": "Marcus ist ein Freund.", "parts": [
+      { "text": "Marcus", "role": "subjekt", "case": "nom" },
+      { "text": "amicus", "role": "praedikatsnomen", "case": "nom" },
+      { "text": "est", "role": "praedikat" } ] },
+    { "la": "Villa senatoris magna est.", "de": "Das Landhaus des Senators ist groß.", "parts": [
+      { "text": "Villa", "role": "subjekt", "case": "nom" },
+      { "text": "senatoris", "role": "genattribut", "case": "gen" },
+      { "text": "magna", "role": "praedikatsnomen", "case": "nom" },
+      { "text": "est", "role": "praedikat" } ] },
+    { "la": "Servi cum ancillis laborant.", "de": "Die Sklaven arbeiten mit den Sklavinnen.", "parts": [
+      { "text": "Servi", "role": "subjekt", "case": "nom" },
+      { "text": "cum ancillis", "role": "adverbiale", "case": "abl" },
+      { "text": "laborant", "role": "praedikat" } ] },
+    { "la": "Magister pueris verba dicit.", "de": "Der Lehrer sagt den Jungen Worte.", "parts": [
+      { "text": "Magister", "role": "subjekt", "case": "nom" },
+      { "text": "pueris", "role": "datobjekt", "case": "dat" },
+      { "text": "verba", "role": "akkobjekt", "case": "akk" },
+      { "text": "dicit", "role": "praedikat" } ] },
+    { "la": "Amicus domini ridet.", "de": "Der Freund des Herrn lacht.", "parts": [
+      { "text": "Amicus", "role": "subjekt", "case": "nom" },
+      { "text": "domini", "role": "genattribut", "case": "gen" },
+      { "text": "ridet", "role": "praedikat" } ] },
+    { "la": "Senatores ad forum veniunt.", "de": "Die Senatoren kommen zum Marktplatz.", "parts": [
+      { "text": "Senatores", "role": "subjekt", "case": "nom" },
+      { "text": "ad forum", "role": "adverbiale", "case": "akk" },
+      { "text": "veniunt", "role": "praedikat" } ] },
+    { "la": "Templum novum est.", "de": "Der Tempel ist neu.", "parts": [
+      { "text": "Templum", "role": "subjekt", "case": "nom" },
+      { "text": "novum", "role": "praedikatsnomen", "case": "nom" },
+      { "text": "est", "role": "praedikat" } ] },
+    { "la": "Pueri equos vident.", "de": "Die Jungen sehen die Pferde.", "parts": [
+      { "text": "Pueri", "role": "subjekt", "case": "nom" },
+      { "text": "equos", "role": "akkobjekt", "case": "akk" },
+      { "text": "vident", "role": "praedikat" } ] },
+    { "la": "Pater puero equum dat.", "de": "Der Vater gibt dem Jungen ein Pferd.", "parts": [
+      { "text": "Pater", "role": "subjekt", "case": "nom" },
+      { "text": "puero", "role": "datobjekt", "case": "dat" },
+      { "text": "equum", "role": "akkobjekt", "case": "akk" },
+      { "text": "dat", "role": "praedikat" } ] },
+    { "la": "Uxor senatoris villam amat.", "de": "Die Ehefrau des Senators liebt das Landhaus.", "parts": [
+      { "text": "Uxor", "role": "subjekt", "case": "nom" },
+      { "text": "senatoris", "role": "genattribut", "case": "gen" },
+      { "text": "villam", "role": "akkobjekt", "case": "akk" },
+      { "text": "amat", "role": "praedikat" } ] },
+    { "la": "Femina misera clamat.", "de": "Die unglückliche Frau schreit.", "parts": [
+      { "text": "Femina", "role": "subjekt", "case": "nom" },
+      { "text": "misera", "role": "adjattribut", "case": "nom" },
+      { "text": "clamat", "role": "praedikat" } ] },
+    { "la": "Soror magna voce clamat.", "de": "Die Schwester schreit mit lauter Stimme.", "parts": [
+      { "text": "Soror", "role": "subjekt", "case": "nom" },
+      { "text": "magna voce", "role": "adverbiale", "case": "abl" },
+      { "text": "clamat", "role": "praedikat" } ] },
+    { "la": "Domina ancillam laudat.", "de": "Die Herrin lobt die Sklavin.", "parts": [
+      { "text": "Domina", "role": "subjekt", "case": "nom" },
+      { "text": "ancillam", "role": "akkobjekt", "case": "akk" },
+      { "text": "laudat", "role": "praedikat" } ] }
+  ]
+}

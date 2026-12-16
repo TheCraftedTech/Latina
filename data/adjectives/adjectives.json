@@ -1,0 +1,9 @@
+[
+  { "id": "bonus", "nomM": "bonus", "stem": "bon", "de": "gut" },
+  { "id": "magnus", "nomM": "magnus", "stem": "magn", "de": "groß" },
+  { "id": "parvus", "nomM": "parvus", "stem": "parv", "de": "klein" },
+  { "id": "novus", "nomM": "novus", "stem": "nov", "de": "neu" },
+  { "id": "clarus", "nomM": "clarus", "stem": "clar", "de": "berühmt" },
+  { "id": "pulcher", "nomM": "pulcher", "stem": "pulchr", "de": "schön" },
+  { "id": "miser", "nomM": "miser", "stem": "miser", "de": "unglücklich" }
+]

@@ -1,0 +1,75 @@
+[
+  {
+    "id": "personal",
+    "title": "Personalpronomen: ich, du, wir, ihr",
+    "groups": [
+      {
+        "label": "",
+        "columns": ["ich", "du", "wir", "ihr"],
+        "rows": [
+          ["ego", "tu", "nos", "vos"],
+          ["mei", "tui", "nostri / nostrum", "vestri / vestrum"],
+          ["mihi", "tibi", "nobis", "vobis"],
+          ["me", "te", "nos", "vos"],
+          ["me", "te", "nobis", "vobis"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "is-ea-id",
+    "title": "is, ea, id (er, sie, es; dieser, diese, dieses)",
+    "groups": [
+      {
+        "label": "Singular",
+        "columns": ["maskulin", "feminin", "neutrum"],
+        "rows": [
+          ["is", "ea", "id"],
+          ["eius", "eius", "eius"],
+          ["ei", "ei", "ei"],
+          ["eum", "eam", "id"],
+          ["eo", "ea", "eo"]
+        ]
+      },
+      {
+        "label": "Plural",
+        "columns": ["maskulin", "feminin", "neutrum"],
+        "rows": [
+          ["ii", "eae", "ea"],
+          ["eorum", "earum", "eorum"],
+          ["iis", "iis", "iis"],
+          ["eos", "eas", "ea"],
+          ["iis", "iis", "iis"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hic",
+    "title": "hic, haec, hoc (dieser, diese, dieses hier)",
+    "groups": [
+      {
+        "label": "Singular",
+        "columns": ["maskulin", "feminin", "neutrum"],
+        "rows": [
+          ["hic", "haec", "hoc"],
+          ["huius", "huius", "huius"],
+          ["huic", "huic", "huic"],
+          ["hunc", "hanc", "hoc"],
+          ["hoc", "hac", "hoc"]
+        ]
+      },
+      {
+        "label": "Plural",
+        "columns": ["maskulin", "feminin", "neutrum"],
+        "rows": [
+          ["hi", "hae", "haec"],
+          ["horum", "harum", "horum"],
+          ["his", "his", "his"],
+          ["hos", "has", "haec"],
+          ["his", "his", "his"]
+        ]
+      }
+    ]
+  }
+]

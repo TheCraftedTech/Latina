@@ -1,0 +1,24 @@
+{
+  "cases": [
+    { "id": "nom", "name": "Nominativ", "short": "Nom.", "question": "Wer oder was?", "function": "Subjekt, Prädikatsnomen", "example": { "la": "Puella ridet.", "mark": "Puella", "de": "Das Mädchen lacht." } },
+    { "id": "gen", "name": "Genitiv", "short": "Gen.", "question": "Wessen?", "function": "Attribut (Zugehörigkeit, Besitz)", "example": { "la": "Villa senatoris magna est.", "mark": "senatoris", "de": "Das Landhaus des Senators ist groß." } },
+    { "id": "dat", "name": "Dativ", "short": "Dat.", "question": "Wem?", "function": "Dativobjekt", "example": { "la": "Mercator feminae donum dat.", "mark": "feminae", "de": "Der Kaufmann gibt der Frau ein Geschenk." } },
+    { "id": "akk", "name": "Akkusativ", "short": "Akk.", "question": "Wen oder was?", "function": "Akkusativobjekt, Richtung (wohin?)", "example": { "la": "Dominus servum vocat.", "mark": "servum", "de": "Der Herr ruft den Sklaven." } },
+    { "id": "abl", "name": "Ablativ", "short": "Abl.", "question": "Womit? Wodurch? Wo? Wann?", "function": "Adverbiale Bestimmung", "example": { "la": "Puella in horto sedet.", "mark": "horto", "de": "Das Mädchen sitzt im Garten." } }
+  ],
+  "numbers": [
+    { "id": "sg", "name": "Singular", "short": "Sg." },
+    { "id": "pl", "name": "Plural", "short": "Pl." }
+  ],
+  "genders": { "m": "maskulinum", "f": "femininum", "n": "neutrum" },
+  "types": {
+    "a": { "name": "a-Deklination", "sg": ["a", "ae", "ae", "am", "a"], "pl": ["ae", "arum", "is", "as", "is"] },
+    "o": { "name": "o-Deklination (maskulin auf -us)", "sg": ["us", "i", "o", "um", "o"], "pl": ["i", "orum", "is", "os", "is"] },
+    "o-er": { "name": "o-Deklination (maskulin auf -r)", "sg": [null, "i", "o", "um", "o"], "pl": ["i", "orum", "is", "os", "is"] },
+    "o-n": { "name": "o-Deklination (neutrum)", "sg": ["um", "i", "o", "um", "o"], "pl": ["a", "orum", "is", "a", "is"] },
+    "kons": { "name": "konsonantische Deklination (m./f.)", "sg": [null, "is", "i", "em", "e"], "pl": ["es", "um", "ibus", "es", "ibus"] },
+    "kons-n": { "name": "konsonantische Deklination (neutrum)", "sg": [null, "is", "i", null, "e"], "pl": ["a", "um", "ibus", "a", "ibus"] },
+    "u": { "name": "u-Deklination", "sg": ["us", "us", "ui", "um", "u"], "pl": ["us", "uum", "ibus", "us", "ibus"] },
+    "e": { "name": "e-Deklination", "sg": ["es", "ei", "ei", "em", "e"], "pl": ["es", "erum", "ebus", "es", "ebus"] }
+  }
+}

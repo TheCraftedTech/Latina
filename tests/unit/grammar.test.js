@@ -1,0 +1,206 @@
+// Die erwarteten Formen sind von Hand geschrieben und bewusst nicht aus den Daten abgeleitet.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { loadTestData } from './helpers.js';
+import { byId } from '../../js/core/data.js';
+import { conjugate, imperative, infinitive, germanForm, analyzeVerbForm } from '../../js/grammar/verbs.js';
+import { decline, declineAdjective, analyzeNounForm } from '../../js/grammar/nouns.js';
+import { buildTables, staticTable } from '../../js/grammar/tables.js';
+
+const data = await loadTestData();
+const verb = (id) => byId(data.verbs, id);
+const noun = (id) => byId(data.nouns, id);
+const words = (forms) => forms.map((f) => f.text).join(' ');
+
+const VERB_PARADIGMS = {
+  amare: {
+    praesens: 'amo amas amat amamus amatis amant',
+    imperfekt: 'amabam amabas amabat amabamus amabatis amabant',
+    perfekt: 'amavi amavisti amavit amavimus amavistis amaverunt',
+    imperative: ['ama', 'amate']
+  },
+  monere: {
+    praesens: 'moneo mones monet monemus monetis monent',
+    imperfekt: 'monebam monebas monebat monebamus monebatis monebant',
+    perfekt: 'monui monuisti monuit monuimus monuistis monuerunt',
+    imperative: ['mone', 'monete']
+  },
+  regere: {
+    praesens: 'rego regis regit regimus regitis regunt',
+    imperfekt: 'regebam regebas regebat regebamus regebatis regebant',
+    perfekt: 'rexi rexisti rexit reximus rexistis rexerunt',
+    imperative: ['rege', 'regite']
+  },
+  audire: {
+    praesens: 'audio audis audit audimus auditis audiunt',
+    imperfekt: 'audiebam audiebas audiebat audiebamus audiebatis audiebant',
+    perfekt: 'audivi audivisti audivit audivimus audivistis audiverunt',
+    imperative: ['audi', 'audite']
+  },
+  capere: {
+    praesens: 'capio capis capit capimus capitis capiunt',
+    imperfekt: 'capiebam capiebas capiebat capiebamus capiebatis capiebant',
+    perfekt: 'cepi cepisti cepit cepimus cepistis ceperunt',
+    imperative: ['cape', 'capite']
+  },
+  esse: {
+    praesens: 'sum es est sumus estis sunt',
+    imperfekt: 'eram eras erat eramus eratis erant',
+    perfekt: 'fui fuisti fuit fuimus fuistis fuerunt',
+    imperative: ['es', 'este']
+  },
+  posse: {
+    praesens: 'possum potes potest possumus potestis possunt',
+    imperfekt: 'poteram poteras poterat poteramus poteratis poterant',
+    perfekt: 'potui potuisti potuit potuimus potuistis potuerunt',
+    imperative: null
+  }
+};
+
+test('Konjugationen stimmen mit den Musterformen überein', () => {
+  for (const [id, expected] of Object.entries(VERB_PARADIGMS)) {
+    for (const tense of ['praesens', 'imperfekt', 'perfekt']) {
+      assert.equal(words(conjugate(verb(id), data.paradigms, tense)), expected[tense], `${id} ${tense}`);
+    }
+    assert.deepEqual(imperative(verb(id), data.paradigms), expected.imperative, `Imperativ ${id}`);
+  }
+});
+
+test('1. Person Präsens und Perfekt aller Verben', () => {
+  const expected = {
+    amare: 'amo amavi', vocare: 'voco vocavi', laudare: 'laudo laudavi', portare: 'porto portavi',
+    clamare: 'clamo clamavi', laborare: 'laboro laboravi', intrare: 'intro intravi',
+    monere: 'moneo monui', videre: 'video vidi', habere: 'habeo habui', sedere: 'sedeo sedi',
+    ridere: 'rideo risi', timere: 'timeo timui', tacere: 'taceo tacui',
+    regere: 'rego rexi', mittere: 'mitto misi', ducere: 'duco duxi', dicere: 'dico dixi',
+    currere: 'curro cucurri', legere: 'lego legi', scribere: 'scribo scripsi',
+    audire: 'audio audivi', venire: 'venio veni', dormire: 'dormio dormivi', sentire: 'sentio sensi',
+    capere: 'capio cepi', facere: 'facio feci', esse: 'sum fui', posse: 'possum potui'
+  };
+  assert.deepEqual(data.verbs.map((v) => v.id).sort(), Object.keys(expected).sort());
+  for (const v of data.verbs) {
+    const forms = `${conjugate(v, data.paradigms, 'praesens')[0].text} ${conjugate(v, data.paradigms, 'perfekt')[0].text}`;
+    assert.equal(forms, expected[v.id], v.id);
+    assert.equal(infinitive(v, data.paradigms), v.id);
+  }
+});
+
+test('unregelmäßige Imperative', () => {
+  assert.deepEqual(imperative(verb('dicere'), data.paradigms), ['dic', 'dicite']);
+  assert.deepEqual(imperative(verb('ducere'), data.paradigms), ['duc', 'ducite']);
+  assert.deepEqual(imperative(verb('facere'), data.paradigms), ['fac', 'facite']);
+});
+
+test('Segmente ergeben zusammen die Form', () => {
+  for (const v of data.verbs) {
+    for (const tense of ['praesens', 'imperfekt', 'perfekt']) {
+      for (const form of conjugate(v, data.paradigms, tense)) {
+        assert.equal(form.segments.map((s) => s.text).join(''), form.text);
+      }
+    }
+  }
+  assert.deepEqual(
+    conjugate(verb('amare'), data.paradigms, 'imperfekt')[3].segments.map((s) => s.text),
+    ['am', 'a', 'ba', 'mus']
+  );
+});
+
+test('deutsche Formen', () => {
+  assert.equal(germanForm(verb('amare'), 'praesens', 3), 'wir lieben');
+  assert.equal(germanForm(verb('venire'), 'perfekt', 0), 'ich bin gekommen');
+  assert.equal(germanForm(verb('videre'), 'imperfekt', 2), 'er/sie/es sah');
+});
+
+test('mehrdeutige Verbformen werden vollständig erkannt', () => {
+  const venit = analyzeVerbForm('venit', verb('venire'), data.paradigms);
+  assert.deepEqual(venit.map((a) => a.tense), ['praesens', 'perfekt']);
+});
+
+const NOUN_PARADIGMS = {
+  puella: ['puella puellae puellae puellam puella', 'puellae puellarum puellis puellas puellis'],
+  dominus: ['dominus domini domino dominum domino', 'domini dominorum dominis dominos dominis'],
+  puer: ['puer pueri puero puerum puero', 'pueri puerorum pueris pueros pueris'],
+  ager: ['ager agri agro agrum agro', 'agri agrorum agris agros agris'],
+  vir: ['vir viri viro virum viro', 'viri virorum viris viros viris'],
+  templum: ['templum templi templo templum templo', 'templa templorum templis templa templis'],
+  senator: [
+    'senator senatoris senatori senatorem senatore',
+    'senatores senatorum senatoribus senatores senatoribus'
+  ],
+  pater: ['pater patris patri patrem patre', 'patres patrum patribus patres patribus'],
+  rex: ['rex regis regi regem rege', 'reges regum regibus reges regibus'],
+  homo: ['homo hominis homini hominem homine', 'homines hominum hominibus homines hominibus'],
+  nomen: ['nomen nominis nomini nomen nomine', 'nomina nominum nominibus nomina nominibus'],
+  tempus: ['tempus temporis tempori tempus tempore', 'tempora temporum temporibus tempora temporibus'],
+  manus: ['manus manus manui manum manu', 'manus manuum manibus manus manibus'],
+  res: ['res rei rei rem re', 'res rerum rebus res rebus'],
+  dies: ['dies diei diei diem die', 'dies dierum diebus dies diebus']
+};
+
+test('Deklinationen stimmen mit den Musterformen überein', () => {
+  for (const [id, [sg, pl]] of Object.entries(NOUN_PARADIGMS)) {
+    const forms = decline(noun(id), data.declensions);
+    assert.equal(words(forms.sg), sg, `${id} Sg.`);
+    assert.equal(words(forms.pl), pl, `${id} Pl.`);
+  }
+});
+
+test('Genitive aller Nomen', () => {
+  const expected = 'puellae dominae villae viae silvae feminae ancillae amicae domini amici servi horti equi ' +
+    'pueri agri magistri viri templi fori doni oppidi verbi senatoris mercatoris clamoris patris matris sororis ' +
+    'uxoris regis legis vocis militis hominis nominis temporis corporis fluminis manus senatus rei diei';
+  assert.equal(data.nouns.map((n) => decline(n, data.declensions).sg[1].text).join(' '), expected);
+});
+
+test('Nominativ Singular entspricht dem Wörterbucheintrag', () => {
+  for (const n of data.nouns) assert.equal(decline(n, data.declensions).sg[0].text, n.nom, n.id);
+});
+
+test('Adjektive', () => {
+  const pulcher = declineAdjective(byId(data.adjectives, 'pulcher'), data.declensions);
+  assert.equal(words(pulcher.m.sg), 'pulcher pulchri pulchro pulchrum pulchro');
+  assert.equal(words(pulcher.f.sg), 'pulchra pulchrae pulchrae pulchram pulchra');
+  assert.equal(words(pulcher.n.pl), 'pulchra pulchrorum pulchris pulchra pulchris');
+  const miser = declineAdjective(byId(data.adjectives, 'miser'), data.declensions);
+  assert.equal(miser.m.sg[1].text, 'miseri');
+  assert.equal(miser.f.sg[0].text, 'misera');
+  const bonus = declineAdjective(byId(data.adjectives, 'bonus'), data.declensions);
+  assert.equal(words(bonus.m.pl), 'boni bonorum bonis bonos bonis');
+});
+
+test('mehrdeutige Nomenformen', () => {
+  assert.deepEqual(analyzeNounForm('puellae', noun('puella'), data.declensions), [
+    { case: 'gen', number: 'sg' }, { case: 'dat', number: 'sg' }, { case: 'nom', number: 'pl' }
+  ]);
+});
+
+test('Pronomen: hic und is', () => {
+  const [sg, pl] = buildTables(data, { kind: 'pronoun', id: 'hic' });
+  assert.equal(sg.rows.map((r) => r.cells[1].text).join(' '), 'haec huius huic hanc hac');
+  assert.equal(pl.rows.map((r) => r.cells[0].text).join(' '), 'hi horum his hos his');
+  const [isSg] = buildTables(data, { kind: 'pronoun', id: 'is-ea-id' });
+  assert.equal(isSg.rows.map((r) => r.cells[2].text).join(' '), 'id eius ei id eo');
+});
+
+test('jede Tabelle in den Themen lässt sich erzeugen und ist rechteckig', () => {
+  for (const topic of data.topics) {
+    for (const block of topic.blocks.filter((b) => b.type === 'table')) {
+      const tables = block.source ? buildTables(data, block.source) : [staticTable(block)];
+      for (const table of tables) {
+        assert.ok(table.rows.length > 0, topic.id);
+        for (const row of table.rows) assert.equal(row.cells.length, table.columns.length, `${topic.id} ${row.label}`);
+      }
+    }
+  }
+});
+
+test('IDs sind eindeutig und Sätze passen zu ihren Teilen', () => {
+  for (const list of [data.verbs, data.nouns, data.adjectives, data.pronouns, data.topics]) {
+    assert.equal(new Set(list.map((e) => e.id)).size, list.length);
+  }
+  const roles = new Set(data.sentences.roles.map((r) => r.id));
+  for (const sentence of data.sentences.sentences) {
+    assert.equal(sentence.parts.map((p) => p.text).join(' ') + '.', sentence.la);
+    for (const part of sentence.parts) assert.ok(roles.has(part.role), part.role);
+  }
+});

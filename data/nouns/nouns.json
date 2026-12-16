@@ -1,0 +1,51 @@
+[
+  { "id": "puella", "nom": "puella", "stem": "puell", "type": "a", "gender": "f", "de": "das Mädchen" },
+  { "id": "domina", "nom": "domina", "stem": "domin", "type": "a", "gender": "f", "de": "die Herrin" },
+  { "id": "villa", "nom": "villa", "stem": "vill", "type": "a", "gender": "f", "de": "das Landhaus" },
+  { "id": "via", "nom": "via", "stem": "vi", "type": "a", "gender": "f", "de": "der Weg, die Straße" },
+  { "id": "silva", "nom": "silva", "stem": "silv", "type": "a", "gender": "f", "de": "der Wald" },
+  { "id": "femina", "nom": "femina", "stem": "femin", "type": "a", "gender": "f", "de": "die Frau" },
+  { "id": "ancilla", "nom": "ancilla", "stem": "ancill", "type": "a", "gender": "f", "de": "die Sklavin" },
+  { "id": "amica", "nom": "amica", "stem": "amic", "type": "a", "gender": "f", "de": "die Freundin" },
+
+  { "id": "dominus", "nom": "dominus", "stem": "domin", "type": "o", "gender": "m", "de": "der Herr" },
+  { "id": "amicus", "nom": "amicus", "stem": "amic", "type": "o", "gender": "m", "de": "der Freund" },
+  { "id": "servus", "nom": "servus", "stem": "serv", "type": "o", "gender": "m", "de": "der Sklave" },
+  { "id": "hortus", "nom": "hortus", "stem": "hort", "type": "o", "gender": "m", "de": "der Garten" },
+  { "id": "equus", "nom": "equus", "stem": "equ", "type": "o", "gender": "m", "de": "das Pferd" },
+
+  { "id": "puer", "nom": "puer", "stem": "puer", "type": "o-er", "gender": "m", "de": "der Junge" },
+  { "id": "ager", "nom": "ager", "stem": "agr", "type": "o-er", "gender": "m", "de": "der Acker, das Feld" },
+  { "id": "magister", "nom": "magister", "stem": "magistr", "type": "o-er", "gender": "m", "de": "der Lehrer" },
+  { "id": "vir", "nom": "vir", "stem": "vir", "type": "o-er", "gender": "m", "de": "der Mann" },
+
+  { "id": "templum", "nom": "templum", "stem": "templ", "type": "o-n", "gender": "n", "de": "der Tempel" },
+  { "id": "forum", "nom": "forum", "stem": "for", "type": "o-n", "gender": "n", "de": "der Marktplatz" },
+  { "id": "donum", "nom": "donum", "stem": "don", "type": "o-n", "gender": "n", "de": "das Geschenk" },
+  { "id": "oppidum", "nom": "oppidum", "stem": "oppid", "type": "o-n", "gender": "n", "de": "die Stadt" },
+  { "id": "verbum", "nom": "verbum", "stem": "verb", "type": "o-n", "gender": "n", "de": "das Wort" },
+
+  { "id": "senator", "nom": "senator", "stem": "senator", "type": "kons", "gender": "m", "de": "der Senator" },
+  { "id": "mercator", "nom": "mercator", "stem": "mercator", "type": "kons", "gender": "m", "de": "der Kaufmann" },
+  { "id": "clamor", "nom": "clamor", "stem": "clamor", "type": "kons", "gender": "m", "de": "das Geschrei" },
+  { "id": "pater", "nom": "pater", "stem": "patr", "type": "kons", "gender": "m", "de": "der Vater" },
+  { "id": "mater", "nom": "mater", "stem": "matr", "type": "kons", "gender": "f", "de": "die Mutter" },
+  { "id": "soror", "nom": "soror", "stem": "soror", "type": "kons", "gender": "f", "de": "die Schwester" },
+  { "id": "uxor", "nom": "uxor", "stem": "uxor", "type": "kons", "gender": "f", "de": "die Ehefrau" },
+  { "id": "rex", "nom": "rex", "stem": "reg", "type": "kons", "gender": "m", "de": "der König" },
+  { "id": "lex", "nom": "lex", "stem": "leg", "type": "kons", "gender": "f", "de": "das Gesetz" },
+  { "id": "vox", "nom": "vox", "stem": "voc", "type": "kons", "gender": "f", "de": "die Stimme" },
+  { "id": "miles", "nom": "miles", "stem": "milit", "type": "kons", "gender": "m", "de": "der Soldat" },
+  { "id": "homo", "nom": "homo", "stem": "homin", "type": "kons", "gender": "m", "de": "der Mensch" },
+
+  { "id": "nomen", "nom": "nomen", "stem": "nomin", "type": "kons-n", "gender": "n", "de": "der Name" },
+  { "id": "tempus", "nom": "tempus", "stem": "tempor", "type": "kons-n", "gender": "n", "de": "die Zeit" },
+  { "id": "corpus", "nom": "corpus", "stem": "corpor", "type": "kons-n", "gender": "n", "de": "der Körper" },
+  { "id": "flumen", "nom": "flumen", "stem": "flumin", "type": "kons-n", "gender": "n", "de": "der Fluss" },
+
+  { "id": "manus", "nom": "manus", "stem": "man", "type": "u", "gender": "f", "de": "die Hand" },
+  { "id": "senatus", "nom": "senatus", "stem": "senat", "type": "u", "gender": "m", "de": "der Senat" },
+
+  { "id": "res", "nom": "res", "stem": "r", "type": "e", "gender": "f", "de": "die Sache" },
+  { "id": "dies", "nom": "dies", "stem": "di", "type": "e", "gender": "m", "de": "der Tag" }
+]

@@ -1,0 +1,57 @@
+{
+  "tenses": [
+    { "id": "praesens", "name": "Präsens", "short": "Präs." },
+    { "id": "imperfekt", "name": "Imperfekt", "short": "Impf." },
+    { "id": "perfekt", "name": "Perfekt", "short": "Perf." }
+  ],
+  "persons": [
+    { "id": "1sg", "name": "1. Person Singular", "short": "1. Sg.", "pronoun": "ich", "person": 1, "number": "sg" },
+    { "id": "2sg", "name": "2. Person Singular", "short": "2. Sg.", "pronoun": "du", "person": 2, "number": "sg" },
+    { "id": "3sg", "name": "3. Person Singular", "short": "3. Sg.", "pronoun": "er/sie/es", "person": 3, "number": "sg" },
+    { "id": "1pl", "name": "1. Person Plural", "short": "1. Pl.", "pronoun": "wir", "person": 1, "number": "pl" },
+    { "id": "2pl", "name": "2. Person Plural", "short": "2. Pl.", "pronoun": "ihr", "person": 2, "number": "pl" },
+    { "id": "3pl", "name": "3. Person Plural", "short": "3. Pl.", "pronoun": "sie", "person": 3, "number": "pl" }
+  ],
+  "endings": {
+    "praesens": ["o", "s", "t", "mus", "tis", "nt"],
+    "imperfekt": ["m", "s", "t", "mus", "tis", "nt"],
+    "perfekt": ["i", "isti", "it", "imus", "istis", "erunt"]
+  },
+  "conjugations": {
+    "a": {
+      "name": "a-Konjugation",
+      "infinitive": "are",
+      "praesensVowels": ["", "a", "a", "a", "a", "a"],
+      "imperfektVowel": "a",
+      "imperative": ["a", "ate"]
+    },
+    "e": {
+      "name": "e-Konjugation",
+      "infinitive": "ere",
+      "praesensVowels": ["e", "e", "e", "e", "e", "e"],
+      "imperfektVowel": "e",
+      "imperative": ["e", "ete"]
+    },
+    "kons": {
+      "name": "konsonantische Konjugation",
+      "infinitive": "ere",
+      "praesensVowels": ["", "i", "i", "i", "i", "u"],
+      "imperfektVowel": "e",
+      "imperative": ["e", "ite"]
+    },
+    "i": {
+      "name": "i-Konjugation",
+      "infinitive": "ire",
+      "praesensVowels": ["i", "i", "i", "i", "i", "iu"],
+      "imperfektVowel": "ie",
+      "imperative": ["i", "ite"]
+    },
+    "gemischt": {
+      "name": "gemischte Konjugation (kurzvokalische i-Konjugation)",
+      "infinitive": "ere",
+      "praesensVowels": ["i", "i", "i", "i", "i", "iu"],
+      "imperfektVowel": "ie",
+      "imperative": ["e", "ite"]
+    }
+  }
+}
