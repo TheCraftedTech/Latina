@@ -1,0 +1,1000 @@
+# Kurze deutsche Bedeutungen zur DCC Latin Core Vocabulary.
+# Format: Zeilennummer in der CSV | Stichwort ohne Längenzeichen | Bedeutung
+# Eigene Formulierungen (nicht aus einer Quelle übernommen) – bitte fachlich prüfen.
+0|a|von, von … her (+ Abl.)
+1|abeo|weggehen
+2|absum|abwesend sein, fehlen
+3|ac|und, und auch; (nach Vergleich) als, wie
+4|accedo|herantreten, sich nähern
+5|accido|sich ereignen; hinfallen
+6|accipio|annehmen, empfangen; erfahren
+7|acer|scharf, heftig
+8|acies|die Schärfe; die Schlachtreihe
+9|ad|zu, an, bei (+ Akk.)
+10|addo|hinzufügen
+11|adduco|heranführen; veranlassen
+12|adeo|herangehen; besuchen
+13|adeo|so sehr
+14|adhibeo|anwenden, hinzuziehen
+15|adhuc|bis jetzt, noch
+16|advenio|ankommen
+17|adversus|zugewandt; feindlich, ungünstig
+18|adversus|gegen, gegenüber (+ Akk.)
+19|adverto|hinwenden
+20|aedes|der Tempel; (Pl.) das Haus
+21|aeger|krank
+22|aegre|mit Mühe, ungern
+23|aeque|ebenso, gleich
+24|aequor|die Fläche, das Meer
+25|aequus|eben, gleich, gerecht
+26|aer|die Luft
+27|aes|das Erz, die Bronze
+28|aetas|das Lebensalter, die Zeit
+29|aeternus|ewig
+30|aether|der Äther, der Himmel
+31|aevum|die Ewigkeit; das Zeitalter
+32|affero|herbeibringen; melden
+33|afficio|versehen mit, erfüllen mit
+34|ager|der Acker, das Feld
+35|agito|heftig treiben; überlegen
+36|agmen|der Zug, das Heer auf dem Marsch
+37|ago|treiben, tun, handeln
+38|aio|sagen, behaupten
+39|albus|weiß
+40|alienus|fremd
+41|aliquando|irgendwann, endlich einmal
+42|aliquis|irgendjemand, irgendetwas
+43|aliter|anders, sonst
+44|alius|ein anderer
+45|alo|ernähren, großziehen
+46|alter|der eine, der andere (von zweien)
+47|altus|hoch, tief
+48|amicitia|die Freundschaft
+49|amicus|befreundet; der Freund
+50|amitto|verlieren, loslassen
+51|amnis|der Strom, der Fluss
+52|amo|lieben
+53|amor|die Liebe
+54|amplus|weit, groß, angesehen
+55|an|oder (in Fragen)
+56|anima|der Atem, die Seele, das Leben
+57|animal|das Lebewesen, das Tier
+58|animus|der Geist, der Mut, das Herz
+59|annus|das Jahr
+60|ante|vor (+ Akk.); vorher
+61|antequam|bevor, ehe
+62|antiquus|alt, altertümlich
+63|aperio|öffnen, aufdecken
+64|appareo|erscheinen, sich zeigen
+65|appello|anreden, nennen
+66|aptus|passend, geeignet
+67|apud|bei (+ Akk.)
+68|aqua|das Wasser
+69|ara|der Altar
+70|arbitror|meinen, glauben
+71|arbor|der Baum
+72|ardeo|brennen; heftig verlangen
+73|argentum|das Silber, das Geld
+74|arma|die Waffen
+75|ars|die Kunst, die Fähigkeit
+76|arvum|das Ackerland, das Feld
+77|arx|die Burg
+78|ascendo|hinaufsteigen, besteigen
+79|aspicio|anblicken, ansehen
+80|adsum|anwesend sein, helfen
+81|astrum|der Stern, das Gestirn
+82|at|aber, jedoch
+83|atque|und, und auch; (nach Vergleich) als, wie
+84|auctor|der Urheber, der Verfasser
+85|auctoritas|das Ansehen, der Einfluss
+86|audax|kühn, frech
+87|audeo|wagen
+88|audio|hören
+89|aufero|wegtragen, rauben
+90|augeo|vermehren, vergrößern
+91|avis|der Vogel
+92|aura|der Lufthauch
+93|aureus|golden
+94|auris|das Ohr
+95|aurum|das Gold
+96|aut|oder
+97|autem|aber, jedoch
+98|auxilium|die Hilfe; (Pl.) die Hilfstruppen
+99|barbarus|ausländisch; der Barbar
+100|beatus|glücklich, reich
+101|bellum|der Krieg
+102|bene|gut (Adverb)
+103|beneficium|die Wohltat
+104|bonus|gut
+105|bos|das Rind, der Ochse
+106|brevis|kurz
+107|breviter|kurz (Adverb)
+108|cado|fallen
+109|caecus|blind; dunkel
+110|caedes|der Mord, das Blutbad
+111|caedo|fällen, töten
+112|caelestis|himmlisch
+113|caelum|der Himmel
+114|campus|das Feld, die Ebene
+115|candidus|glänzend weiß
+116|canis|der Hund, die Hündin
+117|cano|singen, besingen
+118|capio|fassen, fangen, erobern
+119|caput|der Kopf; die Hauptstadt
+120|careo|entbehren, nicht haben (+ Abl.)
+121|carmen|das Lied, das Gedicht
+122|carus|lieb, teuer
+123|castrum|das Kastell; (Pl.) das Lager
+124|castus|rein, keusch
+125|casus|der Fall, der Zufall
+126|caveo|sich hüten, sich in Acht nehmen
+127|causa|die Ursache, der Grund; der Prozess
+128|cedo|gehen, weichen, nachgeben
+129|celebro|feiern; zahlreich besuchen
+130|celer|schnell
+131|celeriter|schnell (Adverb)
+132|censeo|meinen, schätzen, beschließen
+133|centum|hundert
+134|cerno|unterscheiden, wahrnehmen
+135|certe|sicher, gewiss
+136|certo|wetteifern, kämpfen
+137|certus|sicher, bestimmt
+138|ceterum|übrigens, im Übrigen
+139|ceterus|der übrige
+140|cibus|die Speise, das Essen
+141|cingo|umgürten, umgeben
+142|cinis|die Asche
+143|circa|um … herum (+ Akk.)
+144|citus|schnell
+145|civis|der Bürger, die Bürgerin
+146|civitas|der Staat, das Bürgerrecht
+147|clamor|das Geschrei
+148|clarus|hell, klar, berühmt
+149|classis|die Flotte; die Klasse
+150|claudo|schließen
+151|coepi|ich habe angefangen
+152|cogito|denken, überlegen
+153|cognosco|kennenlernen, erkennen
+154|cogo|zusammentreiben, zwingen
+155|cohors|die Kohorte, die Schar
+156|colligo|sammeln
+157|colo|bebauen, pflegen, verehren
+158|color|die Farbe
+159|coma|das Haar
+160|comes|der Begleiter, die Begleiterin
+161|committo|anvertrauen; begehen
+162|communis|gemeinsam, allgemein
+163|comparo|beschaffen; vergleichen
+164|compono|zusammenstellen, verfassen
+165|concedo|zugestehen, erlauben, nachgeben
+166|condicio|die Bedingung, die Lage
+167|condo|gründen; verbergen
+168|confero|zusammentragen, vergleichen
+169|conficio|fertigstellen; vernichten
+170|confiteor|gestehen, bekennen
+171|coniunx|der Gatte, die Gattin
+172|conor|versuchen
+173|consequor|einholen, erreichen
+174|consilium|der Rat, der Plan, der Beschluss
+175|consisto|stehen bleiben, sich aufstellen
+176|constituo|festsetzen, beschließen
+177|consto|feststehen; bestehen aus
+178|consuetudo|die Gewohnheit
+179|consul|der Konsul
+180|consulo|um Rat fragen; sorgen für (+ Dat.)
+181|consumo|verbrauchen
+182|contemno|verachten
+183|contineo|festhalten, enthalten
+184|contingo|berühren; gelingen
+185|contra|gegen (+ Akk.); dagegen
+186|convenio|zusammenkommen; treffen
+187|converto|umwenden, verändern
+188|convivium|das Gastmahl
+189|copia|die Menge, der Vorrat; (Pl.) die Truppen
+190|cor|das Herz
+191|cornu|das Horn; der Flügel (des Heeres)
+192|corpus|der Körper
+193|corrumpo|verderben, bestechen
+194|credo|glauben, anvertrauen
+195|creo|erschaffen, wählen
+196|cresco|wachsen
+197|crimen|der Vorwurf, das Verbrechen
+198|culpa|die Schuld
+199|cum|mit (+ Abl.); als, wenn, weil, obwohl
+200|cunctus|gesamt; (Pl.) alle
+201|cupido|das Verlangen, die Begierde
+202|cupio|wünschen, begehren
+203|cur|warum
+204|cura|die Sorge, die Pflege
+205|curo|sorgen für, pflegen
+206|curro|laufen
+207|currus|der Wagen
+208|cursus|der Lauf
+209|custos|der Wächter
+210|damno|verurteilen
+211|damnum|der Schaden
+212|de|von … herab, über (+ Abl.)
+213|debeo|schulden, müssen
+214|decem|zehn
+215|decerno|entscheiden, beschließen
+216|decet|es gehört sich
+217|decus|die Zierde, die Ehre
+218|deduco|hinabführen, wegführen
+219|defendo|verteidigen, abwehren
+220|defero|hinbringen, melden
+221|deficio|ausgehen, fehlen; abfallen
+222|deinde|darauf, dann
+223|denique|schließlich
+224|descendo|herabsteigen
+225|desero|verlassen, im Stich lassen
+226|desidero|sich sehnen nach, vermissen
+227|desino|aufhören
+228|desum|fehlen
+229|deus|der Gott
+230|dexter|rechts
+231|dico|sagen, sprechen
+232|dies|der Tag; der Termin
+233|differo|aufschieben; sich unterscheiden
+234|difficilis|schwierig
+235|dignitas|die Würde, das Ansehen
+236|dignus|würdig, wert
+237|diligo|hochschätzen, lieben
+238|dimitto|wegschicken, entlassen
+239|discedo|weggehen, auseinandergehen
+240|disciplina|die Erziehung, die Lehre
+241|disco|lernen
+242|diu|lange
+243|diversus|verschieden, entgegengesetzt
+244|dives|reich
+245|divido|teilen, trennen
+246|divitiae|der Reichtum
+247|divus|göttlich
+248|do|geben
+249|doceo|lehren, unterrichten
+250|doleo|Schmerz empfinden, bedauern
+251|dolor|der Schmerz
+252|dolus|die List
+253|dominus|der Herr
+254|domus|das Haus
+255|donec|solange, bis
+256|dono|schenken, beschenken
+257|donum|das Geschenk
+258|dormio|schlafen
+259|dubito|zweifeln, zögern
+260|dubius|zweifelhaft
+261|duco|führen; halten für
+262|dulcis|süß, angenehm
+263|dum|während, solange, bis
+264|duo|zwei
+265|durus|hart
+266|dux|der Anführer
+267|ecce|sieh da!
+268|edico|bekannt machen, verkünden
+269|edo|herausgeben, bekannt machen
+270|educo|herausführen
+271|efficio|bewirken, herstellen
+272|effundo|ausgießen
+273|ego|ich
+274|egredior|hinausgehen
+275|egregius|hervorragend
+276|eligo|auswählen
+277|enim|nämlich, denn
+278|eo|gehen
+279|eo|dorthin
+280|epistula|der Brief
+281|eques|der Reiter, der Ritter
+282|equus|das Pferd
+283|ergo|also, folglich
+284|eripio|entreißen
+285|erro|irren, umherirren
+286|error|der Irrtum, die Irrfahrt
+287|et|und
+288|etiam|auch, sogar
+289|ex|aus, von … her (+ Abl.)
+290|excipio|herausnehmen; aufnehmen
+291|exemplum|das Beispiel
+292|exeo|hinausgehen
+293|exerceo|üben, ausüben
+294|exercitus|das Heer
+295|exigo|hinaustreiben; einfordern
+296|existimo|meinen, schätzen
+297|experior|erproben, versuchen
+298|exsilium|die Verbannung
+299|exspecto|warten, erwarten
+300|extremus|der äußerste, letzte
+301|fabula|die Erzählung, das Theaterstück
+302|facies|das Gesicht, die Gestalt
+303|facilis|leicht
+304|facinus|die Tat, die Untat
+305|facio|machen, tun
+306|factum|die Tat, die Tatsache
+307|fallo|täuschen
+308|falsus|falsch
+309|fama|das Gerücht, der Ruf
+310|fames|der Hunger
+311|familia|die Familie, die Hausgemeinschaft
+312|fateor|gestehen, bekennen
+313|fatum|das Schicksal
+314|fax|die Fackel
+315|feliciter|glücklich (Adverb)
+316|felix|glücklich, erfolgreich
+317|femina|die Frau
+318|fere|ungefähr, fast
+319|fero|tragen, bringen, ertragen
+320|ferrum|das Eisen, das Schwert
+321|ferus|wild
+322|fessus|müde, erschöpft
+323|fidelis|treu
+324|fides|die Treue, das Vertrauen
+325|filia|die Tochter; (filius) der Sohn
+326|fingo|formen, erfinden
+327|finis|das Ende, die Grenze
+328|fio|werden, geschehen
+329|flamma|die Flamme
+330|fleo|weinen
+331|flos|die Blume, die Blüte
+332|fluctus|die Flut, die Woge
+333|flumen|der Fluss
+334|fluo|fließen
+335|foedus|hässlich, abscheulich
+336|fons|die Quelle
+337|for|sprechen
+338|forma|die Gestalt, die Schönheit
+339|fors|der Zufall
+340|forsitan|vielleicht
+341|forte|zufällig
+342|fortis|tapfer, stark
+343|fortuna|das Schicksal, das Glück
+344|forum|der Marktplatz, das Forum
+345|frango|brechen, zerbrechen
+346|frater|der Bruder
+347|frequens|zahlreich, häufig
+348|frons|die Stirn, die Vorderseite
+349|fructus|die Frucht, der Ertrag
+350|frumentum|das Getreide
+351|fruor|genießen (+ Abl.)
+352|frustra|vergeblich
+353|fuga|die Flucht
+354|fugio|fliehen
+355|fugo|in die Flucht schlagen
+356|fundo|gießen; zerstreuen
+357|funus|das Begräbnis, der Tod
+358|furor|die Raserei, die Wut
+359|fore|sein werden (Infinitiv Futur zu esse)
+360|gaudeo|sich freuen
+361|gaudium|die Freude
+362|gens|das Geschlecht, der Volksstamm
+363|genus|die Art, das Geschlecht, die Abstammung
+364|gero|tragen, führen (Krieg)
+365|gigno|zeugen, hervorbringen
+366|gladius|das Schwert
+367|gloria|der Ruhm
+368|gradus|der Schritt, die Stufe
+369|gratia|die Gunst, der Dank
+370|gratus|angenehm, dankbar
+371|gravis|schwer, ernst
+372|habeo|haben, halten
+373|haud|nicht
+374|hic|dieser, diese, dieses
+375|hic|hier
+376|hiems|der Winter
+377|hodie|heute
+378|homo|der Mensch
+379|honestus|ehrenvoll, anständig
+380|honor|die Ehre, das Ehrenamt
+381|hora|die Stunde
+382|hortor|ermahnen, ermuntern
+383|hospes|der Gast, der Gastfreund
+384|hostis|der Feind
+385|huc|hierher
+386|humanus|menschlich, gebildet
+387|humus|der Erdboden
+388|iaceo|liegen
+389|iacio|werfen
+390|iam|schon, bereits; (mit Verneinung) mehr
+391|ibi|dort
+392|ictus|der Schlag, der Stoß
+393|idem|derselbe
+394|ideo|deshalb
+395|igitur|also
+396|ignis|das Feuer
+397|ille|jener, jene, jenes
+398|illic|dort
+399|illuc|dorthin
+400|imago|das Bild
+401|imperator|der Feldherr, der Kaiser
+402|imperium|der Befehl, die Herrschaft, das Reich
+403|impero|befehlen, herrschen
+404|impetus|der Angriff
+405|impleo|anfüllen
+406|impono|daraufsetzen, auferlegen
+407|in|in, an, auf (+ Akk. oder Abl.)
+408|incido|in etwas geraten; sich ereignen
+409|incipio|anfangen
+410|inde|von dort, dann
+411|indico|anzeigen, verraten
+412|infero|hineintragen; (bellum) Krieg beginnen
+413|inferus|unten befindlich
+414|ingenium|die Begabung, der Charakter
+415|ingens|ungeheuer groß
+416|ingratus|undankbar, unangenehm
+417|ingredior|hineingehen, betreten
+418|inimicus|feindlich; der Feind
+419|initium|der Anfang
+420|iniuria|das Unrecht
+421|inquam|sage ich (in wörtlicher Rede)
+422|instituo|einrichten, beginnen
+423|insula|die Insel
+424|integer|unversehrt, frisch
+425|intellego|bemerken, verstehen
+426|intendo|anspannen, sich bemühen
+427|inter|zwischen, unter, während (+ Akk.)
+428|interficio|töten
+429|interim|inzwischen
+430|interrogo|fragen
+431|intersum|dazwischen sein, teilnehmen
+432|intra|innerhalb (+ Akk.)
+433|intro|eintreten, betreten
+434|invenio|finden
+435|invidia|der Neid, der Hass
+436|ipse|selbst
+437|ira|der Zorn
+438|irascor|zornig werden
+439|is|er, sie, es; dieser, der
+440|iste|dieser da
+441|ita|so
+442|itaque|deshalb, daher
+443|item|ebenso
+444|iter|der Weg, die Reise, der Marsch
+445|iterum|wiederum
+446|iubeo|befehlen
+447|iudex|der Richter
+448|iudicium|das Urteil, das Gericht
+449|iudico|urteilen
+450|iugum|das Joch; der Bergrücken
+451|iungo|verbinden
+452|iuro|schwören
+453|ius|das Recht
+454|iustus|gerecht
+455|iuvenis|der junge Mann; jung
+456|iuvo|unterstützen, erfreuen
+457|labor|die Arbeit, die Anstrengung
+458|laboro|arbeiten, sich anstrengen, leiden
+459|lacrima|die Träne
+460|laedo|verletzen
+461|laetus|froh, fröhlich
+462|lapis|der Stein
+463|lateo|verborgen sein
+464|latus|die Seite, die Flanke
+465|latus|breit, weit
+466|laudo|loben
+467|laus|das Lob, der Ruhm
+468|legatus|der Gesandte, der Legat
+469|legio|die Legion
+470|lego|lesen, sammeln, auswählen
+471|levis|leicht, unbedeutend
+472|lex|das Gesetz
+473|liber|das Buch
+474|liber|frei
+475|libertas|die Freiheit
+476|libet|es beliebt, es gefällt
+477|libido|die Begierde, die Willkür
+478|licet|es ist erlaubt
+479|licet|wenn auch
+480|limen|die Schwelle
+481|lingua|die Zunge, die Sprache
+482|littera|der Buchstabe; (Pl.) der Brief, die Wissenschaft
+483|litus|der Strand, die Küste
+484|locus|der Ort, der Platz, die Stelle
+485|longe|weit, bei weitem
+486|longus|lang
+487|loquor|sprechen, reden
+488|lumen|das Licht, das Auge
+489|luna|der Mond
+490|lux|das Licht, das Tageslicht
+491|maestus|traurig
+492|magis|mehr
+493|magister|der Lehrer, der Meister
+494|magnitudo|die Größe
+495|magnus|groß
+496|maiores|die Vorfahren
+497|male|schlecht (Adverb)
+498|malo|lieber wollen
+499|malus|schlecht, böse
+500|maneo|bleiben, warten
+501|manus|die Hand; die Schar
+502|mare|das Meer
+503|maritus|der Ehemann
+504|mater|die Mutter
+505|materia|der Stoff, das Bauholz
+506|medius|der mittlere
+507|membrum|das Glied
+508|memini|sich erinnern
+509|memoria|die Erinnerung, das Gedächtnis
+510|mens|der Verstand, die Gesinnung
+511|mensa|der Tisch
+512|mereo|verdienen; Kriegsdienst leisten
+513|metuo|fürchten
+514|metus|die Furcht
+515|meus|mein
+516|miles|der Soldat
+517|mille|tausend
+518|miror|sich wundern, bewundern
+519|misceo|mischen
+520|miser|elend, unglücklich
+521|mitto|schicken, werfen
+522|modo|nur, eben erst
+523|modus|das Maß, die Art und Weise
+524|moenia|die Stadtmauern
+525|mollis|weich, sanft
+526|moneo|mahnen, erinnern
+527|mons|der Berg
+528|mora|der Aufenthalt, die Verzögerung
+529|morbus|die Krankheit
+530|morior|sterben
+531|moror|verzögern, sich aufhalten
+532|mors|der Tod
+533|mortalis|sterblich
+534|mos|die Sitte; (Pl.) der Charakter
+535|moveo|bewegen
+536|mox|bald
+537|mulier|die Frau
+538|multitudo|die Menge
+539|multus|viel
+540|mundus|die Welt, das Weltall
+541|mundus|sauber, fein
+542|munus|das Geschenk, die Aufgabe
+543|murus|die Mauer
+544|muto|verändern, tauschen
+545|nam|denn, nämlich
+546|narro|erzählen
+547|nascor|geboren werden
+548|natura|die Natur, das Wesen
+549|natus|der Sohn
+550|navis|das Schiff
+551|ne|(angehängte Fragepartikel)
+552|ne|dass nicht, damit nicht
+553|nec|und nicht, auch nicht
+554|necesse|notwendig
+555|necessitas|die Notwendigkeit, die Not
+556|nefas|das Unrecht, der Frevel
+557|nego|verneinen, verweigern
+558|negotium|die Aufgabe, das Geschäft
+559|nemo|niemand
+560|nemus|der Hain, der Wald
+561|neque|und nicht, auch nicht
+562|nescio|nicht wissen
+563|nisi|wenn nicht, außer
+564|niger|schwarz
+565|nihil|nichts
+566|nimis|allzu sehr
+567|nimius|zu groß, zu viel
+568|nobilis|berühmt, adlig
+569|noceo|schaden
+570|nolo|nicht wollen
+571|nomen|der Name
+572|non|nicht
+573|nondum|noch nicht
+574|nos|wir
+575|nosco|kennenlernen; (novi) kennen
+576|noster|unser
+577|notus|bekannt
+578|novus|neu
+579|nox|die Nacht
+580|nudus|nackt, bloß
+581|nullus|kein
+582|num|etwa? (Frage, die „nein“ erwartet)
+583|numen|der göttliche Wille, die Gottheit
+584|numerus|die Zahl, die Anzahl
+585|numquam|niemals
+586|nunc|jetzt
+587|nuntius|der Bote, die Nachricht
+588|ob|wegen (+ Akk.)
+589|occido|niederschlagen, töten
+590|occupo|besetzen, einnehmen
+591|occurro|entgegenlaufen, begegnen
+592|oculus|das Auge
+593|odi|hassen
+594|odium|der Hass
+595|offero|anbieten
+596|officium|die Pflicht, der Dienst
+597|olim|einst
+598|omnis|jeder, ganz; (Pl.) alle
+599|onus|die Last
+600|opera|die Mühe, die Arbeit
+601|oportet|es gehört sich, man muss
+602|oppidum|die Stadt
+603|ops|die Kraft, die Hilfe; (Pl.) die Mittel
+604|opto|wünschen
+605|opus|das Werk, die Arbeit
+606|oratio|die Rede
+607|orbis|der Kreis; (terrarum) der Erdkreis
+608|ordo|die Reihe, die Ordnung, der Stand
+609|orior|entstehen, sich erheben
+610|oro|bitten, beten
+611|os|der Mund, das Gesicht
+612|os|der Knochen
+613|ostendo|zeigen
+614|otium|die freie Zeit, die Ruhe
+615|paene|fast
+616|par|gleich
+617|parco|schonen (+ Dat.)
+618|parens|der Vater, die Mutter; (Pl.) die Eltern
+619|pareo|gehorchen
+620|pario|gebären, hervorbringen, erwerben
+621|paro|bereiten, vorbereiten, erwerben
+622|pars|der Teil, die Seite, die Richtung
+623|parum|zu wenig
+624|parvus|klein
+625|pateo|offen stehen
+626|pater|der Vater
+627|patior|leiden, ertragen, zulassen
+628|patria|die Heimat, das Vaterland
+629|pauci|wenige
+630|paulo|ein wenig
+631|pauper|arm
+632|pax|der Friede
+633|pecco|einen Fehler machen, sündigen
+634|pectus|die Brust, das Herz
+635|pecunia|das Geld
+636|pecus|das Vieh
+637|pello|stoßen, schlagen, vertreiben
+638|pendo|wägen, zahlen
+639|per|durch (+ Akk.)
+640|perdo|zugrunde richten, verlieren
+641|pereo|zugrunde gehen
+642|pergo|weitermachen, fortfahren
+643|periculum|die Gefahr
+644|permitto|erlauben, überlassen
+645|perpetuus|ununterbrochen, ewig
+646|pertineo|sich erstrecken, betreffen
+647|pervenio|hinkommen, gelangen
+648|pes|der Fuß
+649|peto|aufsuchen, angreifen, bitten
+650|pietas|das Pflichtgefühl, die Frömmigkeit
+651|pius|fromm, pflichtbewusst
+652|placeo|gefallen
+653|plebs|das einfache Volk
+654|plenus|voll
+655|plerumque|meistens
+656|plerus|der größte Teil; (Pl.) die meisten
+657|poena|die Strafe
+658|poeta|der Dichter
+659|pondus|das Gewicht
+660|pono|setzen, stellen, legen
+661|pontus|das Meer
+662|populus|das Volk
+663|porta|das Tor
+664|porto|tragen
+665|posco|fordern
+666|possum|können
+667|post|nach, hinter (+ Akk.); später
+668|postea|später
+669|posterus|der folgende
+670|postquam|nachdem
+671|potens|mächtig
+672|potestas|die Macht, die Amtsgewalt
+673|potis|fähig, möglich
+674|praebeo|hinhalten, gewähren
+675|praeceptum|die Vorschrift, die Lehre
+676|praecipio|vorschreiben, belehren
+677|praeda|die Beute
+678|praemium|die Belohnung
+679|praesens|anwesend, gegenwärtig
+680|praesidium|der Schutz, die Besatzung
+681|praesto|übertreffen; leisten
+682|praeter|außer, an … vorbei (+ Akk.)
+683|praeterea|außerdem
+684|praetor|der Prätor
+685|precor|bitten, beten
+686|premo|drücken, bedrängen
+687|pretium|der Preis, der Wert
+688|prex|die Bitte; (Pl.) die Gebete
+689|primum|zuerst
+690|primus|der erste
+691|princeps|der erste; der führende Mann
+692|principium|der Anfang
+693|prior|der frühere, erstere
+694|privatus|privat
+695|prius|früher; (priusquam) bevor
+696|pro|vor, für, anstelle von (+ Abl.)
+697|probo|billigen, beweisen
+698|procedo|vorrücken
+699|procul|fern, von weitem
+700|prodo|überliefern; verraten
+701|proelium|die Schlacht, der Kampf
+702|proficiscor|aufbrechen, abreisen
+703|prohibeo|fernhalten, hindern
+704|promitto|versprechen
+705|prope|nahe, in der Nähe; fast
+706|propero|eilen
+707|propono|vorschlagen, vor Augen stellen
+708|proprius|eigen, eigentümlich
+709|propter|wegen (+ Akk.)
+710|prosum|nützen
+711|protinus|sofort
+712|provincia|die Provinz
+713|publicus|öffentlich, staatlich
+714|pudor|das Schamgefühl
+715|puella|das Mädchen
+716|puer|der Junge
+717|pugna|der Kampf
+718|pugno|kämpfen
+719|pulcher|schön
+720|puto|glauben, meinen
+721|qua|wo, wie
+722|quaero|suchen, fragen
+723|qualis|wie beschaffen
+724|quam|wie; (nach Vergleich) als
+725|quamquam|obwohl
+726|quamvis|wie auch immer; obwohl
+727|quando|wann; da
+728|quantum|wie viel, wie sehr
+729|quantus|wie groß
+730|quare|wodurch, warum; deshalb
+731|quasi|als ob, gleichsam
+732|quattuor|vier
+733|que|und (angehängt)
+734|quemadmodum|auf welche Weise, wie
+735|queror|klagen, sich beklagen
+736|qui|der, die, das; welcher
+737|quia|weil
+738|quicumque|wer auch immer
+739|quidam|ein gewisser
+740|quidem|freilich, wenigstens
+741|quiesco|ruhen
+742|quin|ja sogar; dass
+743|quippe|freilich, nämlich
+744|quis|wer? was?
+745|quisquam|irgendjemand (verneint)
+746|quisque|jeder
+747|quisquis|wer auch immer
+748|quo|wohin; wodurch
+749|quomodo|wie, auf welche Weise
+750|quondam|einst
+751|quoniam|da ja, weil
+752|quoque|auch
+753|quotiens|wie oft
+754|rapio|rauben, fortreißen
+755|rarus|selten
+756|ratio|die Vernunft, die Art und Weise, die Berechnung
+757|recedo|zurückweichen
+758|recens|frisch, neu
+759|recipio|zurücknehmen, aufnehmen
+760|rectus|gerade, richtig
+761|reddo|zurückgeben, machen zu
+762|redeo|zurückgehen
+763|refero|zurückbringen, berichten
+764|regio|die Gegend
+765|regius|königlich
+766|regnum|die Königsherrschaft, das Reich
+767|rego|lenken, leiten
+768|relinquo|zurücklassen, verlassen
+769|reliquus|übrig
+770|reor|meinen, glauben
+771|reperio|finden
+772|repeto|zurückfordern, wiederholen
+773|res|die Sache, das Ding
+774|respicio|zurückblicken, berücksichtigen
+775|respondeo|antworten
+776|retineo|zurückhalten, behalten
+777|reverto|umkehren, zurückkehren
+778|revoco|zurückrufen
+779|reus|der Angeklagte
+780|rex|der König
+781|rideo|lachen, auslachen
+782|ripa|das Ufer
+783|rogo|bitten, fragen
+784|rumpo|zerbrechen
+785|rursus|wieder
+786|rus|das Land (im Gegensatz zur Stadt)
+787|sacer|heilig, geweiht
+788|sacerdos|der Priester, die Priesterin
+789|saeculum|das Jahrhundert, das Zeitalter
+790|saepe|oft
+791|saevus|wild, wütend
+792|salus|das Wohl, die Rettung, der Gruß
+793|sanctus|heilig, unverletzlich
+794|sanguis|das Blut
+795|sanus|gesund, vernünftig
+796|sapiens|weise; der Weise
+797|sapientia|die Weisheit
+798|satis|genug
+799|saxum|der Fels
+800|scelus|das Verbrechen
+801|scientia|das Wissen
+802|scilicet|natürlich, freilich
+803|scio|wissen
+804|scribo|schreiben
+805|secundus|der zweite; günstig
+806|securus|sorglos
+807|sed|aber, sondern
+808|sedeo|sitzen
+809|sedes|der Sitz, der Wohnsitz
+810|semel|einmal
+811|semper|immer
+812|senatus|der Senat
+813|senex|der alte Mann, der Greis
+814|sensus|das Gefühl, der Sinn
+815|sententia|die Meinung, der Satz
+816|sentio|fühlen, merken, meinen
+817|sepulcrum|das Grab
+818|sequor|folgen
+819|sermo|das Gespräch, die Rede
+820|servio|dienen (+ Dat.)
+821|servo|retten, bewahren
+822|servus|der Sklave
+823|seu|oder wenn; sei es … sei es
+824|si|wenn, falls
+825|sic|so
+826|sicut|so wie
+827|sidus|das Gestirn
+828|signum|das Zeichen, das Feldzeichen
+829|silva|der Wald
+830|similis|ähnlich
+831|simul|zugleich
+832|sine|ohne (+ Abl.)
+833|singuli|je einer, einzelne
+834|sino|lassen, erlauben
+835|sinus|die Bucht, der Bausch des Gewandes
+836|sive|oder wenn; sei es … sei es
+837|socius|verbündet; der Bundesgenosse
+838|sol|die Sonne
+839|soleo|gewohnt sein, pflegen
+840|solum|nur
+841|solvo|lösen, bezahlen
+842|solus|allein
+843|somnus|der Schlaf
+844|sono|tönen, klingen
+845|soror|die Schwester
+846|sors|das Los, das Schicksal
+847|spargo|streuen, bespritzen
+848|spatium|der Raum, die Strecke, die Zeitspanne
+849|species|der Anblick, das Aussehen
+850|specto|betrachten, anschauen
+851|spero|hoffen
+852|spes|die Hoffnung
+853|spiritus|der Atem, der Geist
+854|statim|sofort
+855|statuo|aufstellen, beschließen
+856|stella|der Stern
+857|sto|stehen
+858|studeo|sich bemühen (um) (+ Dat.)
+859|studium|der Eifer, die Beschäftigung
+860|sub|unter (+ Akk. oder Abl.)
+861|subeo|herangehen; auf sich nehmen
+862|subito|plötzlich
+863|sui|seiner, sich
+864|sum|sein
+865|sumo|nehmen
+866|super|über (+ Akk. oder Abl.)
+867|superbus|stolz, überheblich
+868|superi|die Götter (die oben Wohnenden)
+869|supero|übertreffen, besiegen
+870|supersum|übrig sein, überleben
+871|superus|oben befindlich
+872|supplicium|die Strafe, die Hinrichtung
+873|supra|oberhalb, über … hinaus (+ Akk.)
+874|surgo|sich erheben, aufstehen
+875|suscipio|auf sich nehmen, übernehmen
+876|sustineo|aushalten, standhalten
+877|suus|sein, ihr (eigen)
+878|taceo|schweigen
+879|talis|solch, so beschaffen
+880|tam|so
+881|tamen|dennoch, trotzdem
+882|tamquam|so wie, als ob
+883|tandem|endlich
+884|tango|berühren
+885|tantum|nur, so viel
+886|tantus|so groß
+887|tardus|langsam
+888|tectum|das Dach, das Haus
+889|tego|bedecken, schützen
+890|tellus|die Erde
+891|telum|das Geschoss, die Waffe
+892|tempestas|das Wetter, der Sturm
+893|templum|der Tempel
+894|tempus|die Zeit
+895|tendo|spannen, ausstrecken, streben
+896|tenebrae|die Finsternis
+897|teneo|halten, festhalten
+898|tener|zart
+899|tempto|versuchen, prüfen
+900|tergum|der Rücken
+901|terra|die Erde, das Land
+902|terreo|erschrecken
+903|tertius|der dritte
+904|testis|der Zeuge
+905|timeo|fürchten
+906|timor|die Furcht
+907|tollo|aufheben, wegnehmen
+908|tot|so viele
+909|totus|ganz
+910|trado|übergeben, überliefern
+911|traho|ziehen, schleppen
+912|transeo|hinübergehen, überschreiten
+913|tres|drei
+914|tribunus|der Tribun
+915|tristis|traurig
+916|tu|du
+917|tum|dann, damals
+918|turba|die Menschenmenge, der Lärm
+919|turbo|in Unordnung bringen, verwirren
+920|turpis|hässlich, schändlich
+921|tutus|sicher, geschützt
+922|tuus|dein
+923|vaco|frei sein, leer sein
+924|vacuus|leer
+925|vagus|umherschweifend
+926|valeo|stark sein, gesund sein, gelten
+927|validus|stark, kräftig
+928|vanus|leer, nichtig
+929|varius|verschieden, bunt
+930|vates|der Seher, der Dichter
+931|ubi|wo; sobald
+932|ve|oder (angehängt)
+933|veho|fahren, tragen
+934|vel|oder; sogar
+935|velut|wie zum Beispiel, gleichwie
+936|venio|kommen
+937|ventus|der Wind
+938|verbum|das Wort
+939|vere|wahrhaft
+940|vereor|fürchten, verehren
+941|vero|wirklich, aber
+942|verto|wenden, drehen
+943|verus|wahr
+944|vester|euer
+945|vestigium|die Spur
+946|vestis|die Kleidung
+947|veto|verbieten
+948|vetus|alt
+949|via|der Weg, die Straße
+950|vicinus|benachbart
+951|victor|der Sieger
+952|victoria|der Sieg
+953|video|sehen
+954|vinco|siegen, besiegen
+955|vinculum|die Fessel, das Band
+956|vinum|der Wein
+957|vir|der Mann
+958|virgo|das Mädchen, die junge Frau
+959|virtus|die Tapferkeit, die Tugend
+960|vis|die Kraft, die Gewalt
+961|vita|das Leben
+962|vitium|der Fehler, das Laster
+963|vito|meiden
+964|vivo|leben
+965|vix|kaum
+966|ullus|irgendein
+967|ultimus|der letzte, äußerste
+968|ultra|jenseits (+ Akk.); weiter
+969|umbra|der Schatten
+970|umquam|jemals
+971|unda|die Welle
+972|unde|woher
+973|undique|von allen Seiten
+974|unus|einer, ein einziger
+975|voco|rufen, nennen
+976|volo|wollen
+977|volucer|fliegend, geflügelt
+978|volucris|der Vogel
+979|voluntas|der Wille, die Absicht
+980|voluptas|das Vergnügen, die Lust
+981|vos|ihr (Plural von du)
+982|votum|das Gelübde, der Wunsch
+983|vox|die Stimme, das Wort
+984|urbs|die Stadt
+985|usque|bis; ununterbrochen
+986|usus|der Gebrauch, der Nutzen
+987|ut|wie; dass, damit, sodass
+988|uterque|jeder von beiden
+989|utilis|nützlich
+990|utor|gebrauchen, benutzen (+ Abl.)
+991|utrum|ob (utrum … an: ob … oder)
+992|vulgo|allgemein, gewöhnlich
+993|vulgus|die Volksmenge
+994|vulnus|die Wunde
+995|vultus|der Gesichtsausdruck, das Gesicht
+996|uxor|die Ehefrau

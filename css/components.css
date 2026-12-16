@@ -220,12 +220,13 @@ table.grammar.prose td { font-family: var(--font-body); font-size: var(--step-0)
 
 /* Wörterliste */
 .word-search { max-width: 32rem; margin-bottom: var(--space-2); }
-.word-count { color: var(--ink-soft); }
+.word-count, .source-note { color: var(--ink-soft); }
+.source-note { font-size: var(--step--1); margin-top: var(--space-4); }
 .word-list { list-style: none; padding: 0; max-width: 56rem; }
 .word-list li { border-bottom: 1px solid var(--line); }
 .word-row {
   display: grid;
-  grid-template-columns: minmax(12rem, 1.2fr) 1fr auto;
+  grid-template-columns: minmax(12rem, 1.2fr) 1fr 11rem;
   gap: 0 var(--space-3);
   align-items: baseline;
   min-height: var(--touch);
@@ -235,7 +236,7 @@ table.grammar.prose td { font-family: var(--font-body); font-size: var(--step-0)
 }
 a.word-row:hover { background: var(--surface); }
 .word-row .latin { font-size: var(--step-1); font-weight: 700; }
-.word-kind { color: var(--ink-soft); font-size: var(--step--1); }
+.word-kind { color: var(--ink-soft); font-size: var(--step--1); text-align: right; }
 .word-analysis { grid-column: 1 / -1; color: var(--rubrica); }
 @media (max-width: 34rem) { .word-row { grid-template-columns: 1fr auto; } .word-row .latin { grid-column: 1 / -1; } }
 

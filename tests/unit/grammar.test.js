@@ -1,5 +1,6 @@
 // Die erwarteten Formen sind von Hand geschrieben und bewusst nicht aus den Daten abgeleitet.
 import { test } from 'node:test';
+import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { loadTestData } from './helpers.js';
 import { byId } from '../../js/core/data.js';
@@ -218,4 +219,33 @@ test('die Wörterliste findet gebeugte Formen und deutsche Bedeutungen', () => {
   assert.ok(find('vestrum')[0].analyses.length > 0);
   assert.equal(find('xyz').length, 0);
   assert.equal(find('').length, lexicon.length);
+});
+
+test('das große Wörterbuch ergänzt die geprüften Wörter, ohne sie zu verdoppeln', async () => {
+  const dictionary = JSON.parse(await readFile(new URL('../../data/dictionary/words.json', import.meta.url), 'utf8'));
+  const lexicon = buildLexicon(data, dictionary);
+  const find = (query) => searchLexicon(lexicon, query);
+
+  assert.ok(lexicon.length > 900);
+  assert.equal(find('amavit').filter((hit) => hit.entry.kind === 'Verb' && hit.analyses.length).length, 1);
+  assert.equal(find('tulerunt')[0].entry.word, 'fero');
+  assert.deepEqual(find('civium')[0].analyses, ['Genitiv Plural']);
+  assert.ok(find('secutus sum').length > 0);
+});
+
+test('jede geprüfte Form stimmt mit dem großen Wörterbuch überein', async () => {
+  const dictionary = JSON.parse(await readFile(new URL('../../data/dictionary/words.json', import.meta.url), 'utf8'));
+  let compared = 0;
+  for (const verb of data.verbs) {
+    const head = conjugate(verb, data.paradigms, 'praesens')[0].text;
+    const other = dictionary.entries.find((e) => e.v?.inf === infinitive(verb, data.paradigms) && e.v.t.praesens?.[0] === head);
+    if (!other) continue;
+    for (const tense of ['praesens', 'imperfekt', 'perfekt']) {
+      conjugate(verb, data.paradigms, tense).forEach((form, i) => {
+        assert.equal(form.text, other.v.t[tense][i], `${head} ${tense} ${i + 1}`);
+        compared += 1;
+      });
+    }
+  }
+  assert.ok(compared > 200, `nur ${compared} Formen verglichen`);
 });

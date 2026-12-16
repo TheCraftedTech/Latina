@@ -43,6 +43,20 @@ export function render() {
       h('p', {}, 'Unter „Arbeitsblätter“ auf „Drucken / Als PDF speichern“ tippen und im Druckdialog als Ziel „Als PDF speichern“ wählen.')
     ),
     section(
+      'Quellen des Wortschatzes',
+      h('p', {}, 'Die Übungen und Spiele nutzen einen kleinen, ausgewählten Grundwortschatz. Die Wörterliste enthält zusätzlich rund 1000 häufige Wörter:'),
+      list(false, [
+        'Wortauswahl: Dickinson College Commentaries, Latin Core Vocabulary (CC BY-SA)',
+        'Formen: englisches Wiktionary (CC BY-SA 4.0), ausgelesen mit wiktextract / kaikki.org',
+        'Deutsche Kurzbedeutungen: für Latina formuliert – Fehler bitte melden'
+      ]),
+      h('p', {},
+        h('a', { href: 'https://dcc.dickinson.edu/latin-core-list1', rel: 'noopener', target: '_blank' }, 'Zur Wortliste'),
+        ' · ',
+        h('a', { href: 'https://creativecommons.org/licenses/by-sa/4.0/deed.de', rel: 'noopener', target: '_blank' }, 'Lizenz CC BY-SA 4.0')
+      )
+    ),
+    section(
       'Datenschutz',
       h('p', {}, 'Latina hat keine Konten, keine Cookies und keine Statistik-Dienste. Ergebnisse und Einstellungen liegen nur im Speicher dieses Browsers und lassen sich unter „Fortschritt“ löschen. Der Webserver, der die Seite ausliefert (z. B. GitHub Pages), protokolliert wie jeder Webserver die Abrufe.')
     )

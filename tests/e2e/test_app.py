@@ -20,7 +20,7 @@ FIXED_CLOCK = f"Date.now = () => {SEED};"
 
 ROUTES = [
     "#/", "#/grammatik", "#/grammatik/konjugationen", "#/grammatik/kasus", "#/grammatik/tabellen",
-    "#/grammatik/woerter",
+    "#/grammatik/woerter", "#/grammatik/wort/fero", "#/grammatik/wort/acer",
     "#/uebungen", "#/unterricht", "#/spiele", "#/spiele/tauziehen", "#/spiele/paare", "#/spiele/wuerfel",
     "#/arbeitsblaetter", "#/fortschritt", "#/hilfe",
     "#/uebung?thema=konjugationen&art=table&n=3",
@@ -154,6 +154,20 @@ class AppTest(unittest.TestCase):
         expect(first).to_contain_text("3. Person Singular Perfekt")
         first.locator("a").click()
         expect(page.locator("table.grammar caption")).to_contain_text("amare")
+        self.assertEqual(self.errors, [])
+
+    def test_dictionary_word_page(self):
+        page = self.open("#/grammatik/woerter")
+        page.locator("#word-search").fill("tulerunt")
+        first = page.locator(".word-list li").first
+        expect(first).to_contain_text("3. Person Plural Perfekt")
+        first.locator("a").click()
+        expect(page.locator("h1")).to_contain_text("fero ferre tuli latum")
+        expect(page.locator("table.grammar")).to_contain_text("fers")
+        page.get_by_role("button", name="Futur I", exact=True).click()
+        expect(page.locator("table.grammar thead")).to_contain_text("Futur I")
+        self.goto(page, "#/grammatik/wort/civis")
+        expect(page.locator("table.grammar")).to_contain_text("civium")
         self.assertEqual(self.errors, [])
 
     def test_navigation(self):
