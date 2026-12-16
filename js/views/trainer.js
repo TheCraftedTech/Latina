@@ -200,7 +200,9 @@ function trainer(data, store, entries) {
 
   const listener = (event) => {
     if (!stage.isConnected) return document.removeEventListener('keydown', listener);
-    if (event.target.closest?.('input, textarea, select, button, a')) return undefined;
+    if (event.target.closest?.('input, textarea, select')) return undefined;
+    // Enter und Leertaste lösen auf Knöpfen schon selbst einen Klick aus.
+    if ((event.key === 'Enter' || event.key === ' ') && event.target.closest?.('button, a')) return undefined;
     return keyHandler?.(event);
   };
   document.addEventListener('keydown', listener);

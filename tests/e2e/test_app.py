@@ -20,7 +20,9 @@ FIXED_CLOCK = f"Date.now = () => {SEED};"
 
 ROUTES = [
     "#/", "#/grammatik", "#/grammatik/konjugationen", "#/grammatik/kasus", "#/grammatik/tabellen",
-    "#/grammatik/woerter", "#/grammatik/wort/fero", "#/grammatik/wort/acer",
+    "#/grammatik/woerter", "#/grammatik/wort/fero", "#/grammatik/merksaetze",
+    "#/woerter", "#/woerter/fero", "#/woerter/acer", "#/woerter/civis", "#/woerter/pronomen-ille",
+    "#/woerter/formen", "#/woerter/trainer", "#/hilfe/offline",
     "#/uebungen", "#/unterricht", "#/spiele", "#/spiele/tauziehen", "#/spiele/paare", "#/spiele/wuerfel",
     "#/arbeitsblaetter", "#/fortschritt", "#/hilfe",
     "#/uebung?thema=konjugationen&art=table&n=3",
@@ -145,29 +147,87 @@ class AppTest(unittest.TestCase):
 
     # ---------- Tests ----------
 
-    def test_word_list(self):
-        page = self.open("#/grammatik")
-        page.get_by_role("link", name="Wörterliste").click()
+    def test_word_search(self):
+        page = self.open()
+        page.click('#main-nav a[href="#/woerter"]')
         page.locator("#word-search").fill("amavit")
         first = page.locator(".word-list li").first
         expect(first).to_contain_text("amare, amo, amavi")
         expect(first).to_contain_text("3. Person Singular Perfekt")
         first.locator("a").click()
-        expect(page.locator("table.grammar caption")).to_contain_text("amare")
+        expect(page.locator("table.grammar").first).to_contain_text("amabimus")
         self.assertEqual(self.errors, [])
 
-    def test_dictionary_word_page(self):
-        page = self.open("#/grammatik/woerter")
+    def test_full_tables(self):
+        page = self.open("#/woerter")
         page.locator("#word-search").fill("tulerunt")
-        first = page.locator(".word-list li").first
-        expect(first).to_contain_text("3. Person Plural Perfekt")
-        first.locator("a").click()
+        page.locator(".word-list li a").first.click()
         expect(page.locator("h1")).to_contain_text("fero ferre tuli latum")
-        expect(page.locator("table.grammar")).to_contain_text("fers")
-        page.get_by_role("button", name="Futur I", exact=True).click()
-        expect(page.locator("table.grammar thead")).to_contain_text("Futur I")
-        self.goto(page, "#/grammatik/wort/civis")
-        expect(page.locator("table.grammar")).to_contain_text("civium")
+        forms = page.locator(".forms")
+        expect(forms).to_contain_text("tulero")
+        expect(forms).not_to_contain_text("ferrentur")
+        page.get_by_role("button", name="Konjunktiv").click()
+        page.get_by_role("button", name="Passiv").click()
+        expect(forms).to_contain_text("ferrentur")
+        expect(forms).to_contain_text("latus essem")
+        page.get_by_role("button", name="Infinitive und Partizipien").click()
+        expect(forms).to_contain_text("ferendi")
+        self.goto(page, "#/woerter/civis")
+        expect(page.locator(".forms")).to_contain_text("civium")
+        self.goto(page, "#/woerter/fortis")
+        page.get_by_role("button", name="Komparativ").click()
+        expect(page.locator(".forms")).to_contain_text("fortiorum")
+        self.assertEqual(self.errors, [])
+
+    def test_own_word(self):
+        page = self.open("#/woerter/formen")
+        page.locator("#own-p1").fill("porto")
+        page.locator("#own-inf").fill("portare")
+        page.locator("#own-perf").fill("portavi")
+        page.locator("#own-sup").fill("portatum")
+        expect(page.locator(".forms")).to_contain_text("portaverunt")
+        page.get_by_role("group", name="Wortart").get_by_role("button", name="Nomen").click()
+        page.locator("#own-nom").fill("tempestas")
+        page.locator("#own-gen").fill("tempestatis")
+        page.get_by_role("group", name="Genus").get_by_role("button", name="feminin").click()
+        expect(page.locator(".forms")).to_contain_text("tempestatibus")
+        page.locator("#own-gen").fill("xyz")
+        expect(page.locator(".hint")).to_contain_text("nicht erkennen")
+        self.assertEqual(self.errors, [])
+
+    def test_vocabulary_trainer(self):
+        page = self.open("#/woerter/trainer")
+        page.get_by_role("button", name="Eigene Liste").click()
+        page.locator("#trainer-list").fill("porta\nrex\nquatschwort")
+        expect(page.locator(".trainer-stage")).to_contain_text("Nicht im Wörterbuch: quatschwort")
+        page.click("#trainer-start")
+        # Erste Karte nicht gewusst: sie kommt noch einmal.
+        page.get_by_role("button", name="Aufdecken").click()
+        page.get_by_role("button", name="Noch nicht").click()
+        for _ in range(2):
+            page.keyboard.press("Enter")
+            page.keyboard.press("2")
+        expect(page.locator(".trainer-result")).to_have_text("1 von 2 beim ersten Mal gewusst.")
+        page.reload()
+        page.wait_for_selector(".leitner-box")
+        boxes = page.locator(".leitner-box strong").all_inner_texts()
+        self.assertEqual(boxes[:2], ["0", "1"])
+        self.assertEqual(self.errors, [])
+
+    def test_offline_switch(self):
+        page = self.open("#/hilfe/offline", workers="allow", clock=False)
+        state = page.locator("#offline-state")
+        expect(state).to_have_text("vollständig gespeichert", timeout=20000)
+        counts = "async () => [(await caches.keys()).length, (await navigator.serviceWorker.getRegistrations()).length]"
+        page.locator("#offline-toggle").click()
+        expect(state).to_have_text("ausgeschaltet")
+        self.assertEqual(page.evaluate(counts), [0, 0])
+        page.reload()
+        page.wait_for_selector("html[data-ready]")
+        expect(page.locator("#net-status")).to_have_text("Offline-Speicher aus")
+        self.assertEqual(page.evaluate(counts), [0, 0])
+        page.locator("#offline-toggle").click()
+        expect(state).to_have_text("vollständig gespeichert", timeout=20000)
         self.assertEqual(self.errors, [])
 
     def test_navigation(self):
