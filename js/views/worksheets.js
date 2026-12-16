@@ -6,7 +6,7 @@ import { byId } from '../core/data.js';
 import { TOPICS, TYPES, topicById, topicName } from '../exercises/catalog.js';
 import { worksheetSections, sheetHead, sectionElements, filledTables, SIZES } from '../print/sheet.js';
 import { GENERATOR_KINDS, wordOptions, generatedTables, renderBlock } from './grammar.js';
-import { tenseSetting, declensionSetting } from './settings.js';
+import { tenseSetting, declensionSetting, wordsetSetting } from './settings.js';
 
 const KINDS = [
   { value: 'uebung', label: 'Übungsblatt' },
@@ -195,9 +195,10 @@ export function render({ data, store }, { query }) {
             'details',
             // Die Chips speichern sofort; danach wird die Vorschau neu gebaut.
             { class: 'advanced', onclick: (e) => { if (e.target.closest('.chip')) drawSheet(); } },
-            h('summary', {}, 'Zeitformen und Deklinationen wählen'),
+            h('summary', {}, 'Zeitformen, Deklinationen und Wortschatz wählen'),
             tenseSetting(data, store),
-            declensionSetting(store)
+            declensionSetting(store),
+            wordsetSetting(data, store)
           ),
           h('button', { type: 'button', class: 'button primary big', onclick: () => window.print() }, icon('worksheet'), 'Drucken / Als PDF speichern')
         ),

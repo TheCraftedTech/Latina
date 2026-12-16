@@ -4,7 +4,7 @@ import { pageHead } from '../ui/page.js';
 import { icon } from '../ui/icons.js';
 import { TOPICS, TYPES, MIXED, COUNTS, defaultCount, typeName, topicName } from '../exercises/catalog.js';
 import { resolveSelection } from '../exercises/session.js';
-import { tenseSetting, declensionSetting, displaySettings } from './settings.js';
+import { tenseSetting, declensionSetting, wordsetSetting, displaySettings } from './settings.js';
 
 export function render({ data, store, navigate }, { query }) {
   const initial = resolveSelection(query.get('thema'), query.get('art') ?? MIXED.id);
@@ -86,6 +86,7 @@ export function render({ data, store, navigate }, { query }) {
       h('summary', {}, 'Weitere Einstellungen'),
       tenseSetting(data, store),
       declensionSetting(store),
+      wordsetSetting(data, store),
       displaySettings(store)
     ),
     h(

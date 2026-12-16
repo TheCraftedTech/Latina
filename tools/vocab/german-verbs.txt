@@ -1,0 +1,177 @@
+# Deutsche Formen für Verben aus dem großen Wörterbuch.
+# lateinischer Infinitiv|deutscher Infinitiv|Präsens ich..sie|Präteritum ich..sie|Partizip|haben oder sein
+# Eigene Formulierungen – bitte fachlich prüfen.
+accipere|annehmen|nehme an,nimmst an,nimmt an,nehmen an,nehmt an,nehmen an|nahm an,nahmst an,nahm an,nahmen an,nahmt an,nahmen an|angenommen|haben
+addere|hinzufügen|füge hinzu,fügst hinzu,fügt hinzu,fügen hinzu,fügt hinzu,fügen hinzu|fügte hinzu,fügtest hinzu,fügte hinzu,fügten hinzu,fügtet hinzu,fügten hinzu|hinzugefügt|haben
+adducere|heranführen|führe heran,führst heran,führt heran,führen heran,führt heran,führen heran|führte heran,führtest heran,führte heran,führten heran,führtet heran,führten heran|herangeführt|haben
+adhibere|anwenden|wende an,wendest an,wendet an,wenden an,wendet an,wenden an|wandte an,wandtest an,wandte an,wandten an,wandtet an,wandten an|angewandt|haben
+advenire|ankommen|komme an,kommst an,kommt an,kommen an,kommt an,kommen an|kam an,kamst an,kam an,kamen an,kamt an,kamen an|angekommen|sein
+agere|handeln|handle,handelst,handelt,handeln,handelt,handeln|handelte,handeltest,handelte,handelten,handeltet,handelten|gehandelt|haben
+alere|ernähren|ernähre,ernährst,ernährt,ernähren,ernährt,ernähren|ernährte,ernährtest,ernährte,ernährten,ernährtet,ernährten|ernährt|haben
+amittere|verlieren|verliere,verlierst,verliert,verlieren,verliert,verlieren|verlor,verlorst,verlor,verloren,verlort,verloren|verloren|haben
+aperire|öffnen|öffne,öffnest,öffnet,öffnen,öffnet,öffnen|öffnete,öffnetest,öffnete,öffneten,öffnetet,öffneten|geöffnet|haben
+apparere|erscheinen|erscheine,erscheinst,erscheint,erscheinen,erscheint,erscheinen|erschien,erschienst,erschien,erschienen,erschient,erschienen|erschienen|sein
+appellare|anreden|rede an,redest an,redet an,reden an,redet an,reden an|redete an,redetest an,redete an,redeten an,redetet an,redeten an|angeredet|haben
+ardere|brennen|brenne,brennst,brennt,brennen,brennt,brennen|brannte,branntest,brannte,brannten,branntet,brannten|gebrannt|haben
+ascendere|besteigen|besteige,besteigst,besteigt,besteigen,besteigt,besteigen|bestieg,bestiegst,bestieg,bestiegen,bestiegt,bestiegen|bestiegen|haben
+aspicere|anblicken|blicke an,blickst an,blickt an,blicken an,blickt an,blicken an|blickte an,blicktest an,blickte an,blickten an,blicktet an,blickten an|angeblickt|haben
+augere|vergrößern|vergrößere,vergrößerst,vergrößert,vergrößern,vergrößert,vergrößern|vergrößerte,vergrößertest,vergrößerte,vergrößerten,vergrößertet,vergrößerten|vergrößert|haben
+cadere|fallen|falle,fällst,fällt,fallen,fallt,fallen|fiel,fielst,fiel,fielen,fielt,fielen|gefallen|sein
+caedere|fällen|fälle,fällst,fällt,fällen,fällt,fällen|fällte,fälltest,fällte,fällten,fälltet,fällten|gefällt|haben
+canere|singen|singe,singst,singt,singen,singt,singen|sang,sangst,sang,sangen,sangt,sangen|gesungen|haben
+carere|entbehren|entbehre,entbehrst,entbehrt,entbehren,entbehrt,entbehren|entbehrte,entbehrtest,entbehrte,entbehrten,entbehrtet,entbehrten|entbehrt|haben
+cedere|weichen|weiche,weichst,weicht,weichen,weicht,weichen|wich,wichst,wich,wichen,wicht,wichen|gewichen|sein
+celebrare|feiern|feiere,feierst,feiert,feiern,feiert,feiern|feierte,feiertest,feierte,feierten,feiertet,feierten|gefeiert|haben
+censere|meinen|meine,meinst,meint,meinen,meint,meinen|meinte,meintest,meinte,meinten,meintet,meinten|gemeint|haben
+cernere|wahrnehmen|nehme wahr,nimmst wahr,nimmt wahr,nehmen wahr,nehmt wahr,nehmen wahr|nahm wahr,nahmst wahr,nahm wahr,nahmen wahr,nahmt wahr,nahmen wahr|wahrgenommen|haben
+certare|wetteifern|wetteifere,wetteiferst,wetteifert,wetteifern,wetteifert,wetteifern|wetteiferte,wetteifertest,wetteiferte,wetteiferten,wetteifertet,wetteiferten|gewetteifert|haben
+cingere|umgeben|umgebe,umgibst,umgibt,umgeben,umgebt,umgeben|umgab,umgabst,umgab,umgaben,umgabt,umgaben|umgeben|haben
+claudere|schließen|schließe,schließt,schließt,schließen,schließt,schließen|schloss,schlossest,schloss,schlossen,schlosst,schlossen|geschlossen|haben
+cogitare|denken|denke,denkst,denkt,denken,denkt,denken|dachte,dachtest,dachte,dachten,dachtet,dachten|gedacht|haben
+cognoscere|erkennen|erkenne,erkennst,erkennt,erkennen,erkennt,erkennen|erkannte,erkanntest,erkannte,erkannten,erkanntet,erkannten|erkannt|haben
+cogere|zwingen|zwinge,zwingst,zwingt,zwingen,zwingt,zwingen|zwang,zwangst,zwang,zwangen,zwangt,zwangen|gezwungen|haben
+colligere|sammeln|sammle,sammelst,sammelt,sammeln,sammelt,sammeln|sammelte,sammeltest,sammelte,sammelten,sammeltet,sammelten|gesammelt|haben
+colere|verehren|verehre,verehrst,verehrt,verehren,verehrt,verehren|verehrte,verehrtest,verehrte,verehrten,verehrtet,verehrten|verehrt|haben
+committere|anvertrauen|vertraue an,vertraust an,vertraut an,vertrauen an,vertraut an,vertrauen an|vertraute an,vertrautest an,vertraute an,vertrauten an,vertrautet an,vertrauten an|anvertraut|haben
+comparare|vergleichen|vergleiche,vergleichst,vergleicht,vergleichen,vergleicht,vergleichen|verglich,verglichst,verglich,verglichen,verglicht,verglichen|verglichen|haben
+componere|zusammenstellen|stelle zusammen,stellst zusammen,stellt zusammen,stellen zusammen,stellt zusammen,stellen zusammen|stellte zusammen,stelltest zusammen,stellte zusammen,stellten zusammen,stelltet zusammen,stellten zusammen|zusammengestellt|haben
+concedere|erlauben|erlaube,erlaubst,erlaubt,erlauben,erlaubt,erlauben|erlaubte,erlaubtest,erlaubte,erlaubten,erlaubtet,erlaubten|erlaubt|haben
+condere|gründen|gründe,gründest,gründet,gründen,gründet,gründen|gründete,gründetest,gründete,gründeten,gründetet,gründeten|gegründet|haben
+conficere|fertigstellen|stelle fertig,stellst fertig,stellt fertig,stellen fertig,stellt fertig,stellen fertig|stellte fertig,stelltest fertig,stellte fertig,stellten fertig,stelltet fertig,stellten fertig|fertiggestellt|haben
+constituere|beschließen|beschließe,beschließt,beschließt,beschließen,beschließt,beschließen|beschloss,beschlossest,beschloss,beschlossen,beschlosst,beschlossen|beschlossen|haben
+consumere|verbrauchen|verbrauche,verbrauchst,verbraucht,verbrauchen,verbraucht,verbrauchen|verbrauchte,verbrauchtest,verbrauchte,verbrauchten,verbrauchtet,verbrauchten|verbraucht|haben
+contemnere|verachten|verachte,verachtest,verachtet,verachten,verachtet,verachten|verachtete,verachtetest,verachtete,verachteten,verachtetet,verachteten|verachtet|haben
+continere|festhalten|halte fest,hältst fest,hält fest,halten fest,haltet fest,halten fest|hielt fest,hieltest fest,hielt fest,hielten fest,hieltet fest,hielten fest|festgehalten|haben
+convenire|zusammenkommen|komme zusammen,kommst zusammen,kommt zusammen,kommen zusammen,kommt zusammen,kommen zusammen|kam zusammen,kamst zusammen,kam zusammen,kamen zusammen,kamt zusammen,kamen zusammen|zusammengekommen|sein
+convertere|umwenden|wende um,wendest um,wendet um,wenden um,wendet um,wenden um|wendete um,wendetest um,wendete um,wendeten um,wendetet um,wendeten um|umgewendet|haben
+corrumpere|bestechen|besteche,bestichst,besticht,bestechen,bestecht,bestechen|bestach,bestachst,bestach,bestachen,bestacht,bestachen|bestochen|haben
+credere|glauben|glaube,glaubst,glaubt,glauben,glaubt,glauben|glaubte,glaubtest,glaubte,glaubten,glaubtet,glaubten|geglaubt|haben
+creare|erschaffen|erschaffe,erschaffst,erschafft,erschaffen,erschafft,erschaffen|erschuf,erschufst,erschuf,erschufen,erschuft,erschufen|erschaffen|haben
+crescere|wachsen|wachse,wächst,wächst,wachsen,wachst,wachsen|wuchs,wuchsest,wuchs,wuchsen,wuchst,wuchsen|gewachsen|sein
+cupere|wünschen|wünsche,wünschst,wünscht,wünschen,wünscht,wünschen|wünschte,wünschtest,wünschte,wünschten,wünschtet,wünschten|gewünscht|haben
+curare|pflegen|pflege,pflegst,pflegt,pflegen,pflegt,pflegen|pflegte,pflegtest,pflegte,pflegten,pflegtet,pflegten|gepflegt|haben
+damnare|verurteilen|verurteile,verurteilst,verurteilt,verurteilen,verurteilt,verurteilen|verurteilte,verurteiltest,verurteilte,verurteilten,verurteiltet,verurteilten|verurteilt|haben
+debere|müssen|muss,musst,muss,müssen,müsst,müssen|musste,musstest,musste,mussten,musstet,mussten|gemusst|haben
+decernere|entscheiden|entscheide,entscheidest,entscheidet,entscheiden,entscheidet,entscheiden|entschied,entschiedst,entschied,entschieden,entschiedet,entschieden|entschieden|haben
+defendere|verteidigen|verteidige,verteidigst,verteidigt,verteidigen,verteidigt,verteidigen|verteidigte,verteidigtest,verteidigte,verteidigten,verteidigtet,verteidigten|verteidigt|haben
+descendere|herabsteigen|steige herab,steigst herab,steigt herab,steigen herab,steigt herab,steigen herab|stieg herab,stiegst herab,stieg herab,stiegen herab,stiegt herab,stiegen herab|herabgestiegen|sein
+deserere|verlassen|verlasse,verlässt,verlässt,verlassen,verlasst,verlassen|verließ,verließest,verließ,verließen,verließt,verließen|verlassen|haben
+desiderare|vermissen|vermisse,vermisst,vermisst,vermissen,vermisst,vermissen|vermisste,vermisstest,vermisste,vermissten,vermisstet,vermissten|vermisst|haben
+desinere|aufhören|höre auf,hörst auf,hört auf,hören auf,hört auf,hören auf|hörte auf,hörtest auf,hörte auf,hörten auf,hörtet auf,hörten auf|aufgehört|haben
+diligere|hochschätzen|schätze hoch,schätzt hoch,schätzt hoch,schätzen hoch,schätzt hoch,schätzen hoch|schätzte hoch,schätztest hoch,schätzte hoch,schätzten hoch,schätztet hoch,schätzten hoch|hochgeschätzt|haben
+dimittere|entlassen|entlasse,entlässt,entlässt,entlassen,entlasst,entlassen|entließ,entließest,entließ,entließen,entließt,entließen|entlassen|haben
+discedere|weggehen|gehe weg,gehst weg,geht weg,gehen weg,geht weg,gehen weg|ging weg,gingst weg,ging weg,gingen weg,gingt weg,gingen weg|weggegangen|sein
+discere|lernen|lerne,lernst,lernt,lernen,lernt,lernen|lernte,lerntest,lernte,lernten,lerntet,lernten|gelernt|haben
+dividere|teilen|teile,teilst,teilt,teilen,teilt,teilen|teilte,teiltest,teilte,teilten,teiltet,teilten|geteilt|haben
+dare|geben|gebe,gibst,gibt,geben,gebt,geben|gab,gabst,gab,gaben,gabt,gaben|gegeben|haben
+docere|lehren|lehre,lehrst,lehrt,lehren,lehrt,lehren|lehrte,lehrtest,lehrte,lehrten,lehrtet,lehrten|gelehrt|haben
+dolere|bedauern|bedauere,bedauerst,bedauert,bedauern,bedauert,bedauern|bedauerte,bedauertest,bedauerte,bedauerten,bedauertet,bedauerten|bedauert|haben
+donare|schenken|schenke,schenkst,schenkt,schenken,schenkt,schenken|schenkte,schenktest,schenkte,schenkten,schenktet,schenkten|geschenkt|haben
+dubitare|zweifeln|zweifle,zweifelst,zweifelt,zweifeln,zweifelt,zweifeln|zweifelte,zweifeltest,zweifelte,zweifelten,zweifeltet,zweifelten|gezweifelt|haben
+educere|herausführen|führe heraus,führst heraus,führt heraus,führen heraus,führt heraus,führen heraus|führte heraus,führtest heraus,führte heraus,führten heraus,führtet heraus,führten heraus|herausgeführt|haben
+efficere|bewirken|bewirke,bewirkst,bewirkt,bewirken,bewirkt,bewirken|bewirkte,bewirktest,bewirkte,bewirkten,bewirktet,bewirkten|bewirkt|haben
+effundere|ausgießen|gieße aus,gießt aus,gießt aus,gießen aus,gießt aus,gießen aus|goss aus,gossest aus,goss aus,gossen aus,gosst aus,gossen aus|ausgegossen|haben
+eligere|auswählen|wähle aus,wählst aus,wählt aus,wählen aus,wählt aus,wählen aus|wählte aus,wähltest aus,wählte aus,wählten aus,wähltet aus,wählten aus|ausgewählt|haben
+eripere|entreißen|entreiße,entreißt,entreißt,entreißen,entreißt,entreißen|entriss,entrissest,entriss,entrissen,entrisst,entrissen|entrissen|haben
+errare|irren|irre,irrst,irrt,irren,irrt,irren|irrte,irrtest,irrte,irrten,irrtet,irrten|geirrt|haben
+exercere|üben|übe,übst,übt,üben,übt,üben|übte,übtest,übte,übten,übtet,übten|geübt|haben
+exspectare|erwarten|erwarte,erwartest,erwartet,erwarten,erwartet,erwarten|erwartete,erwartetest,erwartete,erwarteten,erwartetet,erwarteten|erwartet|haben
+fallere|täuschen|täusche,täuschst,täuscht,täuschen,täuscht,täuschen|täuschte,täuschtest,täuschte,täuschten,täuschtet,täuschten|getäuscht|haben
+fingere|erfinden|erfinde,erfindest,erfindet,erfinden,erfindet,erfinden|erfand,erfandest,erfand,erfanden,erfandet,erfanden|erfunden|haben
+flere|weinen|weine,weinst,weint,weinen,weint,weinen|weinte,weintest,weinte,weinten,weintet,weinten|geweint|haben
+fluere|fließen|fließe,fließt,fließt,fließen,fließt,fließen|floss,flossest,floss,flossen,flosst,flossen|geflossen|sein
+frangere|zerbrechen|zerbreche,zerbrichst,zerbricht,zerbrechen,zerbrecht,zerbrechen|zerbrach,zerbrachst,zerbrach,zerbrachen,zerbracht,zerbrachen|zerbrochen|haben
+fugere|fliehen|fliehe,fliehst,flieht,fliehen,flieht,fliehen|floh,flohst,floh,flohen,floht,flohen|geflohen|sein
+fundere|gießen|gieße,gießt,gießt,gießen,gießt,gießen|goss,gossest,goss,gossen,gosst,gossen|gegossen|haben
+gerere|führen (Krieg)|führe Krieg,führst Krieg,führt Krieg,führen Krieg,führt Krieg,führen Krieg|führte Krieg,führtest Krieg,führte Krieg,führten Krieg,führtet Krieg,führten Krieg|Krieg geführt|haben
+iacere|liegen|liege,liegst,liegt,liegen,liegt,liegen|lag,lagst,lag,lagen,lagt,lagen|gelegen|haben
+imperare|befehlen|befehle,befiehlst,befiehlt,befehlen,befehlt,befehlen|befahl,befahlst,befahl,befahlen,befahlt,befahlen|befohlen|haben
+implere|anfüllen|fülle an,füllst an,füllt an,füllen an,füllt an,füllen an|füllte an,fülltest an,füllte an,füllten an,fülltet an,füllten an|angefüllt|haben
+incipere|anfangen|fange an,fängst an,fängt an,fangen an,fangt an,fangen an|fing an,fingst an,fing an,fingen an,fingt an,fingen an|angefangen|haben
+indicare|anzeigen|zeige an,zeigst an,zeigt an,zeigen an,zeigt an,zeigen an|zeigte an,zeigtest an,zeigte an,zeigten an,zeigtet an,zeigten an|angezeigt|haben
+instituere|einrichten|richte ein,richtest ein,richtet ein,richten ein,richtet ein,richten ein|richtete ein,richtetest ein,richtete ein,richteten ein,richtetet ein,richteten ein|eingerichtet|haben
+intellegere|verstehen|verstehe,verstehst,versteht,verstehen,versteht,verstehen|verstand,verstandest,verstand,verstanden,verstandet,verstanden|verstanden|haben
+interficere|töten|töte,tötest,tötet,töten,tötet,töten|tötete,tötetest,tötete,töteten,tötetet,töteten|getötet|haben
+interrogare|fragen|frage,fragst,fragt,fragen,fragt,fragen|fragte,fragtest,fragte,fragten,fragtet,fragten|gefragt|haben
+invenire|finden|finde,findest,findet,finden,findet,finden|fand,fandest,fand,fanden,fandet,fanden|gefunden|haben
+iubere|anordnen|ordne an,ordnest an,ordnet an,ordnen an,ordnet an,ordnen an|ordnete an,ordnetest an,ordnete an,ordneten an,ordnetet an,ordneten an|angeordnet|haben
+iudicare|urteilen|urteile,urteilst,urteilt,urteilen,urteilt,urteilen|urteilte,urteiltest,urteilte,urteilten,urteiltet,urteilten|geurteilt|haben
+iungere|verbinden|verbinde,verbindest,verbindet,verbinden,verbindet,verbinden|verband,verbandest,verband,verbanden,verbandet,verbanden|verbunden|haben
+iurare|schwören|schwöre,schwörst,schwört,schwören,schwört,schwören|schwor,schworst,schwor,schworen,schwort,schworen|geschworen|haben
+iuvare|unterstützen|unterstütze,unterstützt,unterstützt,unterstützen,unterstützt,unterstützen|unterstützte,unterstütztest,unterstützte,unterstützten,unterstütztet,unterstützten|unterstützt|haben
+laedere|verletzen|verletze,verletzt,verletzt,verletzen,verletzt,verletzen|verletzte,verletztest,verletzte,verletzten,verletztet,verletzten|verletzt|haben
+manere|bleiben|bleibe,bleibst,bleibt,bleiben,bleibt,bleiben|blieb,bliebst,blieb,blieben,bliebt,blieben|geblieben|sein
+merere|verdienen|verdiene,verdienst,verdient,verdienen,verdient,verdienen|verdiente,verdientest,verdiente,verdienten,verdientet,verdienten|verdient|haben
+miscere|mischen|mische,mischst,mischt,mischen,mischt,mischen|mischte,mischtest,mischte,mischten,mischtet,mischten|gemischt|haben
+movere|bewegen|bewege,bewegst,bewegt,bewegen,bewegt,bewegen|bewegte,bewegtest,bewegte,bewegten,bewegtet,bewegten|bewegt|haben
+mutare|verändern|verändere,veränderst,verändert,verändern,verändert,verändern|veränderte,verändertest,veränderte,veränderten,verändertet,veränderten|verändert|haben
+narrare|erzählen|erzähle,erzählst,erzählt,erzählen,erzählt,erzählen|erzählte,erzähltest,erzählte,erzählten,erzähltet,erzählten|erzählt|haben
+negare|verneinen|verneine,verneinst,verneint,verneinen,verneint,verneinen|verneinte,verneintest,verneinte,verneinten,verneintet,verneinten|verneint|haben
+nocere|schaden|schade,schadest,schadet,schaden,schadet,schaden|schadete,schadetest,schadete,schadeten,schadetet,schadeten|geschadet|haben
+occupare|besetzen|besetze,besetzt,besetzt,besetzen,besetzt,besetzen|besetzte,besetztest,besetzte,besetzten,besetztet,besetzten|besetzt|haben
+orare|bitten|bitte,bittest,bittet,bitten,bittet,bitten|bat,batest,bat,baten,batet,baten|gebeten|haben
+ostendere|zeigen|zeige,zeigst,zeigt,zeigen,zeigt,zeigen|zeigte,zeigtest,zeigte,zeigten,zeigtet,zeigten|gezeigt|haben
+parcere|schonen|schone,schonst,schont,schonen,schont,schonen|schonte,schontest,schonte,schonten,schontet,schonten|geschont|haben
+parere|gehorchen|gehorche,gehorchst,gehorcht,gehorchen,gehorcht,gehorchen|gehorchte,gehorchtest,gehorchte,gehorchten,gehorchtet,gehorchten|gehorcht|haben
+parare|vorbereiten|bereite vor,bereitest vor,bereitet vor,bereiten vor,bereitet vor,bereiten vor|bereitete vor,bereitetest vor,bereitete vor,bereiteten vor,bereitetet vor,bereiteten vor|vorbereitet|haben
+peccare|sündigen|sündige,sündigst,sündigt,sündigen,sündigt,sündigen|sündigte,sündigtest,sündigte,sündigten,sündigtet,sündigten|gesündigt|haben
+pellere|vertreiben|vertreibe,vertreibst,vertreibt,vertreiben,vertreibt,vertreiben|vertrieb,vertriebst,vertrieb,vertrieben,vertriebt,vertrieben|vertrieben|haben
+pergere|weitermachen|mache weiter,machst weiter,macht weiter,machen weiter,macht weiter,machen weiter|machte weiter,machtest weiter,machte weiter,machten weiter,machtet weiter,machten weiter|weitergemacht|haben
+petere|angreifen|greife an,greifst an,greift an,greifen an,greift an,greifen an|griff an,griffst an,griff an,griffen an,grifft an,griffen an|angegriffen|haben
+placere|gefallen|gefalle,gefällst,gefällt,gefallen,gefallt,gefallen|gefiel,gefielst,gefiel,gefielen,gefielt,gefielen|gefallen|haben
+ponere|stellen|stelle,stellst,stellt,stellen,stellt,stellen|stellte,stelltest,stellte,stellten,stelltet,stellten|gestellt|haben
+poscere|fordern|fordere,forderst,fordert,fordern,fordert,fordern|forderte,fordertest,forderte,forderten,fordertet,forderten|gefordert|haben
+praebere|gewähren|gewähre,gewährst,gewährt,gewähren,gewährt,gewähren|gewährte,gewährtest,gewährte,gewährten,gewährtet,gewährten|gewährt|haben
+praestare|übertreffen|übertreffe,übertriffst,übertrifft,übertreffen,übertrefft,übertreffen|übertraf,übertrafst,übertraf,übertrafen,übertraft,übertrafen|übertroffen|haben
+premere|drücken|drücke,drückst,drückt,drücken,drückt,drücken|drückte,drücktest,drückte,drückten,drücktet,drückten|gedrückt|haben
+probare|billigen|billige,billigst,billigt,billigen,billigt,billigen|billigte,billigtest,billigte,billigten,billigtet,billigten|gebilligt|haben
+procedere|vorrücken|rücke vor,rückst vor,rückt vor,rücken vor,rückt vor,rücken vor|rückte vor,rücktest vor,rückte vor,rückten vor,rücktet vor,rückten vor|vorgerückt|sein
+prodere|verraten|verrate,verrätst,verrät,verraten,verratet,verraten|verriet,verrietst,verriet,verrieten,verrietet,verrieten|verraten|haben
+prohibere|hindern|hindere,hinderst,hindert,hindern,hindert,hindern|hinderte,hindertest,hinderte,hinderten,hindertet,hinderten|gehindert|haben
+promittere|versprechen|verspreche,versprichst,verspricht,versprechen,versprecht,versprechen|versprach,versprachst,versprach,versprachen,verspracht,versprachen|versprochen|haben
+properare|eilen|eile,eilst,eilt,eilen,eilt,eilen|eilte,eiltest,eilte,eilten,eiltet,eilten|geeilt|sein
+proponere|vorschlagen|schlage vor,schlägst vor,schlägt vor,schlagen vor,schlagt vor,schlagen vor|schlug vor,schlugst vor,schlug vor,schlugen vor,schlugt vor,schlugen vor|vorgeschlagen|haben
+pugnare|kämpfen|kämpfe,kämpfst,kämpft,kämpfen,kämpft,kämpfen|kämpfte,kämpftest,kämpfte,kämpften,kämpftet,kämpften|gekämpft|haben
+quaerere|suchen|suche,suchst,sucht,suchen,sucht,suchen|suchte,suchtest,suchte,suchten,suchtet,suchten|gesucht|haben
+quiescere|ruhen|ruhe,ruhst,ruht,ruhen,ruht,ruhen|ruhte,ruhtest,ruhte,ruhten,ruhtet,ruhten|geruht|haben
+rapere|rauben|raube,raubst,raubt,rauben,raubt,rauben|raubte,raubtest,raubte,raubten,raubtet,raubten|geraubt|haben
+recedere|zurückweichen|weiche zurück,weichst zurück,weicht zurück,weichen zurück,weicht zurück,weichen zurück|wich zurück,wichst zurück,wich zurück,wichen zurück,wicht zurück,wichen zurück|zurückgewichen|sein
+recipere|zurücknehmen|nehme zurück,nimmst zurück,nimmt zurück,nehmen zurück,nehmt zurück,nehmen zurück|nahm zurück,nahmst zurück,nahm zurück,nahmen zurück,nahmt zurück,nahmen zurück|zurückgenommen|haben
+reddere|zurückgeben|gebe zurück,gibst zurück,gibt zurück,geben zurück,gebt zurück,geben zurück|gab zurück,gabst zurück,gab zurück,gaben zurück,gabt zurück,gaben zurück|zurückgegeben|haben
+relinquere|zurücklassen|lasse zurück,lässt zurück,lässt zurück,lassen zurück,lasst zurück,lassen zurück|ließ zurück,ließest zurück,ließ zurück,ließen zurück,ließt zurück,ließen zurück|zurückgelassen|haben
+respondere|antworten|antworte,antwortest,antwortet,antworten,antwortet,antworten|antwortete,antwortetest,antwortete,antworteten,antwortetet,antworteten|geantwortet|haben
+retinere|zurückhalten|halte zurück,hältst zurück,hält zurück,halten zurück,haltet zurück,halten zurück|hielt zurück,hieltest zurück,hielt zurück,hielten zurück,hieltet zurück,hielten zurück|zurückgehalten|haben
+revocare|zurückrufen|rufe zurück,rufst zurück,ruft zurück,rufen zurück,ruft zurück,rufen zurück|rief zurück,riefst zurück,rief zurück,riefen zurück,rieft zurück,riefen zurück|zurückgerufen|haben
+rumpere|zerreißen|zerreiße,zerreißt,zerreißt,zerreißen,zerreißt,zerreißen|zerriss,zerrissest,zerriss,zerrissen,zerrisst,zerrissen|zerrissen|haben
+scire|wissen|weiß,weißt,weiß,wissen,wisst,wissen|wusste,wusstest,wusste,wussten,wusstet,wussten|gewusst|haben
+servire|dienen|diene,dienst,dient,dienen,dient,dienen|diente,dientest,diente,dienten,dientet,dienten|gedient|haben
+servare|retten|rette,rettest,rettet,retten,rettet,retten|rettete,rettetest,rettete,retteten,rettetet,retteten|gerettet|haben
+sinere|lassen|lasse,lässt,lässt,lassen,lasst,lassen|ließ,ließest,ließ,ließen,ließt,ließen|gelassen|haben
+solvere|lösen|löse,löst,löst,lösen,löst,lösen|löste,löstest,löste,lösten,löstet,lösten|gelöst|haben
+sonare|klingen|klinge,klingst,klingt,klingen,klingt,klingen|klang,klangst,klang,klangen,klangt,klangen|geklungen|haben
+spargere|streuen|streue,streust,streut,streuen,streut,streuen|streute,streutest,streute,streuten,streutet,streuten|gestreut|haben
+spectare|betrachten|betrachte,betrachtest,betrachtet,betrachten,betrachtet,betrachten|betrachtete,betrachtetest,betrachtete,betrachteten,betrachtetet,betrachteten|betrachtet|haben
+sperare|hoffen|hoffe,hoffst,hofft,hoffen,hofft,hoffen|hoffte,hofftest,hoffte,hofften,hofftet,hofften|gehofft|haben
+statuere|aufstellen|stelle auf,stellst auf,stellt auf,stellen auf,stellt auf,stellen auf|stellte auf,stelltest auf,stellte auf,stellten auf,stelltet auf,stellten auf|aufgestellt|haben
+stare|stehen|stehe,stehst,steht,stehen,steht,stehen|stand,standest,stand,standen,standet,standen|gestanden|haben
+sumere|nehmen|nehme,nimmst,nimmt,nehmen,nehmt,nehmen|nahm,nahmst,nahm,nahmen,nahmt,nahmen|genommen|haben
+superare|besiegen|besiege,besiegst,besiegt,besiegen,besiegt,besiegen|besiegte,besiegtest,besiegte,besiegten,besiegtet,besiegten|besiegt|haben
+surgere|aufstehen|stehe auf,stehst auf,steht auf,stehen auf,steht auf,stehen auf|stand auf,standest auf,stand auf,standen auf,standet auf,standen auf|aufgestanden|sein
+suscipere|übernehmen|übernehme,übernimmst,übernimmt,übernehmen,übernehmt,übernehmen|übernahm,übernahmst,übernahm,übernahmen,übernahmt,übernahmen|übernommen|haben
+sustinere|aushalten|halte aus,hältst aus,hält aus,halten aus,haltet aus,halten aus|hielt aus,hieltest aus,hielt aus,hielten aus,hieltet aus,hielten aus|ausgehalten|haben
+tangere|berühren|berühre,berührst,berührt,berühren,berührt,berühren|berührte,berührtest,berührte,berührten,berührtet,berührten|berührt|haben
+tegere|bedecken|bedecke,bedeckst,bedeckt,bedecken,bedeckt,bedecken|bedeckte,bedecktest,bedeckte,bedeckten,bedecktet,bedeckten|bedeckt|haben
+tendere|spannen|spanne,spannst,spannt,spannen,spannt,spannen|spannte,spanntest,spannte,spannten,spanntet,spannten|gespannt|haben
+tenere|halten|halte,hältst,hält,halten,haltet,halten|hielt,hieltest,hielt,hielten,hieltet,hielten|gehalten|haben
+temptare|versuchen|versuche,versuchst,versucht,versuchen,versucht,versuchen|versuchte,versuchtest,versuchte,versuchten,versuchtet,versuchten|versucht|haben
+terrere|erschrecken|erschrecke,erschreckst,erschreckt,erschrecken,erschreckt,erschrecken|erschreckte,erschrecktest,erschreckte,erschreckten,erschrecktet,erschreckten|erschreckt|haben
+tollere|aufheben|hebe auf,hebst auf,hebt auf,heben auf,hebt auf,heben auf|hob auf,hobst auf,hob auf,hoben auf,hobt auf,hoben auf|aufgehoben|haben
+tradere|übergeben|übergebe,übergibst,übergibt,übergeben,übergebt,übergeben|übergab,übergabst,übergab,übergaben,übergabt,übergaben|übergeben|haben
+trahere|ziehen|ziehe,ziehst,zieht,ziehen,zieht,ziehen|zog,zogst,zog,zogen,zogt,zogen|gezogen|haben
+turbare|verwirren|verwirre,verwirrst,verwirrt,verwirren,verwirrt,verwirren|verwirrte,verwirrtest,verwirrte,verwirrten,verwirrtet,verwirrten|verwirrt|haben
+valere|gelten|gelte,giltst,gilt,gelten,geltet,gelten|galt,galtest,galt,galten,galtet,galten|gegolten|haben
+vertere|drehen|drehe,drehst,dreht,drehen,dreht,drehen|drehte,drehtest,drehte,drehten,drehtet,drehten|gedreht|haben
+vetare|verbieten|verbiete,verbietest,verbietet,verbieten,verbietet,verbieten|verbot,verbotest,verbot,verboten,verbotet,verboten|verboten|haben
+vincere|siegen|siege,siegst,siegt,siegen,siegt,siegen|siegte,siegtest,siegte,siegten,siegtet,siegten|gesiegt|haben
+vitare|meiden|meide,meidest,meidet,meiden,meidet,meiden|mied,miedest,mied,mieden,miedet,mieden|gemieden|haben
+vivere|leben|lebe,lebst,lebt,leben,lebt,leben|lebte,lebtest,lebte,lebten,lebtet,lebten|gelebt|haben

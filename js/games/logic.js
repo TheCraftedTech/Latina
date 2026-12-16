@@ -1,5 +1,5 @@
 // Spielregeln ohne DOM.
-import { byId } from '../core/data.js';
+import { byId, practiceData } from '../core/data.js';
 import { conjugate, germanForm, infinitive, isIrregular } from '../grammar/verbs.js';
 import { decline, CASE_IDS, NUMBER_IDS } from '../grammar/nouns.js';
 import { uniqueBy } from '../exercises/helpers.js';
@@ -21,7 +21,8 @@ const PRONOUN_PAIRS = [
 const PREPOSITION_IDS = ['ad', 'per', 'post', 'contra', 'propter', 'cum', 'sine', 'e / ex', 'sub', 'inter'];
 
 /** Paare für „Paare finden“: beide Seiten sind jeweils eindeutig. */
-export function memoryPairs(kind, data, settings, rng, count = 6) {
+export function memoryPairs(kind, all, settings, rng, count = 6) {
+  const data = practiceData(all, settings);
   let pairs;
   if (kind === 'pronomen') {
     pairs = PRONOUN_PAIRS.map(([latin, german]) => ({ latin, german }));
@@ -40,7 +41,8 @@ export function memoryPairs(kind, data, settings, rng, count = 6) {
 }
 
 /** Formenwürfel: eine Aufgabe samt Lösung. */
-export function rollForm(mode, data, settings, rng) {
+export function rollForm(mode, all, settings, rng) {
+  const data = practiceData(all, settings);
   if (mode === 'nomen') {
     const types = settings.declensions.flatMap((id) => DECLENSION_TYPES[id] ?? []);
     const noun = rng.pick(data.nouns.filter((n) => types.includes(n.type)));

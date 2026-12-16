@@ -193,7 +193,9 @@ function hicEntries(ctx) {
 const hicFor = (entries, noun, caseId, number) =>
   entries.find((e) => e.case === caseId && e.number === number && e.gender === noun.gender).form;
 
-const agreementNouns = (ctx) => enabledNouns(ctx).filter((n) => n.id !== 'clamor');
+// Adjektive nur zu den ausgewählten Nomen, damit die Bedeutungen zusammenpassen.
+const agreementNouns = (ctx) =>
+  enabledNouns({ ...ctx, data: { ...ctx.data, nouns: ctx.data.baseNouns ?? ctx.data.nouns } }).filter((n) => n.id !== 'clamor');
 
 export const hic = {
   mc(ctx) {

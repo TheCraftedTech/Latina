@@ -2,7 +2,7 @@
 import { h } from '../ui/dom.js';
 import { pageHead } from '../ui/page.js';
 import { TYPES, TOPICS, MIXED } from '../exercises/catalog.js';
-import { tenseSetting, declensionSetting } from './settings.js';
+import { tenseSetting, declensionSetting, wordsetSetting } from './settings.js';
 
 export function render({ data, store }) {
   return h(
@@ -12,9 +12,10 @@ export function render({ data, store }) {
     h(
       'details',
       { class: 'advanced' },
-      h('summary', {}, 'Zeitformen und Deklinationen wählen'),
+      h('summary', {}, 'Zeitformen, Deklinationen und Wortschatz wählen'),
       tenseSetting(data, store),
-      declensionSetting(store)
+      declensionSetting(store),
+      wordsetSetting(data, store)
     ),
     h(
       'div',
@@ -23,7 +24,7 @@ export function render({ data, store }) {
         h(
           'details',
           // Gleicher Name: Es ist immer nur eine Übungsart aufgeklappt.
-          { class: 'card', id: `art-${id}`, name: 'uebungsart' },
+          { id: `art-${id}`, name: 'uebungsart' },
           h('summary', {}, h('strong', {}, type.name), h('span', {}, type.hint)),
           h(
             'div',

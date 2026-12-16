@@ -156,3 +156,28 @@ test('nach dem Nominativ Singular wird nicht gefragt, weil er in der Frage steht
     }
   }
 });
+
+test('mit dem großen Wortschatz entstehen für jedes Thema gültige Aufgaben', () => {
+  const settings = { tenses: ['praesens', 'imperfekt', 'perfekt'], declensions: ['a', 'o', 'kons', 'u', 'e'], wordset: 'gross' };
+  const extra = new Set(data.nounsExtra.map((n) => n.id));
+  assert.ok(data.nounsExtra.length > 300 && data.verbsExtra.length > 100 && data.adjectivesExtra.length > 100);
+  let fromExtra = 0;
+  for (const topic of TOPICS) {
+    for (const type of ['mixed', ...topic.types]) {
+      for (let seed = 1; seed <= 25; seed += 1) {
+        const questions = buildSession({ topic: topic.id, type, count: 10 }, data, settings, createRandom(seed));
+        assert.ok(questions.length >= 5, `${topic.id}/${type}`);
+        for (const q of questions) {
+          if (q.type === 'mc') {
+            assert.ok(q.answer >= 0 && q.answer < q.options.length);
+            assert.equal(new Set(q.options).size, q.options.length, `${topic.id}: ${q.options.join(', ')}`);
+          }
+          const shown = JSON.stringify(q);
+          assert.ok(!shown.includes('undefined') && !shown.includes('NaN'), `${topic.id}/${type} ${shown.slice(0, 200)}`);
+          if ([...extra].some((id) => shown.includes(`"${id}`))) fromExtra += 1;
+        }
+      }
+    }
+  }
+  assert.ok(fromExtra > 0, 'keine Zusatzwörter verwendet');
+});

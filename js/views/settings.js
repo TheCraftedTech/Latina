@@ -32,6 +32,25 @@ export function declensionSetting(store) {
   );
 }
 
+export function wordsetSetting(data, store) {
+  const count = (keys) => keys.reduce((sum, key) => sum + data[key].length, 0);
+  const basis = count(['nouns', 'verbs', 'adjectives']);
+  return h(
+    'fieldset',
+    { class: 'step' },
+    h('legend', {}, 'Wortschatz'),
+    chipGroup({
+      label: 'Wortschatz',
+      options: [
+        { value: 'basis', label: `Grundwortschatz (${basis} Wörter)` },
+        { value: 'gross', label: `Groß (${basis + count(['nounsExtra', 'verbsExtra', 'adjectivesExtra'])} Wörter)` }
+      ],
+      selected: store.settings.wordset,
+      onChange: (wordset) => store.updateSettings({ wordset })
+    })
+  );
+}
+
 function checkbox(label, checked, onchange) {
   const input = h('input', { type: 'checkbox', checked, onchange: () => onchange(input.checked) });
   return h('label', { class: 'check' }, input, label);

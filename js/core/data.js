@@ -10,7 +10,11 @@ export const DATA_FILES = {
   vocabulary: 'data/vocabulary/words.json',
   sentences: 'data/exercises/sentences.json',
   topics: 'data/grammar/topics.json',
-  pdfs: 'data/exercises/pdfs.json'
+  pdfs: 'data/exercises/pdfs.json',
+  // Zusätzliche Übungswörter, erzeugt von tools/derive_practice_words.mjs.
+  nounsExtra: 'data/nouns/nouns-extra.json',
+  verbsExtra: 'data/verbs/verbs-extra.json',
+  adjectivesExtra: 'data/adjectives/adjectives-extra.json'
 };
 
 export async function loadData(readJson = fetchJson) {
@@ -27,3 +31,18 @@ async function fetchJson(path) {
 }
 
 export const byId = (list, id) => list.find((entry) => entry.id === id);
+
+/**
+ * Die Daten für Übungen und Spiele: mit dem Wortschatz „gross“ kommen die Zusatzwörter dazu.
+ * baseNouns bleiben die ausgewählten – für Aufgaben, bei denen die Bedeutung zusammenpassen muss.
+ */
+export function practiceData(data, settings) {
+  if (settings.wordset !== 'gross') return data;
+  return {
+    ...data,
+    baseNouns: data.nouns,
+    nouns: [...data.nouns, ...data.nounsExtra],
+    verbs: [...data.verbs, ...data.verbsExtra],
+    adjectives: [...data.adjectives, ...data.adjectivesExtra]
+  };
+}
