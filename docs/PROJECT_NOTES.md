@@ -17,7 +17,7 @@ Stand: 16.12.2026
 
 ## Was noch fehlt
 
-- Übungen und Spiele nutzen nur den kleinen Grundwortschatz (29 Verben, 42 Nomen, 14 Adjektive),
+- Übungen und Spiele nutzen nur den kleinen Grundwortschatz (29 Verben, 42 Nomen, 7 Adjektive),
   nicht die 1000 Wörter der Wörterliste. Dafür fehlen für die neuen Verben die deutschen
   Verbformen („ich trage, ich trug“), die die Übersetzungsfragen brauchen.
 - Futur, Passiv und Konjunktiv kommen in den Übungen nicht vor. Die Wörterliste zeigt nur
@@ -35,8 +35,8 @@ Stand: 16.12.2026
   bekommt ihn nicht.
 - Die deutschen Kurzbedeutungen der Wörterliste sind neu formuliert und noch nicht von einer
   Lehrkraft geprüft.
-- In der Wörterliste haben 22 Einträge mit Formen keine Tabelle, vor allem unveränderliche
-  Zahlwörter und Sonderfälle (fore, inquam, nihil, nefas). Einzelne Tabellen sind lückenhaft,
+- In der Wörterliste haben 12 Verben, Nomen, Adjektive und Pronomen keine Tabelle, vor allem
+  unveränderliche Zahlwörter und Sonderfälle (centum, fore, inquam, nihil). Einzelne Tabellen sind lückenhaft,
   weil es die Formen nicht gibt oder die Quelle sie nicht führt (z. B. soleo ohne Futur).
 - Die Wörterliste folgt bei Sonderfällen der Quelle (z. B. memini mit Präsensbedeutung).
 
