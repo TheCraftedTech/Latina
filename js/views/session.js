@@ -68,23 +68,28 @@ export function render({ data, store, navigate }, { query }) {
     );
   }
 
-  function header() {
+  /** Kopf der Runde: Titel, Fortschritt und Knöpfe – am Laptop in einer Zeile. */
+  function header(steps, count) {
     return h(
       'div',
       { class: 'session-head' },
       h('h1', {}, title),
       h(
         'div',
-        { class: 'button-row' },
+        { class: 'button-row session-actions' },
         fullscreenButton(),
         h('a', { class: 'button quiet', href: `#/unterricht?thema=${topic.id}&art=${type}` }, icon('cross'), 'Beenden')
-      )
+      ),
+      steps,
+      count
     );
   }
 
   function showQuestion() {
     clearTimeout(timer);
     nextButton = null;
+    // Während der Fragen blendet der Laptop Navigation und Fußzeile aus (siehe exercises.css).
+    document.body.classList.add('in-session');
     const question = questions[index];
     let steps = progress();
     const feedback = h('div', { class: 'feedback', role: 'status', 'aria-live': 'polite' });
@@ -122,9 +127,7 @@ export function render({ data, store, navigate }, { query }) {
 
     clear(
       root,
-      header(),
-      steps,
-      h('p', { class: 'session-count' }, `Frage ${index + 1} von ${questions.length}`),
+      header(steps, h('p', { class: 'session-count' }, `Frage ${index + 1} von ${questions.length}`)),
       h('div', { class: 'tabula' }, renderQuestion(question, onDone)),
       feedback
     );
@@ -144,6 +147,7 @@ export function render({ data, store, navigate }, { query }) {
 
   function showResult() {
     nextButton = null;
+    document.body.classList.remove('in-session');
     const correct = results.filter((r) => r?.correct).length;
     const wrong = questions.filter((_, i) => !results[i]?.correct);
     store.recordSession({ topic: topic.id, type, total: questions.length, correct });
@@ -152,8 +156,7 @@ export function render({ data, store, navigate }, { query }) {
 
     clear(
       root,
-      header(),
-      progress(),
+      header(progress()),
       h(
         'div',
         { class: 'tabula result' },
@@ -202,6 +205,7 @@ export function render({ data, store, navigate }, { query }) {
     node: root,
     cleanup() {
       stopped = true;
+      document.body.classList.remove('in-session');
       clearTimeout(timer);
       window.removeEventListener('keydown', onKey);
     }

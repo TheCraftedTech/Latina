@@ -176,9 +176,25 @@ class AppTest(unittest.TestCase):
             self.goto(page, route)
             expect(page.locator("main h1"), route).to_be_visible()
             self.assertNotIn("konnte nicht", page.locator("main").inner_text(), route)
+        # Die letzte Seite ist eine laufende Übung: Dort ist die Navigation ausgeblendet.
+        expect(page.locator(".site-header")).to_be_hidden()
+        page.get_by_role("link", name="Beenden").click()
         page.click('#main-nav a[href="#/grammatik"]')
         expect(page.locator('#main-nav a[aria-current="page"]')).to_have_text("Grammatik")
         self.assertEqual(self.errors, [])
+
+    def test_laptop_fits_without_scrolling(self):
+        page = self.open(viewport={"width": 1366, "height": 650})
+        for topic, kind in SESSIONS:
+            with self.subTest(topic=topic, kind=kind):
+                self.goto(page, f"#/uebung?thema={topic}&art={kind}&n=5")
+                page.reload()
+                page.wait_for_selector(".question")
+                bottom = page.evaluate(
+                    "Math.max(...[...document.querySelectorAll('.question button, .question input, .question td')]"
+                    ".map(e => e.getBoundingClientRect().bottom))"
+                )
+                self.assertLessEqual(bottom, 650)
 
     def test_all_exercise_types_right_and_wrong(self):
         page = self.open()

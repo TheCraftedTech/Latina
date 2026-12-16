@@ -1,7 +1,17 @@
 /* Übungen und Unterrichtsmodus: groß, gut lesbar, mit dem Finger bedienbar. */
-.session-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3); }
-.session-head h1 { font-size: var(--step-2); margin: 0; }
-.session-count { color: var(--ink-soft); margin: var(--space-2) auto; max-width: none; text-align: center; }
+.session-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "title actions" "steps steps" "count count";
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+.session-head h1 { grid-area: title; font-size: var(--step-2); margin: 0; }
+.session-actions { grid-area: actions; justify-content: flex-end; }
+.session-head .progress-steps { grid-area: steps; }
+.session-count { grid-area: count; color: var(--ink-soft); margin: 0; max-width: none; text-align: center; }
+@media (max-width: 40rem) { .session-head { grid-template-columns: 1fr; grid-template-areas: "title" "actions" "steps" "count"; } .session-actions { justify-content: flex-start; } }
 
 .progress-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1); list-style: none; padding: 0; margin: 0; }
 .progress-steps li {
@@ -204,3 +214,76 @@
 .die { padding: var(--space-3) var(--space-4); border: 3px solid var(--rubrica); border-radius: var(--radius); background: var(--paper); font-family: var(--font-display); font-size: var(--step-2); font-weight: 700; }
 .dice-solution { min-height: 9rem; display: grid; place-content: center; }
 .dice-hidden { font-size: var(--step-4); color: var(--line-strong); margin: 0 auto; }
+
+/* ---------- Laptop: eine Aufgabe soll ohne Scrollen bedienbar sein ---------- */
+@media (min-width: 60rem) {
+  body.in-session .site-header, body.in-session .site-footer { display: none; }
+  body.in-session main { padding-top: var(--space-3); padding-bottom: var(--space-3); }
+
+  .session-head { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: "title steps actions" "count steps actions"; row-gap: 0; }
+  .session-head h1 { font-size: var(--step-1); }
+  .session-count { text-align: left; font-size: var(--step--1); }
+
+  /* Kärtchen und „Prüfen“ rechts neben die Aufgabe statt darunter. */
+  .question-assign, .question-table, .question-build, .question-errors {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem);
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--space-4);
+    align-items: start;
+  }
+  :is(.question-assign, .question-table, .question-build, .question-errors) > .question-prompt { grid-column: 1 / -1; }
+  :is(.question-assign, .question-table, .question-build, .question-errors) > :is(.assign, .table-wrap) { grid-column: 1; grid-row: 2 / span 2; width: 100%; }
+  :is(.question-assign, .question-table, .question-build) > .bank { grid-column: 2; grid-row: 2; margin-top: 0; }
+  :is(.question-assign, .question-table, .question-build) > .question-controls { grid-column: 2; grid-row: 3; margin-top: var(--space-3); }
+  .question-errors > .question-context { grid-column: 2; grid-row: 2; }
+  .question-errors > .question-controls { grid-column: 2; grid-row: 3; margin-top: var(--space-3); }
+
+  /* „Weiter“ bleibt immer sichtbar. */
+  .session > .feedback { position: sticky; bottom: var(--space-2); z-index: 6; margin-top: var(--space-2); box-shadow: var(--shadow); }
+
+  /* Arbeitsblätter: links einstellen, rechts die Vorschau sehen. */
+  .sheet-layout { display: grid; grid-template-columns: 24rem minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+  .sheet-side { position: sticky; top: var(--space-2); max-height: calc(100vh - var(--space-4)); overflow-y: auto; }
+  .sheet-side .card { padding: var(--space-3); }
+}
+
+/* Laptop mit wenig Höhe (typisch 1366×768): dichter setzen. Große Tafeln behalten die Größe. */
+@media (min-width: 60rem) and (max-height: 56rem) {
+  .session-head { margin-bottom: var(--space-2); }
+  :is(.session, .game) .tabula { padding: var(--space-3); }
+  :is(.session, .game) .question-prompt { font-size: 1.5rem; margin-bottom: var(--space-2); }
+  :is(.session, .game) .question-latin { font-size: clamp(2.2rem, 7vh, 3.6rem); margin-bottom: var(--space-2); }
+  :is(.session, .game) .question-sentence { font-size: var(--step-2); margin-bottom: var(--space-2); }
+  :is(.session, .game) .options { gap: var(--space-2); margin-top: var(--space-2); }
+  :is(.session, .game) .option { min-height: var(--touch); }
+  :is(.session, .game) .gap-line { font-size: clamp(2rem, 6vh, 2.8rem); }
+  :is(.session, .game) .question-controls { margin-top: var(--space-3); }
+  :is(.session, .game) .assign { gap: var(--space-1); }
+  :is(.session, .game) .slot { min-height: 2.75rem; padding-block: 0.1rem; }
+  :is(.session, .game) table.grammar th, :is(.session, .game) table.grammar td { padding: 0.15rem 0.6rem; vertical-align: middle; }
+  :is(.session, .game) table.grammar caption { padding-bottom: var(--space-1); }
+  :is(.session, .game) .connect-column { gap: var(--space-1); }
+  :is(.session, .game) .connect-item { min-height: 2.75rem; padding-block: 0.2rem; }
+  :is(.session, .game) .feedback { padding: var(--space-2) var(--space-3); }
+  :is(.session, .game) .feedback strong { font-size: var(--step-1); }
+  :is(.session, .game) .feedback p { font-size: var(--step-0); }
+
+  /* Lernspiele */
+  .game { display: grid; grid-template-columns: auto auto 1fr; align-items: center; column-gap: var(--space-4); }
+  .game > * { grid-column: 1 / -1; }
+  .game > .game-back { grid-column: 1; margin: 0; }
+  .game > .page-head { grid-column: 2; }
+  .game > .page-head .title-row { margin: 0; }
+  .game > .game-modes { grid-column: 3; justify-self: end; margin: 0; }
+  .dice { padding-block: var(--space-3); }
+  .dice .question-latin { font-size: clamp(2rem, 7vh, 3.2rem); margin-bottom: 0; }
+  .dice .question-context { margin-bottom: var(--space-1); font-size: var(--step-0); }
+  .dice-row { margin: var(--space-2) 0; }
+  .die { padding: var(--space-2) var(--space-3); font-size: var(--step-1); }
+  .dice-solution { min-height: 6rem; }
+  .dice .question-controls { margin-top: var(--space-2); }
+  .memory-card { min-height: clamp(4.5rem, 13vh, 8rem); }
+  .game .tug-board { margin-bottom: var(--space-2); }
+  .game .team { padding-block: var(--space-1); }
+}

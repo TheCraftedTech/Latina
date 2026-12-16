@@ -12,3 +12,5 @@ Erste vollständige Fassung.
 - Wörterliste mit Formensuche; großes Wörterbuch mit rund 1000 Wörtern und Tabellen
 - Schlichte Kopfzeile, Teilen als kleine Zeichen neben dem Seitentitel
 - Abzeichen „Powered by TheCraftedTech“ und Druckvermerk
+- Laptop: Übungen und Spiele passen ohne Scrollen ins Fenster (Navigation während der Fragen
+  ausgeblendet, Kärtchen neben der Aufgabe); Arbeitsblätter mit Vorschau neben den Einstellungen

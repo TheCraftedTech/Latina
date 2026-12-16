@@ -174,39 +174,47 @@ export function render({ data, store }, { query }) {
     h('div', { class: 'no-print' }, pageHead('Arbeitsblätter', 'Zusammenstellen, Vorschau prüfen, drucken oder im Druckdialog „Als PDF speichern“.')),
     h(
       'div',
-      { class: 'card section no-print' },
+      { class: 'sheet-layout' },
       h(
         'div',
-        { class: 'form-row' },
-        chips('Art des Blatts', {
-          options: KINDS,
-          selected: state.kind,
-          onChange: (value) => { state.kind = value; redraw(); }
-        })
-      ),
-      options,
-      h(
-        'details',
-        // Die Chips speichern sofort; danach wird die Vorschau neu gebaut.
-        { class: 'advanced', onclick: (e) => { if (e.target.closest('.chip')) drawSheet(); } },
-        h('summary', {}, 'Zeitformen und Deklinationen wählen'),
-        tenseSetting(data, store),
-        declensionSetting(store)
-      ),
-      h('button', { type: 'button', class: 'button primary big', onclick: () => window.print() }, icon('worksheet'), 'Drucken / Als PDF speichern')
-    ),
-    sheet,
-    h(
-      'details',
-      { class: 'advanced pdf-list no-print' },
-      h('summary', {}, `Fertige PDF-Blätter (${data.pdfs.length})`),
-      h(
-        'div',
-        { class: 'chips' },
-        data.pdfs.map((pdf) =>
-          h('a', { class: 'chip', href: `assets/pdf/${pdf.file}`, download: pdf.file }, icon('download'), pdf.title)
+        { class: 'sheet-side no-print' },
+        h(
+          'div',
+          { class: 'card section no-print' },
+          h(
+            'div',
+            { class: 'form-row' },
+            chips('Art des Blatts', {
+              options: KINDS,
+              selected: state.kind,
+              onChange: (value) => { state.kind = value; redraw(); }
+            })
+          ),
+          options,
+          h(
+            'details',
+            // Die Chips speichern sofort; danach wird die Vorschau neu gebaut.
+            { class: 'advanced', onclick: (e) => { if (e.target.closest('.chip')) drawSheet(); } },
+            h('summary', {}, 'Zeitformen und Deklinationen wählen'),
+            tenseSetting(data, store),
+            declensionSetting(store)
+          ),
+          h('button', { type: 'button', class: 'button primary big', onclick: () => window.print() }, icon('worksheet'), 'Drucken / Als PDF speichern')
+        ),
+        h(
+          'details',
+          { class: 'advanced pdf-list no-print' },
+          h('summary', {}, `Fertige PDF-Blätter (${data.pdfs.length})`),
+          h(
+            'div',
+            { class: 'chips' },
+            data.pdfs.map((pdf) =>
+              h('a', { class: 'chip', href: `assets/pdf/${pdf.file}`, download: pdf.file }, icon('download'), pdf.title)
+            )
+          )
         )
-      )
+      ),
+      sheet
     )
   );
 }

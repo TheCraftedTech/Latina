@@ -2,7 +2,7 @@
 // Die Liste zwischen den Markierungen schreibt tools/build_precache.py – nach jeder Änderung ausführen.
 
 /* precache:start */
-const VERSION = '1219f2a3c1a0';
+const VERSION = 'c2a473109a67';
 const FILES = [
   "index.html",
   "offline.html",

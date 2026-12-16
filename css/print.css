@@ -55,6 +55,7 @@
   .examples .latin { font-size: 11pt; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .sheet { border: 0; box-shadow: none; padding: 0; max-width: none; }
+  .sheet-layout { display: block; }
   .sheet table.grammar td { height: 22pt; }
   .solution-page { break-before: page; border: 0; margin: 0; padding: 0; }
   .sheet-section h3 { break-after: avoid; }

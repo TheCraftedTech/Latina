@@ -42,6 +42,9 @@ Stand: 16.12.2026
 
 ## Entscheidungen
 
+- Vorrang: erst Funktion, dann Gestaltung. Maßgeblich ist der Laptop (Prüfgröße 1366×650);
+  das Handy im Hochformat soll funktionieren, hat aber geringere Priorität. Ein Test prüft, dass
+  jede Übungsart dort ohne Scrollen bedienbar ist.
 - Vanilla-JavaScript-Module, Hash-Adressen, relative Pfade: läuft ohne Build auf GitHub Pages.
 - Formen des Grundwortschatzes entstehen aus Stamm und Endung (farbig markiert);
   unregelmäßige Formen stehen ausdrücklich in den Daten.

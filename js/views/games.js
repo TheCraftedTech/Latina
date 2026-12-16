@@ -27,8 +27,8 @@ const settingsOf = (store) => ({
 function frame(title, ...content) {
   return h(
     'div',
-    {},
-    h('p', {}, h('a', { href: '#/spiele' }, 'Alle Spiele')),
+    { class: 'game' },
+    h('p', { class: 'game-back' }, h('a', { href: '#/spiele' }, 'Alle Spiele')),
     pageHead(title),
     content
   );
@@ -300,7 +300,7 @@ function dice({ data, store }) {
     onChange: (value) => { mode = value; roll(); }
   });
   roll();
-  return frame('Formenwürfel', h('div', { class: 'section' }, modes), stage);
+  return frame('Formenwürfel', h('div', { class: 'section game-modes' }, modes), stage);
 }
 
 const RUN = { tauziehen: tug, paare: memory, wuerfel: dice };
