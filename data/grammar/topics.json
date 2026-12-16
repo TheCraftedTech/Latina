@@ -5,25 +5,18 @@
     "summary": "Wer handelt? Die sechs Personen und die Pronomen ich, du, wir, ihr, er, sie, es.",
     "practice": "pronomen",
     "blocks": [
-      { "type": "p", "text": "Latein kennt wie Deutsch drei Personen im Singular (Einzahl) und drei im Plural (Mehrzahl)." },
-      { "type": "table", "columns": ["Singular", "Plural"], "rows": [
-        { "label": "1. Person", "cells": ["ich", "wir"] },
-        { "label": "2. Person", "cells": ["du", "ihr"] },
-        { "label": "3. Person", "cells": ["er, sie, es", "sie"] }
-      ] },
-      { "type": "h", "text": "Das Pronomen steckt meist in der Endung" },
-      { "type": "p", "text": "Ein lateinisches Verb braucht kein Pronomen: Die Endung sagt schon, wer handelt. Steht trotzdem ein Pronomen da, wird die Person betont." },
-      { "type": "examples", "items": [
-        { "la": "Amo.", "de": "Ich liebe." },
-        { "la": "Ego laboro, tu dormis.", "de": "Ich arbeite, du (aber) schläfst." }
-      ] },
-      { "type": "h", "text": "Formen der Personalpronomen" },
-      { "type": "table", "source": { "kind": "pronoun", "id": "personal" } },
-      { "type": "tip", "text": "Mit cum wird zusammengeschrieben: mecum (mit mir), tecum (mit dir), nobiscum (mit uns), vobiscum (mit euch)." },
-      { "type": "h", "text": "Die 3. Person: is, ea, id" },
-      { "type": "p", "text": "Für er, sie, es benutzt Latein das Pronomen is, ea, id." },
-      { "type": "table", "source": { "kind": "pronoun", "id": "is-ea-id" } },
-      { "type": "tip", "text": "Neben ii und iis kommen auch die Formen ei und eis vor." }
+      {"type":"p","text":"Latein kennt wie Deutsch drei Personen im Singular (Einzahl) und drei im Plural (Mehrzahl)."},
+      {"type":"table","columns":["Singular","Plural"],"rows":[{"label":"1. Person","cells":["ich","wir"]},{"label":"2. Person","cells":["du","ihr"]},{"label":"3. Person","cells":["er, sie, es","sie"]}]},
+      {"type":"h","text":"Das Pronomen steckt meist in der Endung"},
+      {"type":"p","text":"Ein lateinisches Verb braucht kein Pronomen: Die Endung sagt schon, wer handelt. Steht trotzdem ein Pronomen da, wird die Person betont."},
+      {"type":"examples","items":[{"la":"Amo.","de":"Ich liebe."},{"la":"Ego laboro, tu dormis.","de":"Ich arbeite, du (aber) schläfst."}]},
+      {"type":"h","text":"Formen der Personalpronomen"},
+      {"type":"table","source":{"kind":"pronoun","id":"personal"}},
+      {"type":"tip","text":"Mit cum wird zusammengeschrieben: mecum (mit mir), tecum (mit dir), nobiscum (mit uns), vobiscum (mit euch)."},
+      {"type":"h","text":"Die 3. Person: is, ea, id"},
+      {"type":"p","text":"Für er, sie, es benutzt Latein das Pronomen is, ea, id."},
+      {"type":"table","source":{"kind":"pronoun","id":"is-ea-id"}},
+      {"type":"tip","text":"Neben ii und iis kommen auch die Formen ei und eis vor."}
     ]
   },
   {
@@ -32,15 +25,12 @@
     "summary": "An der Endung erkennst du, wer etwas tut.",
     "practice": "personalendungen",
     "blocks": [
-      { "type": "p", "text": "Jede Verbform besteht aus einem Stamm und einer Personalendung. Die Endung verrät Person und Numerus (Singular oder Plural)." },
-      { "type": "table", "source": { "kind": "endings" } },
-      { "type": "tip", "text": "Merkreihe: o/m – s – t – mus – tis – nt. Die erste Form endet im Präsens auf -o, im Imperfekt auf -m." },
-      { "type": "examples", "items": [
-        { "la": "ama-s", "de": "du liebst (2. Person Singular)" },
-        { "la": "ama-mus", "de": "wir lieben (1. Person Plural)" },
-        { "la": "ama-ba-nt", "de": "sie liebten (3. Person Plural, Imperfekt)" }
-      ] },
-      { "type": "p", "text": "Das Perfekt hat eigene Endungen: -i, -isti, -it, -imus, -istis, -erunt." }
+      {"type":"p","text":"Jede Verbform besteht aus einem Stamm und einer Personalendung. Die Endung verrät Person und Numerus (Singular oder Plural)."},
+      {"type":"table","source":{"kind":"endings"}},
+      {"type":"tip","text":"Merkreihe: o/m – s – t – mus – tis – nt. Die erste Form endet im Präsens auf -o, im Imperfekt auf -m."},
+      {"type":"examples","items":[{"la":"ama-s","de":"du liebst (2. Person Singular)"},{"la":"ama-mus","de":"wir lieben (1. Person Plural)"},{"la":"ama-ba-nt","de":"sie liebten (3. Person Plural, Imperfekt)"}]},
+      {"type":"p","text":"Das Perfekt hat eigene Endungen: -i, -isti, -it, -imus, -istis, -erunt."},
+      {"type":"tip","text":"Merkspruch: o/m, s, t – mus, tis, nt: erst drei im Singular, dann drei im Plural."}
     ]
   },
   {
@@ -49,32 +39,21 @@
     "summary": "Verben nach ihrem Stammauslaut: a-, e-, i-, konsonantische und gemischte Konjugation.",
     "practice": "konjugationen",
     "blocks": [
-      { "type": "p", "text": "Konjugieren heißt, ein Verb nach Person, Numerus und Zeit zu verändern. Zu welcher Konjugation ein Verb gehört, erkennst du am Infinitiv (Grundform). Die Längenzeichen helfen dabei: monēre (e-Konjugation) hat ein langes e, regĕre (konsonantisch) ein kurzes." },
-      { "type": "table", "columns": ["Infinitiv", "1. Person", "Bedeutung"], "rows": [
-        { "label": "a-Konjugation", "cells": ["amāre", "amo", "lieben"] },
-        { "label": "e-Konjugation", "cells": ["monēre", "moneo", "ermahnen"] },
-        { "label": "konsonantisch", "cells": ["regĕre", "rego", "lenken"] },
-        { "label": "i-Konjugation", "cells": ["audīre", "audio", "hören"] },
-        { "label": "gemischt", "cells": ["capĕre", "capio", "fangen"] }
-      ] },
-      { "type": "h", "text": "Präsens (Gegenwart)" },
-      { "type": "table", "source": { "kind": "conjugations", "tense": "praesens", "ids": ["amare", "monere", "regere", "audire", "capere"] } },
-      { "type": "tip", "text": "In der konsonantischen Konjugation steht zwischen Stamm und Endung ein Bindevokal: reg-i-s, reg-i-mus, reg-u-nt." },
-      { "type": "h", "text": "Imperfekt (Vergangenheit)" },
-      { "type": "p", "text": "Erkennungszeichen ist -ba- vor der Personalendung. Das Imperfekt beschreibt Zustände und wiederholte Handlungen." },
-      { "type": "table", "source": { "kind": "conjugations", "tense": "imperfekt", "ids": ["amare", "monere", "regere", "audire", "capere"] } },
-      { "type": "h", "text": "Perfekt (Vergangenheit)" },
-      { "type": "p", "text": "Das Perfekt hat einen eigenen Stamm, den man mit dem Verb lernt, und eigene Endungen. Es erzählt abgeschlossene Handlungen." },
-      { "type": "table", "source": { "kind": "conjugations", "tense": "perfekt", "ids": ["amare", "monere", "regere", "audire", "capere"] } },
-      { "type": "h", "text": "Imperativ (Befehlsform)" },
-      { "type": "table", "columns": ["Singular", "Plural"], "rows": [
-        { "label": "a-Konjugation", "cells": ["ama!", "amate!"] },
-        { "label": "e-Konjugation", "cells": ["mone!", "monete!"] },
-        { "label": "konsonantisch", "cells": ["rege!", "regite!"] },
-        { "label": "i-Konjugation", "cells": ["audi!", "audite!"] },
-        { "label": "gemischt", "cells": ["cape!", "capite!"] }
-      ] },
-      { "type": "tip", "text": "Kurze Imperative bilden dicere, ducere und facere: dic! duc! fac!" }
+      {"type":"p","text":"Konjugieren heißt, ein Verb nach Person, Numerus und Zeit zu verändern. Zu welcher Konjugation ein Verb gehört, erkennst du am Infinitiv (Grundform). Die Längenzeichen helfen dabei: monēre (e-Konjugation) hat ein langes e, regĕre (konsonantisch) ein kurzes."},
+      {"type":"table","columns":["Infinitiv","1. Person","Bedeutung"],"rows":[{"label":"a-Konjugation","cells":["amāre","amo","lieben"]},{"label":"e-Konjugation","cells":["monēre","moneo","ermahnen"]},{"label":"konsonantisch","cells":["regĕre","rego","lenken"]},{"label":"i-Konjugation","cells":["audīre","audio","hören"]},{"label":"gemischt","cells":["capĕre","capio","fangen"]}]},
+      {"type":"h","text":"Präsens (Gegenwart)"},
+      {"type":"table","source":{"kind":"conjugations","tense":"praesens","ids":["amare","monere","regere","audire","capere"]}},
+      {"type":"tip","text":"In der konsonantischen Konjugation steht zwischen Stamm und Endung ein Bindevokal: reg-i-s, reg-i-mus, reg-u-nt."},
+      {"type":"h","text":"Imperfekt (Vergangenheit)"},
+      {"type":"p","text":"Erkennungszeichen ist -ba- vor der Personalendung. Das Imperfekt beschreibt Zustände und wiederholte Handlungen."},
+      {"type":"table","source":{"kind":"conjugations","tense":"imperfekt","ids":["amare","monere","regere","audire","capere"]}},
+      {"type":"h","text":"Perfekt (Vergangenheit)"},
+      {"type":"p","text":"Das Perfekt hat einen eigenen Stamm, den man mit dem Verb lernt, und eigene Endungen. Es erzählt abgeschlossene Handlungen."},
+      {"type":"table","source":{"kind":"conjugations","tense":"perfekt","ids":["amare","monere","regere","audire","capere"]}},
+      {"type":"h","text":"Imperativ (Befehlsform)"},
+      {"type":"table","columns":["Singular","Plural"],"rows":[{"label":"a-Konjugation","cells":["ama!","amate!"]},{"label":"e-Konjugation","cells":["mone!","monete!"]},{"label":"konsonantisch","cells":["rege!","regite!"]},{"label":"i-Konjugation","cells":["audi!","audite!"]},{"label":"gemischt","cells":["cape!","capite!"]}]},
+      {"type":"tip","text":"Kurze Imperative bilden dicere, ducere und facere: dic! duc! fac!"},
+      {"type":"tip","text":"Merkspruch zum Futur: Bei a und e: bo, bis, bit. Sonst: am, es, et."}
     ]
   },
   {
@@ -83,16 +62,13 @@
     "summary": "Das wichtigste unregelmäßige Verb: sein. Dazu posse: können.",
     "practice": "esse",
     "blocks": [
-      { "type": "p", "text": "esse (sein) ist unregelmäßig. Seine Formen lernt man auswendig. Die Personalendungen bleiben aber erkennbar: -m, -s, -t, -mus, -tis, -nt." },
-      { "type": "table", "source": { "kind": "verb", "id": "esse" } },
-      { "type": "tip", "text": "Imperativ: es! (sei!), este! (seid!)" },
-      { "type": "examples", "items": [
-        { "la": "Marcus amicus est.", "de": "Marcus ist ein Freund." },
-        { "la": "Puellae in horto sunt.", "de": "Die Mädchen sind im Garten." }
-      ] },
-      { "type": "h", "text": "posse (können)" },
-      { "type": "p", "text": "posse ist aus pot- und esse zusammengesetzt. Vor s wird aus pot- ein pos-: pos-sum, aber pot-es." },
-      { "type": "table", "source": { "kind": "verb", "id": "posse" } }
+      {"type":"p","text":"esse (sein) ist unregelmäßig. Seine Formen lernt man auswendig. Die Personalendungen bleiben aber erkennbar: -m, -s, -t, -mus, -tis, -nt."},
+      {"type":"table","source":{"kind":"verb","id":"esse"}},
+      {"type":"tip","text":"Imperativ: es! (sei!), este! (seid!)"},
+      {"type":"examples","items":[{"la":"Marcus amicus est.","de":"Marcus ist ein Freund."},{"la":"Puellae in horto sunt.","de":"Die Mädchen sind im Garten."}]},
+      {"type":"h","text":"posse (können)"},
+      {"type":"p","text":"posse ist aus pot- und esse zusammengesetzt. Vor s wird aus pot- ein pos-: pos-sum, aber pot-es."},
+      {"type":"table","source":{"kind":"verb","id":"posse"}}
     ]
   },
   {
@@ -101,17 +77,18 @@
     "summary": "So verändern sich Nomen: a-, o-, konsonantische, u- und e-Deklination.",
     "practice": "deklinationen",
     "blocks": [
-      { "type": "p", "text": "Deklinieren heißt, ein Nomen nach Fall (Kasus) und Zahl (Numerus) zu verändern. Die Deklination erkennst du am Genitiv, darum lernt man ihn mit: puella, puellae; dominus, domini; senator, senatoris." },
-      { "type": "h", "text": "a-Deklination" },
-      { "type": "table", "source": { "kind": "noun", "id": "puella" } },
-      { "type": "h", "text": "o-Deklination" },
-      { "type": "table", "source": { "kind": "nouns", "ids": ["dominus", "puer", "templum"] } },
-      { "type": "tip", "text": "Die Anrede (Vokativ) ist fast immer gleich dem Nominativ. Ausnahme: Wörter auf -us bilden -e (Domine!, Marce!)." },
-      { "type": "h", "text": "Konsonantische Deklination" },
-      { "type": "table", "source": { "kind": "nouns", "ids": ["senator", "nomen"] } },
-      { "type": "h", "text": "u- und e-Deklination" },
-      { "type": "table", "source": { "kind": "nouns", "ids": ["manus", "res"] } },
-      { "type": "tip", "text": "Manche Wörter der 3. Deklination bilden den Genitiv Plural auf -ium (z. B. civis, mons). Diese i-Stämme sind in Latina noch nicht enthalten." }
+      {"type":"p","text":"Deklinieren heißt, ein Nomen nach Fall (Kasus) und Zahl (Numerus) zu verändern. Die Deklination erkennst du am Genitiv, darum lernt man ihn mit: puella, puellae; dominus, domini; senator, senatoris."},
+      {"type":"h","text":"a-Deklination"},
+      {"type":"table","source":{"kind":"noun","id":"puella"}},
+      {"type":"h","text":"o-Deklination"},
+      {"type":"table","source":{"kind":"nouns","ids":["dominus","puer","templum"]}},
+      {"type":"tip","text":"Die Anrede (Vokativ) ist fast immer gleich dem Nominativ. Ausnahme: Wörter auf -us bilden -e (Domine!, Marce!)."},
+      {"type":"h","text":"Konsonantische Deklination"},
+      {"type":"table","source":{"kind":"nouns","ids":["senator","nomen"]}},
+      {"type":"h","text":"u- und e-Deklination"},
+      {"type":"table","source":{"kind":"nouns","ids":["manus","res"]}},
+      {"type":"tip","text":"Manche Wörter der 3. Deklination bilden den Genitiv Plural auf -ium (z. B. civis, mons, mare). Ihre vollständigen Tabellen findest du unter „Wörter“."},
+      {"type":"tip","text":"Merkspruch: Beim Neutrum sind Nominativ und Akkusativ gleich – und in der Mehrzahl enden sie auf -a."}
     ]
   },
   {
@@ -120,9 +97,10 @@
     "summary": "Fünf Fälle und die Fragen, mit denen du sie findest.",
     "practice": "kasus",
     "blocks": [
-      { "type": "p", "text": "Der Kasus zeigt, welche Aufgabe ein Wort im Satz hat. Frage nach dem Wort, dann findest du den Fall." },
-      { "type": "table", "source": { "kind": "cases" } },
-      { "type": "tip", "text": "Manche Formen sind mehrdeutig. puellae kann Genitiv Singular, Dativ Singular oder Nominativ Plural sein. Der Satz entscheidet." }
+      {"type":"p","text":"Der Kasus zeigt, welche Aufgabe ein Wort im Satz hat. Frage nach dem Wort, dann findest du den Fall."},
+      {"type":"table","source":{"kind":"cases"}},
+      {"type":"tip","text":"Manche Formen sind mehrdeutig. puellae kann Genitiv Singular, Dativ Singular oder Nominativ Plural sein. Der Satz entscheidet."},
+      {"type":"tip","text":"Merkspruch: Wer oder was? Wessen? Wem? Wen oder was? Womit, wodurch, wann?"}
     ]
   },
   {
@@ -131,14 +109,10 @@
     "summary": "Das Zeigewort dieser, diese, dieses.",
     "practice": "hic",
     "blocks": [
-      { "type": "p", "text": "hic, haec, hoc ist ein Demonstrativpronomen (hinweisendes Fürwort). Es zeigt auf etwas, das in der Nähe ist: dieser hier. Es richtet sich nach seinem Bezugswort in Kasus, Numerus und Genus." },
-      { "type": "table", "source": { "kind": "pronoun", "id": "hic" } },
-      { "type": "examples", "items": [
-        { "la": "Hic servus laborat.", "de": "Dieser Sklave arbeitet." },
-        { "la": "Haec puella ridet.", "de": "Dieses Mädchen lacht." },
-        { "la": "Hoc templum magnum est.", "de": "Dieser Tempel ist groß." }
-      ] },
-      { "type": "tip", "text": "Genitiv und Dativ Singular sind für alle drei Geschlechter gleich: huius, huic." }
+      {"type":"p","text":"hic, haec, hoc ist ein Demonstrativpronomen (hinweisendes Fürwort). Es zeigt auf etwas, das in der Nähe ist: dieser hier. Es richtet sich nach seinem Bezugswort in Kasus, Numerus und Genus."},
+      {"type":"table","source":{"kind":"pronoun","id":"hic"}},
+      {"type":"examples","items":[{"la":"Hic servus laborat.","de":"Dieser Sklave arbeitet."},{"la":"Haec puella ridet.","de":"Dieses Mädchen lacht."},{"la":"Hoc templum magnum est.","de":"Dieser Tempel ist groß."}]},
+      {"type":"tip","text":"Genitiv und Dativ Singular sind für alle drei Geschlechter gleich: huius, huic."}
     ]
   },
   {
@@ -147,17 +121,12 @@
     "summary": "Adjektive passen sich ihrem Nomen in Kasus, Numerus und Genus an.",
     "practice": "adjektive",
     "blocks": [
-      { "type": "p", "text": "Ein Adjektiv steht zu seinem Bezugswort in KNG-Kongruenz: Es stimmt in Kasus, Numerus und Genus überein. Die Endungen müssen dabei nicht gleich aussehen." },
-      { "type": "table", "source": { "kind": "adjective", "id": "bonus" } },
-      { "type": "examples", "items": [
-        { "la": "dominus bonus", "de": "der gute Herr" },
-        { "la": "puellam pulchram", "de": "das schöne Mädchen (Akkusativ)" },
-        { "la": "templa magna", "de": "die großen Tempel" },
-        { "la": "senator clarus", "de": "der berühmte Senator (verschiedene Endungen, trotzdem KNG)" }
-      ] },
-      { "type": "h", "text": "Adjektive auf -er" },
-      { "type": "table", "source": { "kind": "adjective", "id": "pulcher" } },
-      { "type": "tip", "text": "KNG: Kasus, Numerus, Genus – alle drei müssen passen." }
+      {"type":"p","text":"Ein Adjektiv steht zu seinem Bezugswort in KNG-Kongruenz: Es stimmt in Kasus, Numerus und Genus überein. Die Endungen müssen dabei nicht gleich aussehen."},
+      {"type":"table","source":{"kind":"adjective","id":"bonus"}},
+      {"type":"examples","items":[{"la":"dominus bonus","de":"der gute Herr"},{"la":"puellam pulchram","de":"das schöne Mädchen (Akkusativ)"},{"la":"templa magna","de":"die großen Tempel"},{"la":"senator clarus","de":"der berühmte Senator (verschiedene Endungen, trotzdem KNG)"}]},
+      {"type":"h","text":"Adjektive auf -er"},
+      {"type":"table","source":{"kind":"adjective","id":"pulcher"}},
+      {"type":"tip","text":"KNG: Kasus, Numerus, Genus – alle drei müssen passen."}
     ]
   },
   {
@@ -166,14 +135,11 @@
     "summary": "Jede Präposition verlangt einen bestimmten Fall.",
     "practice": "praepositionen",
     "blocks": [
-      { "type": "p", "text": "Präpositionen stehen mit dem Akkusativ oder mit dem Ablativ. Zwei wichtige, in und sub, können beides." },
-      { "type": "table", "source": { "kind": "prepositions" } },
-      { "type": "h", "text": "in und sub: Wo oder wohin?" },
-      { "type": "examples", "items": [
-        { "la": "in horto", "de": "im Garten (wo? Ablativ)" },
-        { "la": "in hortum", "de": "in den Garten (wohin? Akkusativ)" }
-      ] },
-      { "type": "tip", "text": "a, ab, e, ex und de, cum und sine, pro und prae – stehen mit dem Ablativ." }
+      {"type":"p","text":"Präpositionen stehen mit dem Akkusativ oder mit dem Ablativ. Zwei wichtige, in und sub, können beides."},
+      {"type":"table","source":{"kind":"prepositions"}},
+      {"type":"h","text":"in und sub: Wo oder wohin?"},
+      {"type":"examples","items":[{"la":"in horto","de":"im Garten (wo? Ablativ)"},{"la":"in hortum","de":"in den Garten (wohin? Akkusativ)"}]},
+      {"type":"tip","text":"A, ab, e, ex und de, cum und sine, pro und prae – diese stehn beim Ablativ, juchhe!"}
     ]
   },
   {
@@ -182,16 +148,8 @@
     "summary": "Nomen, Verb, Adjektiv und die anderen Bausteine der Sprache.",
     "practice": "wortarten",
     "blocks": [
-      { "type": "p", "text": "Latein hat fast dieselben Wortarten wie Deutsch. Einen Artikel (der, die, das) gibt es nicht." },
-      { "type": "table", "columns": ["Aufgabe", "Beispiele", "veränderlich?"], "rows": [
-        { "label": "Nomen", "cells": ["benennt Personen, Dinge, Begriffe", "puella, templum", "ja, wird dekliniert"] },
-        { "label": "Verb", "cells": ["sagt, was geschieht", "amare, sedere", "ja, wird konjugiert"] },
-        { "label": "Adjektiv", "cells": ["beschreibt Eigenschaften", "bonus, magnus", "ja, wird dekliniert"] },
-        { "label": "Pronomen", "cells": ["vertritt oder begleitet ein Nomen", "ego, is, hic", "ja, wird dekliniert"] },
-        { "label": "Präposition", "cells": ["gibt Verhältnisse an", "in, ad, cum", "nein"] },
-        { "label": "Adverb", "cells": ["beschreibt das Geschehen näher", "saepe, hodie", "nein"] },
-        { "label": "Konjunktion / Subjunktion", "cells": ["verbindet Wörter und Sätze", "et, sed, quia", "nein"] }
-      ] }
+      {"type":"p","text":"Latein hat fast dieselben Wortarten wie Deutsch. Einen Artikel (der, die, das) gibt es nicht."},
+      {"type":"table","columns":["Aufgabe","Beispiele","veränderlich?"],"rows":[{"label":"Nomen","cells":["benennt Personen, Dinge, Begriffe","puella, templum","ja, wird dekliniert"]},{"label":"Verb","cells":["sagt, was geschieht","amare, sedere","ja, wird konjugiert"]},{"label":"Adjektiv","cells":["beschreibt Eigenschaften","bonus, magnus","ja, wird dekliniert"]},{"label":"Pronomen","cells":["vertritt oder begleitet ein Nomen","ego, is, hic","ja, wird dekliniert"]},{"label":"Präposition","cells":["gibt Verhältnisse an","in, ad, cum","nein"]},{"label":"Adverb","cells":["beschreibt das Geschehen näher","saepe, hodie","nein"]},{"label":"Konjunktion / Subjunktion","cells":["verbindet Wörter und Sätze","et, sed, quia","nein"]}]}
     ]
   },
   {
@@ -200,41 +158,60 @@
     "summary": "Subjekt, Prädikat, Objekte und Co. – so entschlüsselst du lateinische Sätze.",
     "practice": "satzglieder",
     "blocks": [
-      { "type": "p", "text": "Im Latein zeigt die Endung die Aufgabe eines Wortes, nicht seine Stellung. Häufig steht das Prädikat am Ende des Satzes." },
-      { "type": "table", "source": { "kind": "roles" } },
-      { "type": "h", "text": "So gehst du vor" },
-      { "type": "list", "ordered": true, "items": [
-        "Suche das Prädikat (die Verbform). Seine Endung nennt die Person.",
-        "Frage „Wer oder was?“ und finde das Subjekt im Nominativ. Fehlt es, steckt es in der Endung.",
-        "Frage nach den Objekten: „Wen oder was?“, „Wem?“.",
-        "Ordne die übrigen Angaben zu: Attribute und Adverbiale."
-      ] },
-      { "type": "examples", "items": [
-        { "la": "Mercator feminae donum dat.", "de": "Der Kaufmann (Subjekt) gibt (Prädikat) der Frau (Dativobjekt) ein Geschenk (Akkusativobjekt)." },
-        { "la": "Sedet.", "de": "Er (sie, es) sitzt. Das Subjekt steckt in der Endung -t." }
-      ] }
+      {"type":"p","text":"Im Latein zeigt die Endung die Aufgabe eines Wortes, nicht seine Stellung. Häufig steht das Prädikat am Ende des Satzes."},
+      {"type":"table","source":{"kind":"roles"}},
+      {"type":"h","text":"So gehst du vor"},
+      {"type":"list","ordered":true,"items":["Suche das Prädikat (die Verbform). Seine Endung nennt die Person.","Frage „Wer oder was?“ und finde das Subjekt im Nominativ. Fehlt es, steckt es in der Endung.","Frage nach den Objekten: „Wen oder was?“, „Wem?“.","Ordne die übrigen Angaben zu: Attribute und Adverbiale."]},
+      {"type":"examples","items":[{"la":"Mercator feminae donum dat.","de":"Der Kaufmann (Subjekt) gibt (Prädikat) der Frau (Dativobjekt) ein Geschenk (Akkusativobjekt)."},{"la":"Sedet.","de":"Er (sie, es) sitzt. Das Subjekt steckt in der Endung -t."}]}
     ]
   },
   {
     "id": "merksaetze",
-    "title": "Merksätze und Eselsbrücken",
+    "title": "Merksprüche und Eselsbrücken",
     "summary": "Kurze Reime und Regeln zum Behalten.",
     "practice": null,
     "blocks": [
-      { "type": "h", "text": "Präpositionen mit Ablativ" },
-      { "type": "tip", "text": "a, ab, e, ex und de, cum und sine, pro und prae – stehen mit dem Ablativ." },
-      { "type": "h", "text": "Grammatisches Geschlecht" },
-      { "type": "tip", "text": "Die Männer, Völker, Flüsse, Wind’ und Monat’ maskulina sind." },
-      { "type": "tip", "text": "Die Frauen, Bäume, Städte, Land’ und Inseln weiblich sind benannt." },
-      { "type": "p", "text": "Diese alten Reime nennen Faustregeln. Entscheidend bleibt das Genus, das du mit der Vokabel lernst." },
-      { "type": "h", "text": "Neutrum" },
-      { "type": "tip", "text": "Beim Neutrum sind Nominativ und Akkusativ immer gleich. Im Plural enden beide auf -a." },
-      { "type": "h", "text": "Wo oder wohin?" },
-      { "type": "tip", "text": "Wo? – Ablativ. Wohin? – Akkusativ. Das gilt für in und sub." },
-      { "type": "h", "text": "Personalendungen" },
-      { "type": "tip", "text": "o/m, s, t – mus, tis, nt: erst drei im Singular, dann drei im Plural." },
-      { "type": "h", "text": "Sätze knacken" },
-      { "type": "tip", "text": "Erst das Prädikat, dann das Subjekt, dann der Rest." }
+      {"type":"p","text":"Reime und Regeln zum Behalten. Faustregeln helfen beim Lernen – entscheidend bleibt, was bei der Vokabel steht."},
+      {"type":"h","text":"Präpositionen mit Ablativ"},
+      {"type":"tip","text":"A, ab, e, ex und de, cum und sine, pro und prae – diese stehn beim Ablativ, juchhe!"},
+      {"type":"h","text":"Präpositionen mit Akkusativ"},
+      {"type":"tip","text":"Ad, apud, ante, adversus, circum, circa, contra, inter, ob, per, post, praeter, prope, propter, trans – da muss der Akkusativ ran."},
+      {"type":"h","text":"Wo oder wohin?"},
+      {"type":"tip","text":"In und sub: Wo? – Ablativ. Wohin? – Akkusativ."},
+      {"type":"h","text":"Die fünf Fragen der Kasus"},
+      {"type":"tip","text":"Wer oder was? Wessen? Wem? Wen oder was? Womit, wodurch, wann? – Nominativ, Genitiv, Dativ, Akkusativ, Ablativ."},
+      {"type":"h","text":"Grammatisches Geschlecht"},
+      {"type":"tip","text":"Die Männer, Völker, Flüsse, Wind’ und Monat’ maskulina sind."},
+      {"type":"tip","text":"Die Frauen, Bäume, Städte, Land’ und Inseln weiblich sind benannt."},
+      {"type":"tip","text":"Was man nicht deklinieren kann, das sieht man als ein Neutrum an."},
+      {"type":"h","text":"Neutrum"},
+      {"type":"tip","text":"Beim Neutrum, merk es dir genau, sind Nominativ und Akkusativ gleich – und in der Mehrzahl enden sie auf -a."},
+      {"type":"h","text":"Dritte Deklination: Welches Geschlecht?"},
+      {"type":"tip","text":"-or, -os, -er sind meist männlich. -as, -is, -x und Konsonant + s sind meist weiblich. -men, -e, -al, -ar, -us (Gen. -oris, -eris) sind meist sächlich."},
+      {"type":"p","text":"Wichtige Ausnahmen: arbor (Baum) ist weiblich, mos (Sitte) männlich, mare (Meer) sächlich."},
+      {"type":"h","text":"Genitiv auf -ius"},
+      {"type":"tip","text":"Unus, solus, totus, ullus, uter, alter, neuter, nullus haben -ius im zweiten Falle und -i im dritten Falle."},
+      {"type":"h","text":"Personalendungen"},
+      {"type":"tip","text":"o/m, s, t – mus, tis, nt: erst drei im Singular, dann drei im Plural."},
+      {"type":"h","text":"Futur"},
+      {"type":"tip","text":"Bei a und e: bo, bis, bit. Sonst: am, es, et."},
+      {"type":"h","text":"Kurze Imperative"},
+      {"type":"tip","text":"Dic, duc, fac und fer – ohne e, das ist nicht schwer."},
+      {"type":"h","text":"Perfekt erkennen"},
+      {"type":"tip","text":"v, u, s, Verdopplung, Dehnung: amavi, monui, scripsi, cucurri, veni."},
+      {"type":"h","text":"Deponentien"},
+      {"type":"tip","text":"Passiv in der Form, aktiv im Sinn: hortor heißt „ich ermahne“."},
+      {"type":"h","text":"ali- fällt weg"},
+      {"type":"tip","text":"Nach si, nisi, ne und num fällt das ali- um."},
+      {"type":"p","text":"Aus „aliquis“ (irgendjemand) wird nach diesen Wörtern „quis“: si quis = wenn jemand."},
+      {"type":"h","text":"Verben mit Ablativ"},
+      {"type":"tip","text":"Utor, fruor, fungor, potior, vescor – regieren stets den Ablativ."},
+      {"type":"h","text":"AcI"},
+      {"type":"tip","text":"Nach Sagen, Meinen, Wissen, Sehen, Hören: Ein Akkusativ und ein Infinitiv – das wird ein „dass“-Satz."},
+      {"type":"h","text":"ut und ne"},
+      {"type":"tip","text":"ut heißt „dass“ oder „damit“, ne heißt „dass nicht“ – und nach Verben des Fürchtens heißt ne „dass“."},
+      {"type":"h","text":"Sätze knacken"},
+      {"type":"tip","text":"Erst das Prädikat, dann das Subjekt, dann der Rest."}
     ]
   }
 ]
