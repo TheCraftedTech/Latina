@@ -4,10 +4,16 @@ import { createStore } from './core/storage.js';
 import { h, clear } from './ui/dom.js';
 import * as home from './views/home.js';
 import * as grammar from './views/grammar.js';
+import * as exercises from './views/exercises.js';
+import * as classroom from './views/classroom.js';
+import * as session from './views/session.js';
 
 const ROUTES = {
   '': [home, 'Latein-Grammatik für den Unterricht'],
-  grammatik: [grammar, 'Grammatik']
+  grammatik: [grammar, 'Grammatik'],
+  uebungen: [exercises, 'Übungen'],
+  unterricht: [classroom, 'Unterricht'],
+  uebung: [session, 'Übung']
 };
 
 const main = document.getElementById('main');

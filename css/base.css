@@ -53,7 +53,6 @@ svg { flex: none; }
 .latin { font-family: var(--font-display); }
 .seg-ending { color: var(--rubrica); font-weight: 700; }
 .seg-sign { color: var(--olive); font-weight: 700; }
-.seg-vowel { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 0.18em; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

@@ -1,0 +1,134 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { loadTestData } from './helpers.js';
+import { TOPICS, TYPES } from '../../js/exercises/catalog.js';
+import { buildSession, resolveSelection, GENERATORS } from '../../js/exercises/session.js';
+import { createRandom } from '../../js/core/random.js';
+import { createStore, STORAGE_KEY } from '../../js/core/storage.js';
+import { analyzeNounForm } from '../../js/grammar/nouns.js';
+
+const data = await loadTestData();
+const SETTINGS = [
+  { tenses: ['praesens'], declensions: ['a', 'o', 'kons'] },
+  { tenses: ['praesens', 'imperfekt', 'perfekt'], declensions: ['a', 'o', 'kons', 'u', 'e'] },
+  { tenses: ['perfekt'], declensions: ['a'] },
+  { tenses: ['imperfekt'], declensions: ['e'] }
+];
+
+function check(q, where) {
+  assert.ok(q.prompt, where);
+  const text = JSON.stringify(q);
+  assert.ok(!text.includes('undefined') && !text.includes('NaN'), `${where}: ${text}`);
+  if (q.type === 'mc') {
+    assert.ok(q.options.length >= 2, `${where}: ${text}`);
+    assert.equal(new Set(q.options).size, q.options.length, `${where}: doppelte Antwort ${text}`);
+    assert.ok(q.answer >= 0 && q.answer < q.options.length, `${where}: ${text}`);
+  } else if (q.type === 'cloze') {
+    assert.ok(q.answer, `${where}: ${text}`);
+    assert.ok(q.options.includes(q.answer) && q.options.length >= 2, `${where}: ${text}`);
+    assert.equal(new Set(q.options).size, q.options.length, where);
+  } else if (q.type === 'assign') {
+    assert.ok(q.slots.length >= 3, where);
+    assert.deepEqual([...q.tiles].sort(), q.slots.map((s) => s.answer).sort(), where);
+    assert.equal(new Set(q.slots.map((s) => s.label)).size, q.slots.length, `${where}: doppeltes Feld ${text}`);
+  } else if (q.type === 'connect') {
+    assert.ok(q.pairs.length >= 3, `${where}: ${text}`);
+    assert.equal(new Set(q.left).size, q.pairs.length, where);
+    assert.equal(new Set(q.right).size, q.pairs.length, where);
+  } else if (q.type === 'errors') {
+    assert.ok(q.errors.length >= 2, `${where}: ${text}`);
+    for (const error of q.errors) assert.notEqual(error.shown, error.correct, where);
+  } else {
+    assert.ok(q.blanks.length >= 3, `${where}: ${text}`);
+    assert.equal(q.tiles.length, q.blanks.length, where);
+  }
+}
+
+test('jede Kombination aus Thema und Übungsart erzeugt gültige Aufgaben', () => {
+  for (const settings of SETTINGS) {
+    for (const topic of TOPICS) {
+      for (const type of [...topic.types, 'mixed']) {
+        for (let seed = 1; seed <= 25; seed += 1) {
+          const questions = buildSession({ topic: topic.id, type, count: 10 }, data, settings, createRandom(seed));
+          const where = `${topic.id}/${type}/${seed}/${settings.tenses}`;
+          assert.equal(questions.length, 10, where);
+          for (const q of questions) check(q, where);
+        }
+      }
+    }
+  }
+});
+
+test('jedes Thema hat für jede angebotene Art einen Generator', () => {
+  for (const topic of TOPICS.filter((t) => t.id !== 'alles')) {
+    for (const type of topic.types) {
+      const needed = ['table', 'errors', 'build'].includes(type) ? 'table' : type;
+      assert.equal(typeof GENERATORS[topic.id][needed], 'function', `${topic.id}/${type}`);
+      assert.ok(TYPES[type]);
+    }
+  }
+});
+
+test('bei Formbestimmungen ist genau eine Antwort richtig', () => {
+  const names = Object.fromEntries(data.declensions.cases.map((c) => [c.name, c.id]));
+  let checked = 0;
+  for (let seed = 1; seed <= 200; seed += 1) {
+    const questions = buildSession({ topic: 'deklinationen', type: 'mc', count: 10 }, data, SETTINGS[1], createRandom(seed));
+    for (const q of questions) {
+      if (!q.context?.startsWith('von ')) continue;
+      const nom = q.context.slice(4).split(',')[0];
+      const noun = data.nouns.find((n) => n.nom === nom);
+      const valid = analyzeNounForm(q.latin, noun, data.declensions).map((a) => `${a.case} ${a.number}`);
+      const offered = q.options.map((option) => {
+        const [caseName, number] = option.split(' ');
+        return `${names[caseName]} ${number === 'Singular' ? 'sg' : 'pl'}`;
+      });
+      assert.equal(offered.filter((o) => valid.includes(o)).length, 1, `${q.latin}: ${q.options}`);
+      checked += 1;
+    }
+  }
+  assert.ok(checked > 200);
+});
+
+test('nicht passende Übungsart fällt auf „Gemischt“ zurück', () => {
+  assert.equal(resolveSelection('wortarten', 'build').type, 'mixed');
+  assert.equal(resolveSelection('gibtesnicht', 'mc').topic.id, 'personalendungen');
+});
+
+const memory = () => {
+  const map = new Map();
+  return { getItem: (k) => map.get(k) ?? null, setItem: (k, v) => map.set(k, v), map };
+};
+
+test('Fortschritt wird gespeichert und wiederhergestellt', () => {
+  const storage = memory();
+  const store = createStore(storage);
+  store.recordAnswer('kasus', true);
+  store.recordAnswer('kasus', false);
+  store.recordSession({ topic: 'kasus', type: 'mc', total: 2, correct: 1 });
+  store.updateSettings({ tenses: ['praesens', 'perfekt'] });
+  store.markRead('kasus');
+
+  const restored = createStore(storage).snapshot();
+  assert.deepEqual(restored.totals, { answered: 2, correct: 1, sessions: 1 });
+  assert.equal(restored.topics.kasus.correct, 1);
+  assert.equal(restored.history.length, 1);
+  assert.deepEqual(restored.settings.tenses, ['praesens', 'perfekt']);
+  assert.deepEqual(restored.read, ['kasus']);
+
+  createStore(storage).reset();
+  const cleared = createStore(storage).snapshot();
+  assert.equal(cleared.totals.answered, 0);
+  assert.deepEqual(cleared.settings.tenses, ['praesens', 'perfekt'], 'Einstellungen bleiben');
+});
+
+test('kaputter oder gesperrter Speicher stört nicht', () => {
+  const storage = memory();
+  storage.setItem(STORAGE_KEY, '{kaputt');
+  assert.equal(createStore(storage).snapshot().totals.answered, 0);
+  const locked = { getItem() { throw new Error('gesperrt'); }, setItem() { throw new Error('gesperrt'); } };
+  const store = createStore(locked);
+  store.recordAnswer('kasus', true);
+  assert.equal(store.snapshot().totals.correct, 1);
+  createStore(null).recordAnswer('kasus', true);
+});

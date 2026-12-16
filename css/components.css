@@ -141,7 +141,7 @@ fieldset.step legend {
   padding: 0;
   margin-bottom: var(--space-2);
 }
-.topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); gap: var(--space-2); }
+.topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--space-2); }
 .topic-grid .chip { border-radius: var(--radius); justify-content: flex-start; text-align: left; line-height: 1.25; }
 
 details.advanced { margin-bottom: var(--space-4); }
@@ -152,7 +152,9 @@ details.advanced[open] summary::before { content: "–"; }
 .start-bar {
   position: sticky;
   bottom: 0;
-  background: linear-gradient(to top, var(--paper) 70%, transparent);
+  z-index: 5;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
   padding: var(--space-3) 0;
   display: flex;
   flex-wrap: wrap;

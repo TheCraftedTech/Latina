@@ -57,10 +57,10 @@
 }
 .net-status[data-online="false"]::before { background: var(--terra); }
 
-.menu-button { display: none; }
+.site-header .menu-button { display: none; }
 
 @media (max-width: 68rem) {
-  .menu-button { display: inline-flex; margin-left: auto; }
+  .site-header .menu-button { display: inline-flex; margin-left: auto; }
   .main-nav { display: none; order: 3; width: 100%; margin: 0; }
   .main-nav.open { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
 }
