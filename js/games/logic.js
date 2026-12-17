@@ -1,6 +1,6 @@
 // Spielregeln ohne DOM.
 import { byId, practiceData } from '../core/data.js';
-import { conjugate, germanForm, infinitive, isIrregular } from '../grammar/verbs.js';
+import { conjugate, germanForm, infinitive, isIrregular, SUBJUNCTIVE_TENSES } from '../grammar/verbs.js';
 import { decline, CASE_IDS, NUMBER_IDS } from '../grammar/nouns.js';
 import { uniqueBy } from '../exercises/helpers.js';
 import { DECLENSION_TYPES } from '../exercises/generators/nominal.js';
@@ -53,7 +53,9 @@ export function memoryPairs(kind, all, settings, rng, count = 6) {
     pairs = rng.shuffle((data.focus?.verbs ?? data.verbs.filter((v) => !isIrregular(v)))).map((verb) => {
       const tense = rng.pick(settings.tenses);
       const index = rng.int(6);
-      return { latin: conjugate(verb, data.paradigms, tense)[index].text, german: germanForm(verb, tense, index) };
+      // Paare brauchen eine eindeutige Übersetzung, darum nur der Indikativ.
+      const voice = verb.passive ? rng.pick(settings.voices ?? ['act']) : 'act';
+      return { latin: conjugate(verb, data.paradigms, tense, { voice })[index].text, german: germanForm(verb, tense, index, voice) };
     });
   }
   return uniqueBy(uniqueBy(rng.shuffle(pairs), (p) => p.latin), (p) => p.german).slice(0, count);
@@ -77,14 +79,24 @@ export function rollForm(mode, all, settings, rng) {
     };
   }
   const verb = rng.pick([...(data.focus?.verbs ?? data.verbs.filter((v) => !isIrregular(v))), byId(data.verbs, 'esse')]);
-  const tense = rng.pick(settings.tenses);
+  const moods = settings.moods?.length ? settings.moods : ['ind'];
+  const voices = settings.voices?.length ? settings.voices : ['act'];
+  const mood = rng.pick(moods);
+  const voice = verb.passive ? rng.pick(voices) : 'act';
+  const tenses = settings.tenses.filter((t) => mood === 'ind' || SUBJUNCTIVE_TENSES.includes(t));
+  const tense = tenses.length ? rng.pick(tenses) : 'praesens';
   const index = rng.int(6);
+  // Ein Würfel für Modus bzw. Aktiv/Passiv nur dann, wenn es etwas zu unterscheiden gibt.
+  const extra = [
+    moods.includes('sub') ? (mood === 'sub' ? 'Konjunktiv' : 'Indikativ') : null,
+    voices.includes('pass') ? (voice === 'pass' ? 'Passiv' : 'Aktiv') : null
+  ].filter(Boolean);
   return {
     word: infinitive(verb, data.paradigms),
     meaning: verb.de.inf,
-    dice: [data.paradigms.persons[index].name, data.paradigms.tenses.find((t) => t.id === tense).name],
-    form: conjugate(verb, data.paradigms, tense)[index],
-    german: germanForm(verb, tense, index)
+    dice: [data.paradigms.persons[index].name, data.paradigms.tenses.find((t) => t.id === tense).name, ...extra],
+    form: conjugate(verb, data.paradigms, tense, { mood, voice })[index],
+    german: mood === 'ind' ? germanForm(verb, tense, index, voice) : null
   };
 }
 

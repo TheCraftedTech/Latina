@@ -17,11 +17,12 @@ function need(list, id, what) {
   return entry;
 }
 
-export function verbTable(data, id, tenses = BASIC_TENSES) {
-  const verb = need(data.verbs, id, 'Verb');
-  const columns = tenses.map((t) => conjugate(verb, data.paradigms, t));
+export function verbTable(data, id, tenses = BASIC_TENSES, { mood = 'ind', voice = 'act' } = {}) {
+  const verb = byId(data.verbs, id) ?? need(data.deponents ?? [], id, 'Verb');
+  const columns = tenses.map((t) => conjugate(verb, data.paradigms, t, { mood, voice }));
+  const extra = [mood === 'sub' ? 'Konjunktiv' : null, voice === 'pass' ? 'Passiv' : null].filter(Boolean).join(' ');
   return {
-    title: `${principalParts(verb, data.paradigms)} – ${verb.de.inf}`,
+    title: `${principalParts(verb, data.paradigms)} – ${verb.de.inf}${extra ? ` · ${extra}` : ''}`,
     corner: 'Person',
     columns: tenses.map((t) => tenseName(data, t)),
     rows: data.paradigms.persons.map((person, i) => ({

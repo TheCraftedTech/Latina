@@ -4,7 +4,7 @@ import { icon } from '../ui/icons.js';
 import { tableElement } from '../ui/table.js';
 import { byId } from '../core/data.js';
 import { buildTables, staticTable, verbTable, nounTable, adjectiveTables, pronounTables } from '../grammar/tables.js';
-import { principalParts } from '../grammar/verbs.js';
+import { conjugate, principalParts } from '../grammar/verbs.js';
 import * as words from './words.js';
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI'];
@@ -125,14 +125,30 @@ export const GENERATOR_KINDS = [
 ];
 
 export function wordOptions(data, kind) {
-  if (kind === 'verb') return data.verbs.map((v) => ({ value: v.id, label: `${principalParts(v, data.paradigms)} (${v.de.inf})` }));
+  if (kind === 'verb') return [...data.verbs, ...data.deponents].map((v) => ({ value: v.id, label: `${principalParts(v, data.paradigms)} (${v.de.inf})` }));
   if (kind === 'noun') return data.nouns.map((n) => ({ value: n.id, label: `${n.nom} (${n.de})` }));
   if (kind === 'adjective') return data.adjectives.map((a) => ({ value: a.id, label: `${a.id} (${a.de})` }));
   return data.pronouns.map((p) => ({ value: p.id, label: p.title }));
 }
 
-export function generatedTables(data, kind, id, tenses) {
-  if (kind === 'verb') return [verbTable(data, id, tenses)];
+/** Je eine Tabelle für jede gewählte Verbindung aus Modus und Aktiv/Passiv, die das Verb hat. */
+function verbTables(data, id, tenses, { moods = ['ind'], voices = ['act'] }) {
+  const verb = byId(data.verbs, id) ?? byId(data.deponents, id);
+  // Deponentien haben nur eine Reihe, mit passiven Formen und aktiver Bedeutung.
+  const wanted = verb.conjugation === 'deponens' ? ['act'] : voices;
+  const tables = moods.flatMap((mood) =>
+    wanted
+      .filter((voice) => voice === 'act' || verb.passive)
+      .flatMap((voice) => {
+        const usable = tenses.filter((t) => conjugate(verb, data.paradigms, t, { mood, voice }));
+        return usable.length ? [verbTable(data, id, usable, { mood, voice })] : [];
+      })
+  );
+  return tables.length ? tables : [verbTable(data, id, tenses)];
+}
+
+export function generatedTables(data, kind, id, tenses, options = {}) {
+  if (kind === 'verb') return verbTables(data, id, tenses, options);
   if (kind === 'noun') return [nounTable(data, id)];
   if (kind === 'adjective') return adjectiveTables(data, id);
   return pronounTables(data, id);

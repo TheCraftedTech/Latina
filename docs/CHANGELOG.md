@@ -8,6 +8,7 @@
 - Thema „Fragewörter“: quis, quid und die übrigen, 20 feste Fragesätze
 - Participium coniunctum und Ablativus absolutus: 16 feste Sätze und eine Erklärseite
 - Späterer Stoff steht in der Themenwahl hinter „Mehr Themen“
+- Formenwürfel, Paare finden und Tabellenblätter berücksichtigen Passiv und Konjunktiv
 
 ## 1.3.0 – 17.12.2026
 

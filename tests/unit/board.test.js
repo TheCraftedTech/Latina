@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { loadTestData } from './helpers.js';
 import { quizBoard, quizMove, quizTopics, leaders, sortRound, SORT_KINDS, parseNames, drawName } from '../../js/games/board.js';
 import { createRandom } from '../../js/core/random.js';
+import { rollForm } from '../../js/games/logic.js';
+import { verbTable } from '../../js/grammar/tables.js';
 
 const data = await loadTestData();
 const settings = { tenses: ['praesens', 'imperfekt', 'perfekt'], declensions: ['a', 'o', 'kons'] };
@@ -58,4 +60,22 @@ test('Auslosen: jeder kommt einmal dran, dann beginnt es von vorn', () => {
   assert.deepEqual([...seen].sort(), names);
   assert.equal(drawName(names, drawn, rng).drawn.length, 1);
   assert.equal(drawName([], [], rng).name, null);
+});
+
+test('Formenwürfel und Tabellen kennen Passiv und Konjunktiv', () => {
+  const options = { tenses: ['praesens', 'perfekt'], moods: ['ind', 'sub'], voices: ['act', 'pass'], declensions: ['a'], wordset: 'klein' };
+  const rng = createRandom(3);
+  const seen = new Set();
+  for (let i = 0; i < 200; i += 1) {
+    const roll = rollForm('verben', data, options, rng);
+    assert.ok(roll.form.text);
+    assert.equal(roll.dice.length, 4);
+    seen.add(roll.dice.slice(2).join(' '));
+    if (roll.dice[2] === 'Konjunktiv') assert.equal(roll.german, null);
+  }
+  assert.ok(seen.has('Konjunktiv Passiv') && seen.has('Indikativ Aktiv'));
+  const table = verbTable(data, 'ferre', ['praesens'], { mood: 'sub', voice: 'pass' });
+  assert.match(table.title, /Konjunktiv Passiv/);
+  assert.equal(table.rows[0].cells[0].text, 'ferar');
+  assert.equal(verbTable(data, 'hortari', ['praesens']).rows[2].cells[0].text, 'hortatur');
 });

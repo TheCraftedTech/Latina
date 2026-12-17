@@ -72,7 +72,7 @@ export function render({ data, store }, { query }) {
   function tableSheet() {
     const choices = wordOptions(data, state.wordKind);
     if (!choices.some((c) => c.value === state.word)) state.word = choices[0].value;
-    const tables = generatedTables(data, state.wordKind, state.word, store.settings.tenses);
+    const tables = generatedTables(data, state.wordKind, state.word, store.settings.tenses, store.settings);
     const label = { verb: 'Konjugation', noun: 'Deklination', adjective: 'Deklination', pronoun: 'Pronomen' }[state.wordKind];
     return [
       sheetHead(label, { nameLine: state.blank }),
