@@ -61,16 +61,28 @@ export function overviewTables(words) {
   });
 }
 
+/** Verdeckte Form: antippen deckt sie auf; auf Papier bleibt eine Zeile zum Ausfüllen. */
+const covered = (cell) =>
+  h('button', {
+    type: 'button',
+    class: 'cover',
+    'aria-label': 'Form aufdecken',
+    onclick: (event) => event.currentTarget.replaceWith(latin(cell))
+  });
+
 /** Deutsche Spalten nicht als Latein auszeichnen. Breite Tabellen bekommen eine eigene Zeile. */
-function show(model) {
+function show(model, hide) {
   const node = tableElement(model, {
-    renderCell: (cell, r, c) => (model.columns[c] === 'Bedeutung' ? cell.text : latin(cell))
+    renderCell: (cell, r, c) => {
+      if (model.columns[c] === 'Bedeutung') return cell.text;
+      return hide && cell.text !== '–' ? covered(cell) : latin(cell);
+    }
   });
   if (model.columns.includes('Bedeutung')) node.classList.add('wide');
   return node;
 }
 
-function wordSection(data, word) {
+function wordSection(data, word, hide, buttons) {
   const models = word.pronoun ? pronounTables(data, word.pronoun) : word.tables.map(tableModel);
   return h(
     'section',
@@ -84,9 +96,9 @@ function wordSection(data, word) {
       word.practice
         ? h('a', { class: 'button', href: `#/unterricht?thema=${word.practice}` }, icon('play'), 'Dazu üben')
         : null,
-      printButton()
+      buttons
     ),
-    h('div', { class: 'form-tables' }, models.map(show))
+    h('div', { class: 'form-tables' }, models.map((model) => show(model, hide)))
   );
 }
 
@@ -102,6 +114,7 @@ export function render(ctx, { query }) {
   const byWord = (id) => words.find((w) => w.id === id);
   const known = (id) => id === OVERVIEW || id === ALL || Boolean(byWord(id));
   let selected = known(query.get('wort')) ? query.get('wort') : OVERVIEW;
+  let hide = false;
   const output = h('div', { class: 'printable', 'aria-live': 'polite' });
   const tabRow = h('div', { class: 'chips', role: 'group', 'aria-label': 'Wortgruppen' });
   const wordRow = h('div', { class: 'chips irregular-words', role: 'group', 'aria-label': 'Wörter' });
@@ -120,19 +133,35 @@ export function render(ctx, { query }) {
     wordRow.hidden = !list.length;
     clear(wordRow, list.map((w) => chip(w.label, w.id === selected, () => choose(w.id), true)));
 
+    const tools = () => [coverButton(), printButton()];
     const overview = () =>
       h(
         'section',
         {},
         h('h2', {}, 'Auf einen Blick'),
-        selected === ALL ? null : h('div', { class: 'button-row no-print' }, printButton()),
-        h('div', { class: 'overview-tables' }, overviewTables(words).map(show))
+        selected === ALL ? null : h('div', { class: 'button-row no-print' }, tools()),
+        h('div', { class: 'overview-tables' }, overviewTables(words).map((model) => show(model, hide)))
       );
     if (selected === OVERVIEW) clear(output, overview());
     else if (selected === ALL) {
-      clear(output, h('div', { class: 'button-row no-print' }, printButton()), overview(), words.map((w) => wordSection(data, w)));
-    } else clear(output, wordSection(data, byWord(selected)));
+      clear(output, h('div', { class: 'button-row no-print' }, tools()), overview(), words.map((w) => wordSection(data, w, hide)));
+    } else clear(output, wordSection(data, byWord(selected), hide, tools()));
   }
+
+  const coverButton = () =>
+    h(
+      'button',
+      {
+        type: 'button',
+        class: 'button cover-toggle',
+        onclick: () => {
+          hide = !hide;
+          draw();
+          output.querySelector('.cover-toggle')?.focus({ preventScroll: true });
+        }
+      },
+      hide ? 'Alle Formen aufdecken' : 'Formen verdecken'
+    );
 
   function choose(id) {
     selected = id;

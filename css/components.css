@@ -408,8 +408,14 @@ a.word-row:hover { background: var(--surface); }
 .irregular-words { padding-top: var(--space-2); border-top: 1px solid var(--line); }
 .irregular-words[hidden] { display: none; }
 .irregular-menu .chip { padding-inline: 0.8rem; }
-.irregular-word .button-row { margin-bottom: var(--space-3); }
+.printable .button-row { margin-bottom: var(--space-3); }
 .form-tables .table-wrap.wide { flex-basis: 100%; }
+/* Verdeckte Formen: die Zelle selbst ist die Fläche zum Antippen. */
+.cover { display: block; width: 100%; min-width: 3.5rem; min-height: 2.4rem; border: 1px dashed var(--line); border-radius: var(--radius); background: var(--surface-sunk); cursor: pointer; }
+.cover:hover, .cover:focus-visible { border-color: var(--rubrica); }
+@media print {
+  table.grammar .cover { display: block !important; min-height: 1.4em; border: 0; border-bottom: 0.5pt solid #000; border-radius: 0; background: none; }
+}
 .irregular-note { max-width: 48rem; }
 .overview-tables .table-wrap { margin-bottom: var(--space-4); }
 .overview-tables table.grammar { width: 100%; max-width: none; }

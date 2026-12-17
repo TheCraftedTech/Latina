@@ -1,5 +1,9 @@
 # Änderungen
 
+## 1.7.0 – 17.12.2026
+
+- Unregelmäßige Wörter: „Formen verdecken“ für die Tafel und als Lückenblatt zum Drucken
+
 ## 1.6.0 – 17.12.2026
 
 - Neue Seite „Unregelmäßige Wörter“ (Grammatik): Verben, Pronomen, Nomen, Adjektive und Zahlen mit
