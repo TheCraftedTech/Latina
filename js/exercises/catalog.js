@@ -24,6 +24,7 @@ export const TOPICS = [
   { id: 'pronomen', title: 'Pronomen', types: ['mc', 'assign', 'connect', 'table', 'errors', 'build'] },
   { id: 'hic', title: 'hic, haec, hoc', types: ['mc', 'cloze', 'table', 'errors', 'build'] },
   { id: 'adjektive', title: 'Adjektive (KNG)', types: ['mc', 'cloze'] },
+  { id: 'fragen', title: 'Fragewörter', types: ['mc', 'assign', 'connect', 'cloze', 'table', 'errors', 'build'] },
   { id: 'praepositionen', title: 'Präpositionen', types: ['mc', 'assign', 'connect', 'cloze'] },
   { id: 'wortarten', title: 'Wortarten', types: ['mc', 'assign'] },
   { id: 'satzglieder', title: 'Satzglieder', types: ['mc', 'assign', 'connect'] },

@@ -16,6 +16,7 @@ Regeln in `js/grammar/`.
 | `pronouns/pronouns.json` | zehn Pronomentabellen (Formen ausgeschrieben) |
 | `vocabulary/words.json` | Präpositionen, Wortarten |
 | `exercises/sentences.json` | Sätze mit ausgezeichneten Satzgliedern |
+| `exercises/questions.json` | Fragewörter und Fragesätze mit Antwort |
 | `grammar/topics.json` | Texte und Tabellen der Grammatikseiten, Merksprüche |
 
 `verbs/verbs-extra.json`, `nouns/nouns-extra.json` und `adjectives/adjectives-extra.json`

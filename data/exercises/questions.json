@@ -1,0 +1,38 @@
+{
+  "words": [
+    {"la": "quis", "de": "wer"},
+    {"la": "quid", "de": "was"},
+    {"la": "cuius", "de": "wessen"},
+    {"la": "cui", "de": "wem"},
+    {"la": "quem", "de": "wen"},
+    {"la": "ubi", "de": "wo"},
+    {"la": "unde", "de": "woher"},
+    {"la": "quo", "de": "wohin"},
+    {"la": "cur", "de": "warum"},
+    {"la": "quando", "de": "wann"},
+    {"la": "quomodo", "de": "wie"},
+    {"la": "quot", "de": "wie viele"}
+  ],
+  "sentences": [
+    {"answer": "Quis", "after": "in horto sedet? – Puella.", "de": "Wer sitzt im Garten? – Ein Mädchen."},
+    {"answer": "Quis", "after": "clamat? – Servus.", "de": "Wer schreit? – Der Sklave."},
+    {"answer": "Quis", "after": "villam intrat? – Dominus.", "de": "Wer betritt das Landhaus? – Der Herr."},
+    {"answer": "Quid", "after": "servus portat? – Saccum.", "de": "Was trägt der Sklave? – Einen Sack."},
+    {"answer": "Quid", "after": "in mensa est? – Donum.", "de": "Was liegt auf dem Tisch? – Ein Geschenk."},
+    {"answer": "Quid", "after": "vides? – Templum.", "de": "Was siehst du? – Einen Tempel."},
+    {"answer": "Quem", "after": "dominus vocat? – Servum.", "de": "Wen ruft der Herr? – Den Sklaven."},
+    {"answer": "Quem", "after": "puella exspectat? – Amicam.", "de": "Wen erwartet das Mädchen? – Die Freundin."},
+    {"answer": "Quem", "after": "vides? – Marcum.", "de": "Wen siehst du? – Marcus."},
+    {"answer": "Cui", "after": "mercator donum dat? – Feminae.", "de": "Wem gibt der Kaufmann ein Geschenk? – Der Frau."},
+    {"answer": "Cui", "after": "pater equum dat? – Filio.", "de": "Wem gibt der Vater ein Pferd? – Dem Sohn."},
+    {"answer": "Cuius", "after": "villa magna est? – Senatoris.", "de": "Wessen Landhaus ist groß? – Das des Senators."},
+    {"answer": "Cuius", "after": "equus currit? – Domini.", "de": "Wessen Pferd läuft? – Das des Herrn."},
+    {"answer": "Ubi", "after": "pater est? – In foro.", "de": "Wo ist der Vater? – Auf dem Forum."},
+    {"answer": "Ubi", "after": "puellae rident? – In horto.", "de": "Wo lachen die Mädchen? – Im Garten."},
+    {"answer": "Unde", "after": "venis? – Ex horto.", "de": "Woher kommst du? – Aus dem Garten."},
+    {"answer": "Quo", "after": "properatis? – In forum.", "de": "Wohin eilt ihr? – Auf das Forum."},
+    {"answer": "Cur", "after": "puer non ridet? – Quia fessus est.", "de": "Warum lacht der Junge nicht? – Weil er müde ist."},
+    {"answer": "Quando", "after": "amicus venit? – Hodie.", "de": "Wann kommt der Freund? – Heute."},
+    {"answer": "Quot", "after": "equos habes? – Tres.", "de": "Wie viele Pferde hast du? – Drei."}
+  ]
+}

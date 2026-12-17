@@ -5,6 +5,7 @@
 - Vier neue Tafelaktionen: Quizwand, Satz-Detektiv, Sortierkisten und „Wer ist dran?“
 - Übungen zu ire, ferre, velle, nolle, malle und zu Deponentien
 - i-Stämme und gemischte Deklination als zuschaltbare Deklination (14 Nomen)
+- Thema „Fragewörter“: quis, quid und die übrigen, 20 feste Fragesätze
 
 ## 1.3.0 – 17.12.2026
 
