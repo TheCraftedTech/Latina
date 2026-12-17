@@ -48,5 +48,8 @@ export function cloze(ctx, { answer, distractors, size = 5, ...rest }) {
   return { type: 'cloze', answer, options: ctx.rng.shuffle([answer, ...wrong]), ...rest };
 }
 
+/** „konsonantische Deklination“ nach „zur“: „konsonantischen Deklination“. */
+export const dative = (name) => name.replace(/(konsonantische|gemischte)(?= )/g, '$1n');
+
 export const endingOf = (form) => form.segments.find((s) => s.kind === 'ending')?.text ?? null;
 export const withoutEnding = (form) => form.text.slice(0, form.text.length - (endingOf(form)?.length ?? 0));

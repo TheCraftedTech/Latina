@@ -18,6 +18,8 @@
     "o-n": { "name": "o-Deklination (neutrum)", "sg": ["um", "i", "o", "um", "o"], "pl": ["a", "orum", "is", "a", "is"] },
     "kons": { "name": "konsonantische Deklination (m./f.)", "sg": [null, "is", "i", "em", "e"], "pl": ["es", "um", "ibus", "es", "ibus"] },
     "kons-n": { "name": "konsonantische Deklination (neutrum)", "sg": [null, "is", "i", null, "e"], "pl": ["a", "um", "ibus", "a", "ibus"] },
+    "gemischt": { "name": "gemischte Deklination (m./f., Genitiv Plural -ium)", "sg": [null, "is", "i", "em", "e"], "pl": ["es", "ium", "ibus", "es", "ibus"] },
+    "i-n": { "name": "i-Deklination (neutrum)", "sg": [null, "is", "i", null, "i"], "pl": ["ia", "ium", "ibus", "ia", "ibus"] },
     "u": { "name": "u-Deklination", "sg": ["us", "us", "ui", "um", "u"], "pl": ["us", "uum", "ibus", "us", "ibus"] },
     "e": { "name": "e-Deklination", "sg": ["es", "ei", "ei", "em", "e"], "pl": ["es", "erum", "ebus", "es", "ebus"] }
   }

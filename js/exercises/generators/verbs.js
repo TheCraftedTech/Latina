@@ -1,7 +1,7 @@
 // Aufgaben zu Personalendungen, Konjugationen, unregelmäßigen Verben und Deponentien.
 import { byId } from '../../core/data.js';
 import { conjugate, germanForm, imperative, infinitive, isIrregular, analyzeVerbForm, BASIC_TENSES, SUBJUNCTIVE_TENSES } from '../../grammar/verbs.js';
-import { choice, fixedChoice, assignment, connection, cloze, endingOf, withoutEnding, uniqueBy } from '../helpers.js';
+import { choice, fixedChoice, assignment, connection, cloze, endingOf, withoutEnding, uniqueBy, dative } from '../helpers.js';
 
 const regularVerbs = (ctx) => ctx.data.focus?.verbs ?? ctx.data.verbs.filter((v) => !isIrregular(v));
 const esseVerbs = (ctx) => ['esse', 'posse'].map((id) => byId(ctx.data.verbs, id));
@@ -155,7 +155,7 @@ function askConjugationClass(ctx) {
     latin: `${infinitive(verb, ctx.data.paradigms)}, ${first}`,
     options: names,
     correct: conjugation.name,
-    explanation: `${infinitive(verb, ctx.data.paradigms)} (${verb.de.inf}) gehört zur ${conjugation.name}.`
+    explanation: `${infinitive(verb, ctx.data.paradigms)} (${verb.de.inf}) gehört zur ${dative(conjugation.name)}.`
   });
 }
 

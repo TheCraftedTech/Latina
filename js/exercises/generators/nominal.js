@@ -2,7 +2,7 @@
 import { byId } from '../../core/data.js';
 import { decline, declineAdjective, analyzeNounForm, CASE_IDS, NUMBER_IDS } from '../../grammar/nouns.js';
 import { nounTable, pronounTables } from '../../grammar/tables.js';
-import { choice, assignment, connection, cloze, endingOf, withoutEnding, unique } from '../helpers.js';
+import { choice, assignment, connection, cloze, endingOf, withoutEnding, unique, dative } from '../helpers.js';
 
 const GENDER_IDS = ['m', 'f', 'n'];
 const GENDER_NAMES = { m: 'maskulin', f: 'feminin', n: 'neutrum' };
@@ -11,6 +11,7 @@ const DECLENSION_GROUPS = {
   a: { types: ['a'], name: 'a-Deklination' },
   o: { types: ['o', 'o-er', 'o-n'], name: 'o-Deklination' },
   kons: { types: ['kons', 'kons-n'], name: 'konsonantische Deklination' },
+  i: { types: ['gemischt', 'i-n'], name: 'i- und gemischte Deklination' },
   u: { types: ['u'], name: 'u-Deklination' },
   e: { types: ['e'], name: 'e-Deklination' }
 };
@@ -61,8 +62,9 @@ export const deklinationen = {
         prompt: 'Zu welcher Deklination gehört dieses Nomen?',
         latin: lemma(ctx, noun),
         correct: groupOf(noun).name,
-        distractors: DECLENSION_OPTIONS.map((o) => o.label),
-        explanation: `${lemma(ctx, noun)} (${noun.de}) gehört zur ${groupOf(noun).name}. Der Genitiv verrät es.`
+        // Die i-Stämme nur anbieten, wenn die Klasse sie schon hat.
+        distractors: DECLENSION_OPTIONS.filter((o) => o.value !== 'i' || ctx.settings.declensions.includes('i')).map((o) => o.label),
+        explanation: `${lemma(ctx, noun)} (${noun.de}) gehört zur ${dative(groupOf(noun).name)}. Der Genitiv verrät es.`
       });
     }
     const { noun, form, number, case: caseId } = variant === 'form' ? pickAskedForm(ctx) : pickNounForm(ctx);

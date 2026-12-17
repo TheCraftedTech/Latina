@@ -8,6 +8,7 @@ import { conjugate, imperative, infinitive, germanForm, analyzeVerbForm } from '
 import { decline, declineAdjective, analyzeNounForm } from '../../js/grammar/nouns.js';
 import { buildTables, staticTable } from '../../js/grammar/tables.js';
 import { buildLexicon, searchLexicon } from '../../js/grammar/lexicon.js';
+import { declineNoun } from '../../js/grammar/morph/index.js';
 import { conjugateVerb } from '../../js/grammar/morph/verb.js';
 
 const data = await loadTestData();
@@ -117,6 +118,19 @@ test('Deponentien: passive Formen, aktive Bedeutung', () => {
   assert.equal(germanForm(byId(data.deponents, 'hortari'), 'praesens', 2), 'er/sie/es ermahnt');
 });
 
+test('i-Stämme und gemischte Deklination stimmen mit der Formen-Maschine überein', () => {
+  const special = data.nouns.filter((n) => n.type === 'gemischt' || n.type === 'i-n');
+  assert.ok(special.length >= 14);
+  for (const n of special) {
+    const simple = decline(n, data.declensions);
+    const full = declineNoun(n.nom, simple.sg[1].text, n.gender);
+    for (const number of ['sg', 'pl']) {
+      simple[number].forEach((form, i) => assert.equal(full[number][i].join(''), form.text, `${n.id} ${number} ${i}`));
+    }
+  }
+  assert.equal(decline(noun('mare'), data.declensions).pl[1].text, 'marium');
+});
+
 test('unregelmäßige Imperative', () => {
   assert.deepEqual(imperative(verb('dicere'), data.paradigms), ['dic', 'dicite']);
   assert.deepEqual(imperative(verb('ducere'), data.paradigms), ['duc', 'ducite']);
@@ -180,7 +194,8 @@ test('Deklinationen stimmen mit den Musterformen überein', () => {
 test('Genitive aller Nomen', () => {
   const expected = 'puellae dominae villae viae silvae feminae ancillae amicae domini amici servi horti equi ' +
     'pueri agri magistri viri templi fori doni oppidi verbi senatoris mercatoris clamoris patris matris sororis ' +
-    'uxoris regis legis vocis militis hominis nominis temporis corporis fluminis manus senatus rei diei';
+    'uxoris regis legis vocis militis hominis nominis temporis corporis fluminis manus senatus rei diei ' +
+    'civis hostis navis finis collis urbis montis partis gentis mortis artis noctis maris animalis';
   assert.equal(data.nouns.map((n) => decline(n, data.declensions).sg[1].text).join(' '), expected);
 });
 

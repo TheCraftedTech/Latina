@@ -44,7 +44,7 @@ export const SORT_KINDS = [
   { value: 'wortart', label: 'Wortarten' }
 ];
 
-const DECLENSION_BOXES = { a: 'a-Deklination', o: 'o-Deklination', kons: 'konsonantisch', u: 'u-Deklination', e: 'e-Deklination' };
+const DECLENSION_BOXES = { a: 'a-Deklination', o: 'o-Deklination', kons: 'konsonantisch', i: 'i und gemischt', u: 'u-Deklination', e: 'e-Deklination' };
 const CONJUGATION_BOXES = { a: 'a-Konjugation', e: 'e-Konjugation', kons: 'konsonantisch', i: 'i-Konjugation', gemischt: 'gemischt' };
 const GENDER_BOXES = { m: 'maskulin', f: 'feminin', n: 'neutrum' };
 
@@ -78,7 +78,9 @@ export function sortRound(kind, all, settings, rng, count = 12) {
   if (kind === 'deklination') {
     boxes = toBoxes(DECLENSION_BOXES);
     items = data.nouns.flatMap((noun) => {
-      const box = Object.keys(DECLENSION_TYPES).find((id) => DECLENSION_TYPES[id].includes(noun.type));
+      let box = Object.keys(DECLENSION_TYPES).find((id) => DECLENSION_TYPES[id].includes(noun.type));
+      // Die i-Stämme kommen erst dazu, wenn sie in den Einstellungen angehakt sind.
+      if (box === 'i' && !settings.declensions?.includes('i')) box = null;
       return box ? [{ box, text: `${noun.nom}, ${decline(noun, data.declensions).sg[1].text}` }] : [];
     });
   } else if (kind === 'konjugation') {
