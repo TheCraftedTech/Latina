@@ -86,7 +86,7 @@ const RENDER = {
       head,
       h(
         'div',
-        { class: 'sheet-connect' },
+        { class: 'sheet-matching' },
         h('ul', {}, q.left.map((text) => h('li', {}, text, h('i')))),
         h('ul', {}, q.right.map((text) => h('li', {}, h('i'), text)))
       )

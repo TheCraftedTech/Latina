@@ -1,5 +1,5 @@
 [
-  {"id":"esse","group":"verben","label":"esse","head":"esse, sum, fuī","de":"sein","note":"Zwei Stämme im Präsens: su- (sum, sumus, sunt) und es- (es, est, estis). Vor Vokalen wird es- zu er- (eram, erō).","practice":"esse","check":{"type":"verb","pp":["sum","esse","fuī",""]},"tables":[
+  {"id":"esse","group":"verben","label":"esse","head":"esse, sum, fuī","de":"sein","note":"Zwei Stämme im Präsens: su- (sum, sumus, sunt) und es- (es, est, estis). Vor Vokalen wird es- zu er- (eram, erō).","check":{"type":"verb","pp":["sum","esse","fuī",""]},"tables":[
     {"title":"Indikativ · Aktiv · Präsensstamm","corner":"Person","columns":["Präsens","Imperfekt","Futur I"],"rows":[
       ["1. Sg.","sum","eram","erō"],
       ["2. Sg.","es","erās","eris"],
@@ -48,7 +48,7 @@
       ["prōdesse","prōsum","prōdes","prōfuī","–","nützen"]
     ]}
   ]},
-  {"id":"posse","group":"verben","label":"posse","head":"posse, possum, potuī","de":"können","note":"Aus pot- und esse: Vor s wird t zu s (possum, possunt), sonst bleibt es (potes, potest).","practice":"esse","check":{"type":"verb","pp":["possum","posse","potuī",""]},"tables":[
+  {"id":"posse","group":"verben","label":"posse","head":"posse, possum, potuī","de":"können","note":"Aus pot- und esse: Vor s wird t zu s (possum, possunt), sonst bleibt es (potes, potest).","check":{"type":"verb","pp":["possum","posse","potuī",""]},"tables":[
     {"title":"Indikativ · Aktiv · Präsensstamm","corner":"Person","columns":["Präsens","Imperfekt","Futur I"],"rows":[
       ["1. Sg.","possum","poteram","poterō"],
       ["2. Sg.","potes","poterās","poteris"],
@@ -84,7 +84,7 @@
       ["Futur Aktiv","–"]
     ]}
   ]},
-  {"id":"prodesse","group":"verben","label":"prōdesse","head":"prōdesse, prōsum, prōfuī","de":"nützen","note":"Vor Vokalen steht prōd- (prōdes, prōderam), vor Konsonanten prō- (prōsum, prōfuī).","practice":"esse","check":{"type":"verb","pp":["prōsum","prōdesse","prōfuī",""]},"tables":[
+  {"id":"prodesse","group":"verben","label":"prōdesse","head":"prōdesse, prōsum, prōfuī","de":"nützen","note":"Vor Vokalen steht prōd- (prōdes, prōderam), vor Konsonanten prō- (prōsum, prōfuī).","check":{"type":"verb","pp":["prōsum","prōdesse","prōfuī",""]},"tables":[
     {"title":"Indikativ · Aktiv · Präsensstamm","corner":"Person","columns":["Präsens","Imperfekt","Futur I"],"rows":[
       ["1. Sg.","prōsum","prōderam","prōderō"],
       ["2. Sg.","prōdes","prōderās","prōderis"],
@@ -125,7 +125,7 @@
       ["Futur Aktiv","prōfutūr|us"]
     ]}
   ]},
-  {"id":"ire","group":"verben","label":"īre","head":"īre, eō, iī, itum","de":"gehen","note":"Stamm ī-, vor a, o und u wird daraus e- (eō, eunt, eam). Futur I auf -bō, -bis, -bit. Ein Passiv gibt es nur unpersönlich (ītur: man geht).","practice":"unregelmaessig","check":{"type":"verb","pp":["eō","īre","iī","itum"],"np":true},"tables":[
+  {"id":"ire","group":"verben","label":"īre","head":"īre, eō, iī, itum","de":"gehen","note":"Stamm ī-, vor a, o und u wird daraus e- (eō, eunt, eam). Futur I auf -bō, -bis, -bit. Ein Passiv gibt es nur unpersönlich (ītur: man geht).","check":{"type":"verb","pp":["eō","īre","iī","itum"],"np":true},"tables":[
     {"title":"Indikativ · Aktiv · Präsensstamm","corner":"Person","columns":["Präsens","Imperfekt","Futur I"],"rows":[
       ["1. Sg.","eō","ībam","ībō"],
       ["2. Sg.","īs","ībās","ībis"],
@@ -185,7 +185,7 @@
       ["trānsīre","trānseō","trānsīs","trānsiī","trānsitum","hinübergehen, überschreiten"]
     ]}
   ]},
-  {"id":"ferre","group":"verben","label":"ferre","head":"ferre, ferō, tulī, lātum","de":"tragen, bringen","note":"Drei Stämme: ferō, tulī, lātum. Ohne Bindevokal: fers, fert, fertis, ferre, ferrem.","practice":"unregelmaessig","check":{"type":"verb","pp":["ferō","ferre","tulī","lātum"]},"tables":[
+  {"id":"ferre","group":"verben","label":"ferre","head":"ferre, ferō, tulī, lātum","de":"tragen, bringen","note":"Drei Stämme: ferō, tulī, lātum. Ohne Bindevokal: fers, fert, fertis, ferre, ferrem.","check":{"type":"verb","pp":["ferō","ferre","tulī","lātum"]},"tables":[
     {"title":"Indikativ · Aktiv · Präsensstamm","corner":"Person","columns":["Präsens","Imperfekt","Futur I"],"rows":[
       ["1. Sg.","ferō","ferēb|am","feram"],
       ["2. Sg.","fers","ferēb|ās","ferēs"],
@@ -273,7 +273,7 @@
       ["referre","referō","refers","rettulī","relātum","zurückbringen, berichten"]
     ]}
   ]},
-  {"id":"velle","group":"verben","label":"velle","head":"velle, volō, voluī","de":"wollen","note":"Merke: vīs, vult, vultis. Konjunktiv Präsens auf -im: velim, velīs, velit.","practice":"unregelmaessig","check":{"type":"verb","pp":["volō","velle","voluī",""]},"tables":[
+  {"id":"velle","group":"verben","label":"velle","head":"velle, volō, voluī","de":"wollen","note":"Merke: vīs, vult, vultis. Konjunktiv Präsens auf -im: velim, velīs, velit.","check":{"type":"verb","pp":["volō","velle","voluī",""]},"tables":[
     {"title":"Indikativ · Aktiv · Präsensstamm","corner":"Person","columns":["Präsens","Imperfekt","Futur I"],"rows":[
       ["1. Sg.","volō","volēb|am","vol|am"],
       ["2. Sg.","vīs","volēb|ās","vol|ēs"],
@@ -309,7 +309,7 @@
       ["Futur Aktiv","–"]
     ]}
   ]},
-  {"id":"nolle","group":"verben","label":"nōlle","head":"nōlle, nōlō, nōluī","de":"nicht wollen","note":"Aus nōn und velle; getrennt bleiben nōn vīs, nōn vult, nōn vultis. Verbot: nōlī (nōlīte) und Infinitiv.","practice":"unregelmaessig","check":{"type":"verb","pp":["nōlō","nōlle","nōluī",""]},"tables":[
+  {"id":"nolle","group":"verben","label":"nōlle","head":"nōlle, nōlō, nōluī","de":"nicht wollen","note":"Aus nōn und velle; getrennt bleiben nōn vīs, nōn vult, nōn vultis. Verbot: nōlī (nōlīte) und Infinitiv.","check":{"type":"verb","pp":["nōlō","nōlle","nōluī",""]},"tables":[
     {"title":"Indikativ · Aktiv · Präsensstamm","corner":"Person","columns":["Präsens","Imperfekt","Futur I"],"rows":[
       ["1. Sg.","nōlō","nōlēb|am","nōl|am"],
       ["2. Sg.","nōn vīs","nōlēb|ās","nōl|ēs"],
@@ -350,7 +350,7 @@
       ["Futur Aktiv","–"]
     ]}
   ]},
-  {"id":"malle","group":"verben","label":"mālle","head":"mālle, mālō, māluī","de":"lieber wollen","note":"Aus magis (mehr) und velle.","practice":"unregelmaessig","check":{"type":"verb","pp":["mālō","mālle","māluī",""]},"tables":[
+  {"id":"malle","group":"verben","label":"mālle","head":"mālle, mālō, māluī","de":"lieber wollen","note":"Aus magis (mehr) und velle.","check":{"type":"verb","pp":["mālō","mālle","māluī",""]},"tables":[
     {"title":"Indikativ · Aktiv · Präsensstamm","corner":"Person","columns":["Präsens","Imperfekt","Futur I"],"rows":[
       ["1. Sg.","mālō","mālēb|am","māl|am"],
       ["2. Sg.","māvīs","mālēb|ās","māl|ēs"],
@@ -620,16 +620,16 @@
       ["3. Pl.","inquiunt","–","inquient","–"]
     ]}
   ]},
-  {"id":"ego","group":"pronomen","label":"ego, tū","head":"ego, tū, nōs, vōs","de":"ich, du, wir, ihr","note":"Der Nominativ steht nur zur Betonung; sonst steckt die Person schon im Verb.","practice":"pronomen","pronoun":"personal"},
-  {"id":"se","group":"pronomen","label":"sē","head":"sē (suī, sibi)","de":"sich","note":"Bezieht sich auf das Subjekt zurück; hat keinen Nominativ.","practice":"pronomen","pronoun":"se"},
-  {"id":"is-ea-id","group":"pronomen","label":"is, ea, id","head":"is, ea, id","de":"er, sie, es; dieser","note":"Genitiv eius, Dativ eī für alle drei Geschlechter.","practice":"pronomen","pronoun":"is-ea-id"},
-  {"id":"hic","group":"pronomen","label":"hic","head":"hic, haec, hoc","de":"dieser (hier)","note":"Zeigt auf das, was beim Sprecher ist. Genitiv huius, Dativ huic.","practice":"hic","pronoun":"hic"},
-  {"id":"ille","group":"pronomen","label":"ille","head":"ille, illa, illud","de":"jener (dort)","note":"Genitiv -īus und Dativ -ī für alle drei Geschlechter; Neutrum auf -ud.","practice":"demonstrativ","pronoun":"ille"},
-  {"id":"iste","group":"pronomen","label":"iste","head":"iste, ista, istud","de":"dieser da (oft abfällig)","note":"Wird wie ille dekliniert.","practice":"demonstrativ","pronoun":"iste"},
-  {"id":"ipse","group":"pronomen","label":"ipse","head":"ipse, ipsa, ipsum","de":"selbst","note":"Wie ille, aber im Neutrum ipsum.","practice":"demonstrativ","pronoun":"ipse"},
-  {"id":"idem","group":"pronomen","label":"īdem","head":"īdem, eadem, idem","de":"derselbe","note":"Aus is, ea, id und -dem; vor d wird m zu n (eundem, eōrundem).","practice":"demonstrativ","pronoun":"idem"},
-  {"id":"qui","group":"pronomen","label":"quī","head":"quī, quae, quod","de":"der, die, das; welcher","note":"Genus und Numerus vom Bezugswort, der Kasus aus dem Relativsatz.","practice":"relativ","pronoun":"qui"},
-  {"id":"quis","group":"pronomen","label":"quis","head":"quis, quid","de":"wer? was?","note":"Fragt nach Personen (quis) und Sachen (quid).","practice":"fragen","pronoun":"quis"},
+  {"id":"ego","group":"pronomen","label":"ego, tū","head":"ego, tū, nōs, vōs","de":"ich, du, wir, ihr","note":"Der Nominativ steht nur zur Betonung; sonst steckt die Person schon im Verb.","pronoun":"personal"},
+  {"id":"se","group":"pronomen","label":"sē","head":"sē (suī, sibi)","de":"sich","note":"Bezieht sich auf das Subjekt zurück; hat keinen Nominativ.","pronoun":"se"},
+  {"id":"is-ea-id","group":"pronomen","label":"is, ea, id","head":"is, ea, id","de":"er, sie, es; dieser","note":"Genitiv eius, Dativ eī für alle drei Geschlechter.","pronoun":"is-ea-id"},
+  {"id":"hic","group":"pronomen","label":"hic","head":"hic, haec, hoc","de":"dieser (hier)","note":"Zeigt auf das, was beim Sprecher ist. Genitiv huius, Dativ huic.","pronoun":"hic"},
+  {"id":"ille","group":"pronomen","label":"ille","head":"ille, illa, illud","de":"jener (dort)","note":"Genitiv -īus und Dativ -ī für alle drei Geschlechter; Neutrum auf -ud.","pronoun":"ille"},
+  {"id":"iste","group":"pronomen","label":"iste","head":"iste, ista, istud","de":"dieser da (oft abfällig)","note":"Wird wie ille dekliniert.","pronoun":"iste"},
+  {"id":"ipse","group":"pronomen","label":"ipse","head":"ipse, ipsa, ipsum","de":"selbst","note":"Wie ille, aber im Neutrum ipsum.","pronoun":"ipse"},
+  {"id":"idem","group":"pronomen","label":"īdem","head":"īdem, eadem, idem","de":"derselbe","note":"Aus is, ea, id und -dem; vor d wird m zu n (eundem, eōrundem).","pronoun":"idem"},
+  {"id":"qui","group":"pronomen","label":"quī","head":"quī, quae, quod","de":"der, die, das; welcher","note":"Genus und Numerus vom Bezugswort, der Kasus aus dem Relativsatz.","pronoun":"qui"},
+  {"id":"quis","group":"pronomen","label":"quis","head":"quis, quid","de":"wer? was?","note":"Fragt nach Personen (quis) und Sachen (quid).","pronoun":"quis"},
   {"id":"aliquis","group":"pronomen","label":"aliquis","head":"aliquis, aliqua, aliquid","de":"irgendjemand, irgendetwas","note":"Wie quis mit dem Vorsatz ali-. Als Begleiter heißt das Neutrum aliquod.","tables":[
     {"title":"Singular","corner":"Kasus","columns":["maskulin","feminin","neutrum"],"rows":[
       ["Nom.","aliquis","aliqua","aliquid"],

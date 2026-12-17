@@ -5,6 +5,7 @@ import { pageHead } from '../ui/page.js';
 import { icon } from '../ui/icons.js';
 import { tableElement } from '../ui/table.js';
 import { pronounTables } from '../grammar/tables.js';
+import { tableModel } from '../grammar/irregular.js';
 
 const OVERVIEW = 'blick';
 const ALL = 'alle';
@@ -29,20 +30,6 @@ const OVERVIEW_TABLES = [
   ['Perfekt', 'Indikativ · Aktiv · Perfektstamm', 'Perfekt']
 ];
 
-/** „fer|unt“ → Form mit hervorgehobener Endung. */
-export function cellOf(packed) {
-  const [start, ending] = packed.split('|');
-  if (ending === undefined) return { text: packed };
-  return { text: start + ending, segments: [{ text: start, kind: 'stem' }, { text: ending, kind: 'ending' }] };
-}
-
-export const tableModel = ({ title, corner, columns, rows }) => ({
-  title,
-  corner,
-  columns,
-  rows: rows.map(([label, ...cells]) => ({ label, cells: cells.map(cellOf) }))
-});
-
 /** Die Übersicht wird aus den ausgeschriebenen Tabellen der einzelnen Verben zusammengesetzt. */
 export function overviewTables(words) {
   const verbs = OVERVIEW_VERBS.map((id) => words.find((w) => w.id === id));
@@ -60,6 +47,9 @@ export function overviewTables(words) {
     });
   });
 }
+
+const practiceLink = (topic, word, label = 'Dazu üben') =>
+  h('a', { class: 'button', href: `#/uebung?thema=${topic}&art=mixed&n=10${word ? `&wort=${word}` : ''}` }, icon('play'), label);
 
 /** Verdeckte Form: antippen deckt sie auf; auf Papier bleibt eine Zeile zum Ausfüllen. */
 const covered = (cell) =>
@@ -93,9 +83,7 @@ function wordSection(data, word, hide, buttons) {
     h(
       'div',
       { class: 'button-row no-print' },
-      word.practice
-        ? h('a', { class: 'button', href: `#/unterricht?thema=${word.practice}` }, icon('play'), 'Dazu üben')
-        : null,
+      word.group === 'stammformen' ? practiceLink('stammformen') : practiceLink('formen', word.id),
       buttons
     ),
     h('div', { class: 'form-tables' }, models.map((model) => show(model, hide)))
@@ -139,7 +127,7 @@ export function render(ctx, { query }) {
         'section',
         {},
         h('h2', {}, 'Auf einen Blick'),
-        selected === ALL ? null : h('div', { class: 'button-row no-print' }, tools()),
+        selected === ALL ? null : h('div', { class: 'button-row no-print' }, practiceLink('formen', 'verben', 'Verben abfragen'), tools()),
         h('div', { class: 'overview-tables' }, overviewTables(words).map((model) => show(model, hide)))
       );
     if (selected === OVERVIEW) clear(output, overview());

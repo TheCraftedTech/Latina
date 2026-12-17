@@ -23,10 +23,11 @@
 .sheet-pairs { border-collapse: collapse; margin-bottom: var(--space-2); }
 .sheet-pairs th, .sheet-pairs td { border: 1px solid #777; padding: 0.35rem 0.8rem; text-align: left; min-width: 11rem; height: 2.2rem; }
 .sheet-pairs th { font-weight: 600; }
-.sheet-connect { display: flex; justify-content: space-between; gap: 3rem; max-width: 34rem; }
-.sheet-connect ul { list-style: none; padding: 0; margin: 0; }
-.sheet-connect li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: 2rem; }
-.sheet-connect i { display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #333; }
+.sheet-matching { display: flex; justify-content: space-between; gap: 3rem; max-width: 34rem; }
+.sheet-matching ul { list-style: none; padding: 0; margin: 0; }
+.sheet-matching li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: 2rem; }
+.sheet-matching i { display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #333; }
+.sheet-matching ul + ul li { justify-content: flex-start; }
 .solution-page { margin-top: var(--space-5); border-top: 3px dashed var(--line-strong); padding-top: var(--space-4); }
 
 /* Druckansicht: nur Inhalt, keine Bedienelemente. */

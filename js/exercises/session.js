@@ -8,6 +8,7 @@ import * as words from './generators/vocabulary.js';
 import * as pronouns from './generators/pronouns.js';
 import * as participial from './generators/constructions.js';
 import * as asking from './generators/questions.js';
+import * as irregular from './generators/irregular.js';
 import { TOPICS, MIXED, topicById } from './catalog.js';
 import { practiceData } from '../core/data.js';
 
@@ -16,6 +17,8 @@ export const GENERATORS = {
   konjugationen: verbs.konjugationen,
   esse: verbs.esse,
   unregelmaessig: verbs.unregelmaessig,
+  formen: irregular.formen,
+  stammformen: irregular.stammformen,
   deponentien: verbs.deponentien,
   deklinationen: nominal.deklinationen,
   kasus: syntax.kasus,
@@ -139,13 +142,13 @@ export function resolveSelection(topicId, type) {
   return { topic, type: chosen };
 }
 
-export function buildSession({ topic: topicId, type: wanted, count }, data, settings, rng) {
+export function buildSession({ topic: topicId, type: wanted, count, word = null }, data, settings, rng) {
   const { topic, type } = resolveSelection(topicId, wanted);
   const tenses = settings.tenses?.length ? settings.tenses : ['praesens'];
   const declensions = settings.declensions?.length ? settings.declensions : ['a', 'o', 'kons'];
   const voices = settings.voices?.length ? settings.voices : ['act'];
   const moods = settings.moods?.length ? settings.moods : ['ind'];
-  const ctx = { data: practiceData(data, settings), settings: { ...settings, tenses, voices, moods, declensions }, rng };
+  const ctx = { data: practiceData(data, settings), settings: { ...settings, tenses, voices, moods, declensions }, rng, word };
 
   const plan = type === MIXED.id ? mixedPlan(topic.types, count, rng) : Array(count).fill(type);
   const seen = new Set();

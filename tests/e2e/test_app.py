@@ -424,6 +424,23 @@ class AppTest(unittest.TestCase):
         self.assertEqual(page.evaluate("document.documentElement.scrollWidth - window.innerWidth"), 0)
         self.assertEqual(self.errors, [])
 
+    def test_irregular_practice(self):
+        page = self.open("#/grammatik/unregelmaessig?wort=ille")
+        page.get_by_role("link", name="Dazu üben").click()
+        expect(page.locator(".session-head h1")).to_have_text("ille · Gemischt")
+        expect(page.locator(".tabula")).to_be_visible()
+        page.click(".session-actions a")
+        expect(page.locator(".irregular-word h2")).to_contain_text("ille")
+        self.goto(page, "#/grammatik/unregelmaessig?wort=stammformen")
+        page.get_by_role("link", name="Dazu üben").click()
+        expect(page.locator(".session-head h1")).to_have_text("Stammformen · Gemischt")
+        for thema in ("formen", "stammformen"):
+            for art in ("mc", "connect", "table", "errors", "build"):
+                self.goto(page, f"#/uebung?thema={thema}&art={art}&n=3")
+                expect(page.locator(".tabula")).to_be_visible()
+                self.assertEqual(page.evaluate("document.documentElement.scrollWidth - window.innerWidth"), 0, f"{thema}/{art}")
+        self.assertEqual(self.errors, [])
+
     def test_macrons_switch(self):
         page = self.open("#/unterricht")
         box = page.get_by_label("Längenzeichen (ā, ē, ī) anzeigen")

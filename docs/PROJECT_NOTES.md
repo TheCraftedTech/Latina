@@ -22,6 +22,9 @@ Stand: 17.12.2026
 - Grammatik: sechzehn Themen, Merksprüche.
 - Unregelmäßige Wörter (`#/grammatik/unregelmaessig`, `?wort=<id>`): feste Tabellen aus
   `data/grammar/irregular.json`. Neue Einträge dort ergänzen; mit `check` prüft der Test sie mit.
+  Die Übungsthemen `formen` und `stammformen` (`js/exercises/generators/irregular.js`) fragen
+  genau diese Tabellen ab; `#/uebung?thema=formen&wort=<id oder Gruppe>` schränkt ein. Bei Verben
+  gelten die eingestellten Zeiten, Modi und Aktiv/Passiv.
   „Formen verdecken“ ersetzt Zellen durch Knöpfe (`.cover`); im Druck werden daraus Schreiblinien.
 - Wörter: ein Eingabefeld für irgendeine Form; vollständige Tabellen sofort darunter. Gesuchte
   Form markiert, Adresse enthält die Suche (teilbar).

@@ -5,6 +5,9 @@ import { loadTestData } from './helpers.js';
 import { setMacrons } from '../../js/core/macrons.js';
 import { lexemeForms } from '../../js/grammar/morph/index.js';
 import { formSections } from '../../js/grammar/morph/tables.js';
+import { buildSession } from '../../js/exercises/session.js';
+import { createRandom } from '../../js/core/random.js';
+import { pronounTables } from '../../js/grammar/tables.js';
 
 setMacrons(true);
 const data = await loadTestData();
@@ -79,4 +82,49 @@ test('velle, nōlle und mālle haben kein Gerundium', () => {
     assert.ok(!word(id).tables.some((t) => t.title.startsWith('Gerundium')), id);
     assert.equal(lexemeForms(word(id).check).forms.gerund, undefined, id);
   }
+});
+
+test('jedes Wort lässt sich einzeln in jeder Übungsart abfragen', () => {
+  const settings = { tenses: ['praesens'], declensions: ['a'] };
+  const ids = data.irregular.filter((w) => w.group !== 'stammformen').map((w) => w.id);
+  for (const id of [...ids, 'verben', 'pronomen', 'nomen', 'adjektive']) {
+    for (const type of ['mc', 'connect', 'table', 'errors', 'build']) {
+      for (let seed = 1; seed <= 10; seed += 1) {
+        const where = `${id}/${type}/${seed}`;
+        const questions = buildSession({ topic: 'formen', type, count: 5, word: id }, data, settings, createRandom(seed));
+        assert.equal(questions.length, 5, where);
+        for (const q of questions) {
+          assert.ok(!JSON.stringify(q).includes('undefined'), where);
+          if (q.type === 'mc') assert.ok(q.options.length >= 2 && new Set(q.options).size === q.options.length, `${where}: ${q.options}`);
+          if (q.type === 'connect') assert.ok(q.pairs.length >= 3, where);
+          if (q.type === 'errors') assert.ok(q.errors.length >= 2, `${where}: ${q.table.title}`);
+          if (q.type === 'table' || q.type === 'build') assert.ok(q.blanks.length >= 3, `${where}: ${q.table.title}`);
+        }
+      }
+    }
+  }
+});
+
+test('Formfragen: nur eine Antwort passt zur Form', () => {
+  const settings = { tenses: ['praesens', 'imperfekt', 'perfekt'] };
+  let checked = 0;
+  for (let seed = 1; seed <= 300; seed += 1) {
+    for (const q of buildSession({ topic: 'formen', type: 'mc', count: 10, word: 'ille' }, data, settings, createRandom(seed))) {
+      if (q.prompt !== 'Bestimme die Form.') continue;
+      // Alle Bestimmungen, die laut Tabelle zu dieser Form gehören.
+      const valid = new Set();
+      for (const table of pronounTables(data, 'ille')) {
+        const number = /(Singular|Plural)$/.exec(table.title)[1];
+        for (const row of table.rows) {
+          row.cells.forEach((cell, c) => {
+            if (cell.text === q.latin) valid.add(`${row.label.slice(0, 3)} ${number} ${table.columns[c]}`);
+          });
+        }
+      }
+      const fits = q.options.filter((option) => valid.has(`${option.slice(0, 3)} ${option.split(' ').slice(1).join(' ')}`));
+      assert.equal(fits.length, 1, `${q.latin}: ${q.options}`);
+      checked += 1;
+    }
+  }
+  assert.ok(checked > 100);
 });

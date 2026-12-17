@@ -30,7 +30,13 @@ export function render({ data, store, navigate }, { query }) {
   const { topic, type } = resolveSelection(query.get('thema'), query.get('art') ?? 'mixed');
   const requested = Number(query.get('n'));
   const count = COUNTS.includes(requested) ? requested : defaultCount(type);
-  const title = `${topic.title} · ${typeName(type)}`;
+  // „wort“: nur ein unregelmäßiges Wort (oder eine Gruppe) abfragen.
+  const single = topic.id === 'formen' ? data.irregular.find((w) => w.id === query.get('wort')) : null;
+  const word = topic.id === 'formen' ? query.get('wort') : null;
+  const title = `${single ? single.label : topic.title} · ${typeName(type)}`;
+  const back = word
+    ? `#/grammatik/unregelmaessig${single ? `?wort=${single.id}` : ''}`
+    : `#/unterricht?thema=${topic.id}&art=${type}`;
 
   const root = h('div', { class: 'session' });
   let questions = [];
@@ -40,7 +46,7 @@ export function render({ data, store, navigate }, { query }) {
   let nextButton = null;
   let stopped = false;
 
-  const newQuestions = () => buildSession({ topic: topic.id, type, count }, data, store.settings, createRandom());
+  const newQuestions = () => buildSession({ topic: topic.id, type, count, word }, data, store.settings, createRandom());
 
   function begin(list) {
     clearTimeout(timer);
@@ -78,7 +84,7 @@ export function render({ data, store, navigate }, { query }) {
         'div',
         { class: 'button-row session-actions' },
         fullscreenButton(),
-        h('a', { class: 'button quiet', href: `#/unterricht?thema=${topic.id}&art=${type}` }, icon('cross'), 'Beenden')
+        h('a', { class: 'button quiet', href: back }, icon('cross'), 'Beenden')
       ),
       steps,
       count

@@ -3,6 +3,9 @@
 ## 1.7.0 – 17.12.2026
 
 - Unregelmäßige Wörter: „Formen verdecken“ für die Tafel und als Lückenblatt zum Drucken
+- Zwei neue Übungsthemen: „Unregelmäßige Formen“ (auch für ein einzelnes Wort, „Dazu üben“) und
+  „Stammformen“, beide auch für Arbeitsblätter
+- Korrigiert: Verbinden-Aufgaben auf Arbeitsblättern standen neben statt unter der Aufgabe
 
 ## 1.6.0 – 17.12.2026
 
