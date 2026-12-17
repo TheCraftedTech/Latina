@@ -4,26 +4,34 @@
 
 ### Selbst erstellt
 
-Der Grundwortschatz, die Endungstabellen, Pronomen, Beispielsätze und Erklärtexte (alles in
-`data/` außer `data/dictionary/`) wurden für dieses Projekt geschrieben.
+Der Grundwortschatz, die Endungstabellen, Pronomen, Beispielsätze, Erklärtexte und Merksprüche,
+die deutschen Verbformen (`tools/vocab/german-verbs.txt`) und die Auswahl der Zusatzwörter
+(`tools/vocab/extra-words.txt`) wurden für dieses Projekt geschrieben.
 
-### `data/dictionary/words.json` – CC BY-SA 4.0
+### Aus den Quellen unten abgeleitet – CC BY-SA 4.0
 
-Die Datei darf unter [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de)
-weitergegeben werden: mit Nennung der Quellen und unter gleichen Bedingungen.
+- `data/dictionary/words.json`
+- `data/verbs/verbs-extra.json`, `data/nouns/nouns-extra.json`,
+  `data/adjectives/adjectives-extra.json`
+- `tests/unit/fixtures/morph-reference.json` (Ausschnitt der Wiktionary-Tabellen für die Tests)
+
+Diese Dateien dürfen unter
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de) weitergegeben werden: mit
+Nennung der Quellen und unter gleichen Bedingungen.
 
 - **Wortauswahl und Stammformen:** Dickinson College Commentaries, *Latin Core Vocabulary*,
   <https://dcc.dickinson.edu/latin-core-list1>. Nutzungsbedingungen
   (<https://dcc.dickinson.edu/terms-use>): Creative Commons Attribution-ShareAlike (ohne
   Versionsangabe), mit Namensnennung. Die Autorinnen und Autoren bitten außerdem um eine kurze
   E-Mail an `dickinsoncommentaries@gmail.com`, wie das Material genutzt wird.
-- **Formen:** [englisches Wiktionary](https://en.wiktionary.org/), CC BY-SA 4.0, in
+- **Stammformen und Prüftabellen:** [englisches Wiktionary](https://en.wiktionary.org/), CC BY-SA 4.0, in
   maschinenlesbarer Fassung von <https://kaikki.org/dictionary/Latin/>. Erzeugt mit
   wiktextract: Tatu Ylonen, *Wiktextract: Wiktionary as Machine-Readable Structured Data*,
   LREC 2022.
-- **Änderungen:** Auswahl der Zeiten und Formen, Längenzeichen entfernt, Deponens-Perfekt aus
-  Partizip und „sum“ zusammengesetzt, deutsche Bedeutungen ergänzt
-  (`tools/vocab/meanings.txt`, für dieses Projekt formuliert).
+- **Änderungen:** nur die Stammformen übernommen, Längenzeichen entfernt, Formen nach eigenen
+  Regeln gebildet, deutsche Bedeutungen ergänzt (`tools/vocab/`, für dieses Projekt formuliert).
+- **Nur zur Gegenprobe:** [deutsches Wiktionary](https://de.wiktionary.org/) (CC BY-SA). Daraus
+  wurde nichts übernommen.
 
 ## Schrift, Logo, Zeichen
 
@@ -43,4 +51,4 @@ Playwright (Apache 2.0) und pypdf (BSD) in der lokalen `.venv`; nicht Teil der W
 ## Lizenz des Projekts
 
 Noch nicht festgelegt. Ohne Lizenzdatei bleiben alle Rechte am eigenen Code vorbehalten;
-`data/dictionary/words.json` steht unabhängig davon unter CC BY-SA 4.0.
+die oben genannten abgeleiteten Dateien stehen unabhängig davon unter CC BY-SA 4.0.

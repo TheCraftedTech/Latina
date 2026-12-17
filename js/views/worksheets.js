@@ -181,6 +181,8 @@ export function render({ data, store }, { query }) {
         h(
           'div',
           { class: 'card section no-print' },
+          // Oben, damit der Knopf auch auf niedrigen Bildschirmen ohne Scrollen erreichbar ist.
+          h('button', { type: 'button', class: 'button primary big', onclick: () => window.print() }, icon('worksheet'), 'Drucken / Als PDF speichern'),
           h(
             'div',
             { class: 'form-row' },
@@ -199,8 +201,7 @@ export function render({ data, store }, { query }) {
             tenseSetting(data, store),
             declensionSetting(store),
             wordsetSetting(data, store)
-          ),
-          h('button', { type: 'button', class: 'button primary big', onclick: () => window.print() }, icon('worksheet'), 'Drucken / Als PDF speichern')
+          )
         ),
         h(
           'details',

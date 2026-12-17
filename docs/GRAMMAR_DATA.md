@@ -1,6 +1,7 @@
 # Grammatikdaten
 
-Alle Daten liegen als JSON in `data/`. Die Oberfläche enthält keine lateinischen Formen.
+Alle Daten liegen als JSON in `data/`. Lateinische Formen entstehen aus diesen Daten und den
+Regeln in `js/grammar/`.
 
 ## Grundwortschatz (Übungen, Spiele, Arbeitsblätter)
 
@@ -11,17 +12,19 @@ Alle Daten liegen als JSON in `data/`. Die Oberfläche enthält keine lateinisch
 | `nouns/declensions.json` | Endungen je Deklination, Fälle mit Fragen und Beispielen |
 | `nouns/nouns.json` | Nomen mit Stamm, Typ, Genus, Bedeutung |
 | `adjectives/adjectives.json` | Adjektive auf -us/-er, -a, -um |
-| `pronouns/pronouns.json` | Personalpronomen, is/ea/id, hic (Formen ausgeschrieben) |
+| `pronouns/pronouns.json` | zehn Pronomentabellen (Formen ausgeschrieben) |
 | `vocabulary/words.json` | Präpositionen, Wortarten |
 | `exercises/sentences.json` | Sätze mit ausgezeichneten Satzgliedern |
-| `grammar/topics.json` | Texte und Tabellen der Grammatikseiten |
+| `grammar/topics.json` | Texte und Tabellen der Grammatikseiten, Merksprüche |
+
+`verbs/verbs-extra.json`, `nouns/nouns-extra.json` und `adjectives/adjectives-extra.json`
+(Wortschatz „groß“) werden erzeugt, siehe unten.
 
 ### Regeln
 
 - Verb: Stamm + Bindevokal + (Zeitzeichen) + Endung. Konjugationen: `a`, `e`, `kons`, `i`,
   `gemischt`, dazu `unregelmaessig` mit ausgeschriebenen Formen (`forms`).
 - Nomen: Stamm + Endung. Eine Endung `null` bedeutet „wie Nominativ Singular“ (senator, rex).
-- Zeiten: Präsens, Imperfekt, Perfekt (Aktiv, Indikativ).
 
 ### Ein Wort hinzufügen
 
@@ -29,35 +32,82 @@ Alle Daten liegen als JSON in `data/`. Die Oberfläche enthält keine lateinisch
 { "id": "rosa", "nom": "rosa", "stem": "ros", "type": "a", "gender": "f", "de": "die Rose" }
 ```
 
-Danach `node --test tests/unit/` und `python tools/build_precache.py`. Neue Formen immer mit
-einem Wörterbuch oder einer Grammatik prüfen; steht das Wort auch im großen Wörterbuch,
-vergleicht der Test die Verbformen automatisch.
+Danach `node --test tests/unit/*.test.js` und `python tools/build_precache.py`. Neue Formen immer
+mit einem Wörterbuch oder einer Grammatik prüfen.
 
-## Großes Wörterbuch (Wörterliste)
+## Wörterbuch (Seite „Wörter“)
 
-`dictionary/words.json` wird erzeugt und **nicht von Hand bearbeitet**.
+`dictionary/words.json` wird erzeugt und **nicht von Hand bearbeitet**. Ein Eintrag:
+
+```json
+{ "id": "abeo", "la": "abeo -ire -ii -itum", "de": "weggehen", "k": "Verb", "r": 553,
+  "pp": ["abeo", "abire", "abii", "abitum"], "np": 1 }
+```
+
+| Feld | Bedeutung |
+| --- | --- |
+| `id`, `la` | Stichwort und Anzeige |
+| `de` | deutsche Bedeutung |
+| `k` | Wortart |
+| `r` | Rang in der Häufigkeitsliste (fehlt bei Zusatzwörtern) |
+| `pp` | Stammformen (Verb: 4; Nomen: Nominativ, Genitiv; Adjektiv: Grundformen) |
+| `gender` | Genus beim Nomen |
+| `np`, `fs`, `pl` | Besonderheiten: kein Passiv, abweichender Futurstamm, nur Plural |
+| `pron` | Verweis auf eine Tabelle aus `pronouns.json` |
+
+### Neu bauen
 
 ```
 python tools/import_vocabulary.py <core.csv> <zwischenordner> --report
 ```
 
 - `core.csv`: <https://dcc.dickinson.edu/latin-core-list.csv?page&_format=csv>
-- Der Zwischenordner nimmt die Wortseiten von kaikki.org auf (rund 800 Abrufe). Er gehört nicht
-  ins Repository.
-- Deutsche Bedeutungen: `tools/vocab/meanings.txt` (`Nummer|Stichwort|Bedeutung`). Dort
-  korrigieren und neu importieren. Das Skript bricht ab, wenn Nummer und Stichwort nicht mehr
-  zusammenpassen.
+- Der Zwischenordner nimmt die Wortseiten von kaikki.org auf (über 1000 Abrufe) und
+  `reference.json` für die Prüfung. Er gehört nicht ins Repository.
+- Deutsche Bedeutungen der Kernliste: `tools/vocab/meanings.txt` (`Nummer|Stichwort|Bedeutung`).
+- Zusatzwörter: `tools/vocab/extra-words.txt` (`Stichwort[ zweite Stammform]|Art|Bedeutung`,
+  Art `V N A ADV K P`).
 
-Aufbau eines Eintrags: `id`, `la` (Stammformen), `de`, `k` (Wortart) und je nach Wort
+### Übungswörter ableiten
 
-- `v`: `t` mit sechs Formen je Zeit, `inf`, `imp`
-- `t`: Deklination `sg`/`pl`, je fünf Fälle
-- `g`: wie `t`, je Fall `[maskulin, feminin, neutrum]`
-- `pron`: Verweis auf eine Tabelle aus `pronouns.json`
+```
+node tools/derive_practice_words.mjs
+```
 
-Leere Zeichenketten bedeuten: Die Form gibt es nicht oder die Quelle führt sie nicht.
+Übernimmt nur Wörter, bei denen die einfachen Übungsregeln alle Formen genauso bilden wie die
+Formen-Maschine. Verben brauchen zusätzlich deutsche Formen in `tools/vocab/german-verbs.txt`.
+
+## Formen-Maschine
+
+| Datei | Aufgabe |
+| --- | --- |
+| `js/grammar/morph/verb.js` | `conjugateVerb` – alle Verbformen aus vier Stammformen |
+| `js/grammar/morph/nominal.js` | `declineNoun`, `declineAdjectiveForms`, `compare` |
+| `js/grammar/morph/index.js` | `lexemeForms(entry)` |
+| `js/grammar/morph/tables.js` | Formen als Tabellen mit Beschriftung |
+
+Ausnahmen stehen als Listen in diesen Dateien.
 
 ## Prüfung
 
-Beim Import am 16.12.2026 wurden 1206 Formen des Grundwortschatzes mit den Wiktionary-Tabellen
-verglichen: keine Abweichung. Die deutschen Bedeutungen sind davon nicht erfasst.
+Stand 17.12.2026.
+
+```
+node tools/verify_morphology.mjs <zwischenordner> --list
+```
+
+| Wortart | Wörter | verglichene Formen | Abweichungen |
+| --- | --- | --- | --- |
+| Verb | 424 | 43 205 | 5 (seltene Infinitive, werden weggelassen) |
+| Adjektiv | 248 | 8 823 | 0 |
+| Nomen | 674 | 7 952 | 0 |
+| Pronomen | 2 | 72 | 0 |
+
+Die Unit-Tests prüfen eine Stichprobe von 60 Wörtern (`tests/unit/fixtures/morph-reference.json`).
+
+```
+node tools/check_meanings.mjs <dewikt-latein.jsonl> --list
+```
+
+Von 1580 Bedeutungen: 1167 bestätigt, 64 mit anderem Wortlaut (von Hand angesehen), 349 nicht im
+deutschen Wiktionary. Das ersetzt keine Prüfung durch eine Lehrkraft.

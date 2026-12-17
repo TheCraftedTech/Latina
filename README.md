@@ -1,21 +1,50 @@
 # Latina
 
 Latein-Grammatik für den Unterricht (ab Klasse 6): nachschlagen, gemeinsam an der Tafel üben,
-spielen und Arbeitsblätter drucken. Reine Website ohne Konto, Server oder Datenbank; nach dem
-ersten Aufruf auch ohne Internet nutzbar.
+Vokabeln lernen, spielen und Arbeitsblätter drucken. Reine Website ohne Konto, Server oder
+Datenbank. Auf Wunsch wird sie auf dem Gerät gespeichert und läuft dann ohne Internet.
+
+![Übung an der Tafel](assets/screenshots/tafel.png)
 
 ## Was drin ist
 
-- **Unterricht:** Thema wählen, „Übung starten“. Nummerierte Fortschrittsleiste, sofortige
-  Rückmeldung mit Erklärung, Ergebnisübersicht.
-- **Sieben Übungsarten:** Multiple Choice, Zuordnen, Verbinden, Lückentext, Tabelle
-  vervollständigen, Fehler finden, Tabelle zusammensetzen.
-- **Grammatik:** zwölf Themen, ein Tabellengenerator und eine Wörterliste mit rund 1000 Wörtern,
-  die auch gebeugte Formen findet (z. B. „tulerunt“).
-- **Lernspiele:** Tauziehen, Paare finden, Formenwürfel.
-- **Arbeitsblätter:** Übungsblätter, Tabellen und Übersichten drucken oder als PDF speichern,
-  auf Wunsch mit Lösungsblatt.
-- **Fortschritt:** bleibt nur im Speicher des Browsers.
+| Bereich | Inhalt |
+| --- | --- |
+| **Unterricht** | Thema wählen, „Übung starten“. Nummerierte Fortschrittsleiste, sofortige Rückmeldung mit Erklärung, Ergebnisübersicht. |
+| **Übungen** | Multiple Choice, Zuordnen, Verbinden, Lückentext, Tabelle vervollständigen, Fehler finden, Tabelle zusammensetzen. |
+| **Grammatik** | Zwölf Themen mit Tabellen, darunter eine Seite mit Merksprüchen und Eselsbrücken. |
+| **Wörter** | Rund 1500 Wörter nachschlagen, auch über gebeugte Formen („tulerunt“) und deutsche Bedeutungen. Zu jedem Wort die vollständigen Formentabellen. |
+| **Eigenes Wort beugen** | Stammformen aus dem Lehrbuch eintippen, alle Tabellen bekommen. |
+| **Vokabeltrainer** | Karteikasten mit fünf Fächern; häufigste Wörter, eine Wortart oder eine eigene Lektionsliste. |
+| **Lernspiele** | Tauziehen, Paare finden, Formenwürfel. |
+| **Arbeitsblätter** | Übungsblätter, Tabellen und Übersichten drucken oder als PDF speichern, auf Wunsch mit Lösungsblatt. |
+| **Fortschritt** | Bleibt im Speicher des Browsers und lässt sich löschen. |
+
+Übungen und Spiele laufen wahlweise mit dem Grundwortschatz oder mit dem großen Wortschatz
+(rund 900 Verben, Nomen und Adjektive).
+
+### Formenbildung
+
+Gespeichert sind nur die Stammformen (z. B. `mitto, mittere, misi, missum`). Alle Formen bildet
+die App selbst nach den Regeln:
+
+- **Verben:** alle Konjugationen; Indikativ und Konjunktiv in allen Zeiten, Aktiv und Passiv,
+  Imperative, Infinitive, Partizipien, Gerundium, Gerundivum, Supinum. Deponentien,
+  Semideponentien, unpersönliche und unvollständige Verben, *sum, possum, eo, fero, volo, nolo,
+  malo, fio* samt Zusammensetzungen.
+- **Nomen:** alle fünf Deklinationen, i-Stämme, Neutra, Pluralwörter und Sonderfälle
+  (*vis, domus, deus, bos, nemo* …).
+- **Adjektive:** drei Formenklassen, Steigerung (auch unregelmäßig) und Adverbien; Zahlwörter.
+- **Pronomen:** ausgeschriebene Tabellen.
+
+Geprüft wurden über 59 000 gebildete Formen gegen die Tabellen des Wiktionary. Abweichungen gibt
+es nur bei fünf seltenen Formen, die Latina weglässt.
+
+### Offline
+
+Unter **Hilfe → Ohne Internet** (oder über die Anzeige „Online“ in der Fußzeile) lässt sich das
+Speichern auf dem Gerät ein- und ausschalten. Beim Ausschalten werden die gespeicherten Dateien
+gelöscht.
 
 ## Lokal starten
 
@@ -25,7 +54,7 @@ Die Seite muss über einen Webserver laufen (Doppelklick auf `index.html` genüg
 python tools/serve.py
 ```
 
-Dann <http://127.0.0.1:8000/> öffnen. Es gibt keinen Build-Schritt.
+Dann <http://127.0.0.1:8000/> öffnen. Es gibt keinen Build-Schritt und keine Pakete.
 
 ## Veröffentlichen mit GitHub Pages
 
@@ -44,14 +73,14 @@ python tools/build_precache.py
 ```
 
 Das aktualisiert die Liste der Offline-Dateien und die Versionsnummer im Service Worker. Ohne
-diesen Schritt sehen Besucher weiter den alten Stand. `--check` prüft nur.
+diesen Schritt sehen Besucher mit Offline-Speicher weiter den alten Stand. `--check` prüft nur.
 
 ## Tests
 
 Grammatik- und Übungslogik (Node 20 oder neuer, keine Pakete nötig):
 
 ```
-node --test tests/unit/
+node --test tests/unit/*.test.js
 ```
 
 Browsertests (Python und Microsoft Edge); die Pakete bleiben in der lokalen Umgebung `.venv`:
@@ -69,26 +98,44 @@ Unter macOS und Linux heißt der Pfad `.venv/bin/python`. Ohne Edge zusätzlich
 
 | Befehl | Zweck |
 | --- | --- |
-| `tools/make_assets.py [icons] [screens] [pdfs]` | Icons, Vorschaubild, Screenshots, fertige PDFs neu erzeugen |
 | `tools/build_precache.py` | Offline-Liste und Version schreiben |
-| `tools/import_vocabulary.py` | großes Wörterbuch neu bauen (siehe [GRAMMAR_DATA](docs/GRAMMAR_DATA.md)) |
+| `tools/make_assets.py [icons] [screens] [pdfs]` | Icons, Vorschaubild, Screenshots, fertige PDFs neu erzeugen |
+| `tools/import_vocabulary.py <core.csv> <ordner>` | Wörterbuch neu bauen |
+| `tools/derive_practice_words.mjs` | Zusatzwörter für Übungen und Spiele ableiten |
+| `tools/verify_morphology.mjs <ordner>` | gebildete Formen mit der Quelle vergleichen |
+| `tools/check_meanings.mjs <datei>` | deutsche Bedeutungen mit dem deutschen Wiktionary vergleichen |
+
+Einzelheiten in [GRAMMAR_DATA](docs/GRAMMAR_DATA.md).
 
 ## Aufbau
 
 ```
 index.html, service-worker.js, manifest.webmanifest
-css/        Gestaltung, Druckansicht
-js/core/    Daten laden, Speicher, Offline, Zufall
-js/grammar/ Formenlehre ohne Oberfläche
+css/              Gestaltung, Druckansicht
+js/core/          Daten laden, Speicher, Offline, Zufall
+js/grammar/       Formenlehre ohne Oberfläche
+js/grammar/morph/ Formenbildung aus den Stammformen
 js/exercises/, js/games/, js/print/
-js/views/   je eine Seite
-data/       Grammatik, Wortschatz, Sätze, Themen (JSON)
+js/views/         je eine Seite
+data/             Grammatik, Wortschatz, Sätze, Themen (JSON)
 tests/, tools/, docs/
 ```
 
+## Woher der Wortschatz kommt
+
+- **Auswahl der häufigsten Wörter:** Dickinson College Commentaries, *Latin Core Vocabulary*
+  (CC BY-SA).
+- **Zusätzlicher Schulwortschatz:** eigene Auswahl für dieses Projekt.
+- **Stammformen:** englisches Wiktionary (CC BY-SA 4.0) über kaikki.org.
+- **Deutsche Bedeutungen:** für dieses Projekt formuliert. Sie sind noch **nicht von einer
+  Lehrkraft geprüft**; eine maschinelle Gegenprobe mit dem deutschen Wiktionary bestätigte 1167
+  von 1580 Einträgen, 64 wichen im Wortlaut ab, 349 führt es nicht.
+
+Vollständig in [Quellen und Lizenzen](docs/LICENCES.md).
+
 ## Dokumentation
 
-- [Projektnotizen](docs/PROJECT_NOTES.md): Stand, Entscheidungen, offene Punkte, bekannte Fehler
+- [Projektnotizen](docs/PROJECT_NOTES.md): Stand, Entscheidungen, offene Punkte
 - [Grammatikdaten](docs/GRAMMAR_DATA.md)
 - [Änderungen](docs/CHANGELOG.md)
 - [Quellen und Lizenzen](docs/LICENCES.md)
