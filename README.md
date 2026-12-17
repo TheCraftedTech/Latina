@@ -21,7 +21,9 @@ Datenbank. Auf Wunsch wird sie auf dem Gerät gespeichert und läuft dann ohne I
 | **Fortschritt** | Bleibt im Speicher des Browsers und lässt sich löschen. |
 
 Übungen und Spiele laufen wahlweise mit dem Grundwortschatz oder mit dem großen Wortschatz
-(rund 900 Verben, Nomen und Adjektive).
+(rund 900 Verben, Nomen und Adjektive). Für die Verbaufgaben stellt die Lehrkraft ein, was die
+Klasse kennt: sechs Zeiten, Aktiv und Passiv, Indikativ und Konjunktiv. Voreingestellt ist das
+Präsens Indikativ Aktiv.
 
 ### Formenbildung
 

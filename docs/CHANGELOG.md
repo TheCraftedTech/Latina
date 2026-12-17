@@ -7,6 +7,8 @@
 - Neue Regeln: griechische Deklinationen, unveränderliche Namen, alle Zusammensetzungen von
   *ire*, *ferre*, *esse* und *fieri*, weitere Adjektivklassen
 - Vermutung nach Endungsmustern für unbekannte Wörter; Stammformen mit Komma im Suchfeld
+- Verbaufgaben mit Plusquamperfekt, Futur I und II, Passiv und Konjunktiv; neue Fragearten
+  „Bestimme die Form“, „Indikativ oder Konjunktiv?“, „Aktiv oder Passiv?“
 
 ## 1.1.0 – 17.12.2026
 

@@ -250,3 +250,33 @@ test('die einfache Übungs-Konjugation stimmt mit der Formen-Maschine überein',
   }
   assert.ok(compared > 200, `nur ${compared} Formen verglichen`);
 });
+
+test('Übungsformen: neue Zeiten, Passiv und Konjunktiv samt Übersetzung', () => {
+  const amare = data.verbs.find((v) => v.id === 'amare');
+  const form = (tense, options, i = 0) => conjugate(amare, data.paradigms, tense, options)[i].text;
+  assert.equal(form('futur1'), 'amabo');
+  assert.equal(form('plusquamperfekt'), 'amaveram');
+  assert.equal(form('praesens', { voice: 'pass' }), 'amor');
+  assert.equal(form('perfekt', { voice: 'pass' }), 'amatus sum');
+  assert.equal(form('praesens', { mood: 'sub' }), 'amem');
+  assert.equal(form('plusquamperfekt', { mood: 'sub', voice: 'pass' }, 3), 'amati essemus');
+  assert.equal(germanForm(amare, 'futur1', 1), 'du wirst lieben');
+  assert.equal(germanForm(amare, 'praesens', 0, 'pass'), 'ich werde geliebt');
+  assert.equal(germanForm(amare, 'perfekt', 0, 'pass'), 'ich bin geliebt worden');
+  assert.equal(germanForm(amare, 'plusquamperfekt', 2), 'er/sie/es hatte geliebt');
+
+  const esse = data.verbs.find((v) => v.id === 'esse');
+  assert.equal(conjugate(esse, data.paradigms, 'futur1')[5].text, 'erunt');
+  assert.equal(conjugate(esse, data.paradigms, 'praesens', { mood: 'sub' })[0].text, 'sim');
+  assert.equal(conjugate(esse, data.paradigms, 'praesens', { voice: 'pass' }), null);
+});
+
+test('jedes Verb mit Passiv hat ein Supinum und alle Passivformen', () => {
+  const verbs = [...data.verbs, ...data.verbsExtra].filter((v) => v.passive);
+  assert.ok(verbs.length > 100);
+  for (const verb of verbs) {
+    for (const tense of ['praesens', 'imperfekt', 'perfekt', 'plusquamperfekt', 'futur1', 'futur2']) {
+      assert.equal(conjugate(verb, data.paradigms, tense, { voice: 'pass' })?.length, 6, `${verb.id} ${tense}`);
+    }
+  }
+});

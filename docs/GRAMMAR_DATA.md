@@ -20,6 +20,9 @@ Regeln in `js/grammar/`.
 `verbs/verbs-extra.json`, `nouns/nouns-extra.json` und `adjectives/adjectives-extra.json`
 (Wortschatz „groß“) werden erzeugt, siehe unten.
 
+Verben in `verbs.json` haben zusätzlich `sup` (Supinum) und, wenn das Passiv geübt werden darf,
+`"passive": true`. Futur, Plusquamperfekt, Passiv und Konjunktiv bildet die Formen-Maschine.
+
 ### Regeln
 
 - Verb: Stamm + Bindevokal + (Zeitzeichen) + Endung. Konjugationen: `a`, `e`, `kons`, `i`,

@@ -2,7 +2,10 @@
   "tenses": [
     { "id": "praesens", "name": "Präsens", "short": "Präs." },
     { "id": "imperfekt", "name": "Imperfekt", "short": "Impf." },
-    { "id": "perfekt", "name": "Perfekt", "short": "Perf." }
+    { "id": "perfekt", "name": "Perfekt", "short": "Perf." },
+    { "id": "plusquamperfekt", "name": "Plusquamperfekt", "short": "Plqpf." },
+    { "id": "futur1", "name": "Futur I", "short": "Fut. I" },
+    { "id": "futur2", "name": "Futur II", "short": "Fut. II" }
   ],
   "persons": [
     { "id": "1sg", "name": "1. Person Singular", "short": "1. Sg.", "pronoun": "ich", "person": 1, "number": "sg" },

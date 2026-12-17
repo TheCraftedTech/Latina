@@ -2,7 +2,7 @@ import { h, clear, chipGroup } from '../ui/dom.js';
 import { shareActions } from '../ui/page.js';
 import { icon } from '../ui/icons.js';
 import { byId } from '../core/data.js';
-import { conjugate, germanForm } from '../grammar/verbs.js';
+import { conjugate, germanForm, BASIC_TENSES } from '../grammar/verbs.js';
 
 const SEGMENT_NAMES = { stem: 'Stamm', vowel: 'Vokal', sign: 'Zeitzeichen', ending: 'Endung' };
 
@@ -72,7 +72,7 @@ function anatomy(data) {
     h(
       'div',
       { class: 'anatomy-tense' },
-      group('tense', 'Zeit', data.paradigms.tenses.map((t) => ({ value: t.id, label: t.name })))
+      group('tense', 'Zeit', data.paradigms.tenses.filter((t) => BASIC_TENSES.includes(t.id)).map((t) => ({ value: t.id, label: t.name })))
     )
   );
 }

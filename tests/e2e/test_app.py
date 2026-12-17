@@ -183,6 +183,17 @@ class AppTest(unittest.TestCase):
         expect(area.locator("h2.word-title")).to_contain_text("fero")
         self.assertEqual(self.errors, [])
 
+    def test_verb_settings(self):
+        page = self.open("#/unterricht")
+        page.get_by_role("button", name="Konjugationen").click()
+        page.get_by_text("Weitere Einstellungen").click()
+        for name in ("Plusquamperfekt", "Passiv", "Konjunktiv"):
+            page.get_by_role("button", name=name, exact=True).click()
+        page.get_by_role("button", name="Multiple Choice").click()
+        page.get_by_role("button", name="Übung starten").click()
+        expect(page.locator(".question-prompt")).to_be_visible()
+        self.assertEqual(self.errors, [])
+
     def test_full_tables(self):
         page = self.open("#/woerter/fero")
         expect(page.locator("h1")).to_contain_text("fero ferre tuli latum")

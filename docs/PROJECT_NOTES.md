@@ -9,6 +9,9 @@ Stand: 17.12.2026
   Nicht jedes Thema bietet jede Art an; „Gemischt“ geht immer.
 - Unterrichtsmodus mit Fortschrittsleiste, Rückmeldung, Ergebnis, Wiederholen der Fehler,
   Vollbild, großer Schrift.
+- Verbaufgaben mit allen sechs Zeiten, Aktiv/Passiv und Indikativ/Konjunktiv (einstellbar).
+  Passiv nur bei Verben aus `tools/vocab/passive-verbs.txt`; Konjunktiv wird bestimmt und gebildet,
+  nicht übersetzt.
 - Wortschatz wählbar: Grundwortschatz (78 Wörter) oder groß (913 Verben, Nomen, Adjektive).
 - Grammatik: zwölf Themen, Merksprüche.
 - Wörter: ein Eingabefeld für irgendeine Form; vollständige Tabellen sofort darunter. Gesuchte
@@ -23,8 +26,8 @@ Stand: 17.12.2026
 
 ## Was noch fehlt
 
-- Übungen fragen nur Präsens, Imperfekt und Perfekt im Indikativ Aktiv ab. Futur, Passiv,
-  Konjunktiv, Partizipien und AcI kommen nicht vor, obwohl die Formen-Maschine sie bildet.
+- Partizipien und AcI kommen in den Übungen noch nicht vor.
+- Arbeitsblätter „Tabelle“ und Spiele fragen nur den Indikativ Aktiv ab (alle Zeiten).
 - Die Übungen nutzen für den großen Wortschatz nur Wörter, deren Formen die einfachen
   Übungsregeln exakt bilden: keine i-Stämme, Deponentien oder unregelmäßigen Wörter.
 - ille, iste, ipse, idem, qui und quis haben Tabellen, aber keine Übungen.
@@ -46,7 +49,7 @@ Stand: 17.12.2026
   mit -oides, *unusquisque*). Mehrteilige Wörter fehlen ebenfalls.
 - Fünf seltene Formen lässt die Formen-Maschine weg (Infinitiv Futur von aio, decet, libet,
   licet; Infinitiv Perfekt von odi).
-- Ein per „Eigenes Wort beugen“ eingegebenes Wort wird nach den Regeln gebeugt. Ausnahmen, die
+- Ein per „Stammformen selbst eingeben“ eingegebenes Wort wird nach den Regeln gebeugt. Ausnahmen, die
   man den Stammformen nicht ansieht, kennt die App nur für die Wörter ihrer Ausnahmelisten.
 
 ## Entscheidungen
@@ -69,6 +72,6 @@ Stand: 17.12.2026
 
 1. Deutsche Bedeutungen, Verbformen und Merksprüche von einer Lehrkraft gegenlesen lassen.
 2. Lektionspakete der Lehrkraft, als Link an die Klasse weitergeben (ohne Server, in der Adresse).
-3. Futur, Passiv und Konjunktiv als Übungsthemen; später Partizipien und AcI.
+3. Übungen zu Partizipien und AcI.
 4. Vokabelkärtchen zum Ausdrucken.
 5. Auf echter Tafel und echtem iPad ausprobieren (bisher nur automatisiert in Edge getestet).

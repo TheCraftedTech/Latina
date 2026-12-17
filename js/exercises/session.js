@@ -128,7 +128,9 @@ export function buildSession({ topic: topicId, type: wanted, count }, data, sett
   const { topic, type } = resolveSelection(topicId, wanted);
   const tenses = settings.tenses?.length ? settings.tenses : ['praesens'];
   const declensions = settings.declensions?.length ? settings.declensions : ['a', 'o', 'kons'];
-  const ctx = { data: practiceData(data, settings), settings: { ...settings, tenses, declensions }, rng };
+  const voices = settings.voices?.length ? settings.voices : ['act'];
+  const moods = settings.moods?.length ? settings.moods : ['ind'];
+  const ctx = { data: practiceData(data, settings), settings: { ...settings, tenses, voices, moods, declensions }, rng };
 
   const plan = type === MIXED.id ? mixedPlan(topic.types, count, rng) : Array(count).fill(type);
   const seen = new Set();

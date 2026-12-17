@@ -7,6 +7,8 @@ export const DEFAULT_SETTINGS = {
   autoAdvance: false,
   largeText: false,
   tenses: ['praesens'],
+  voices: ['act'],
+  moods: ['ind'],
   declensions: ['a', 'o', 'kons'],
   // 'basis' = geprüfter Grundwortschatz, 'gross' = dazu die Wörter aus dem großen Wörterbuch.
   wordset: 'basis'

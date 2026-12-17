@@ -95,6 +95,8 @@ function verbCandidates() {
     // „dic“, „duc“: abweichende Imperative stehen ausdrücklich in den Daten.
     const given = full.forms['imp1.act'].map(text);
     if (!same(imperative(verb, paradigms), given)) verb.imperative = given;
+    const supine = word.pp[3];
+    if (supine?.endsWith('um')) verb.sup = supine;
     result.push({ verb, head, meaning: word.de });
     taken.add(inf);
   }
@@ -120,10 +122,12 @@ async function verbs() {
     german.set(head, { inf, praesens: list(present), praeteritum: list(past), partizip, aux });
   }
   const meanings = new Set(curated.verbs.map((v) => v.de.inf));
+  const passive = new Set((await readFile(new URL('tools/vocab/passive-verbs.txt', root), 'utf8')).split('\n'));
   return verbCandidates().flatMap(({ verb }) => {
     const de = german.get(verb.id);
     if (!de || meanings.has(de.inf)) return [];
     meanings.add(de.inf);
+    if (verb.sup && passive.has(verb.id)) verb.passive = true;
     return [{ ...verb, de }];
   });
 }

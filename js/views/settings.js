@@ -2,18 +2,25 @@
 import { h, chipGroup } from '../ui/dom.js';
 import { DECLENSION_OPTIONS } from '../exercises/generators/nominal.js';
 
+const VOICES = [{ value: 'act', label: 'Aktiv' }, { value: 'pass', label: 'Passiv' }];
+const MOODS = [{ value: 'ind', label: 'Indikativ' }, { value: 'sub', label: 'Konjunktiv' }];
+
+/** Zeiten, dazu Aktiv/Passiv und Modus der Verbaufgaben. */
 export function tenseSetting(data, store) {
+  const chips = (label, key, options) =>
+    chipGroup({
+      label,
+      multiple: true,
+      options,
+      selected: store.settings[key],
+      onChange: (values) => store.updateSettings({ [key]: values })
+    });
   return h(
     'fieldset',
     { class: 'step' },
     h('legend', {}, 'Zeitformen'),
-    chipGroup({
-      label: 'Zeitformen',
-      multiple: true,
-      options: data.paradigms.tenses.map((t) => ({ value: t.id, label: t.name })),
-      selected: store.settings.tenses,
-      onChange: (tenses) => store.updateSettings({ tenses })
-    })
+    chips('Zeitformen', 'tenses', data.paradigms.tenses.map((t) => ({ value: t.id, label: t.name }))),
+    h('div', { class: 'verb-options' }, chips('Aktiv oder Passiv', 'voices', VOICES), chips('Modus', 'moods', MOODS))
   );
 }
 

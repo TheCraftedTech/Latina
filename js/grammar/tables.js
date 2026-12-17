@@ -2,11 +2,12 @@
 // { title, corner, columns: [..], rows: [{ label, cells: [{ text, segments? }] }] }
 
 import { byId } from '../core/data.js';
-import { conjugate, infinitive, principalParts, TENSE_IDS } from './verbs.js';
+import { conjugate, infinitive, principalParts, BASIC_TENSES } from './verbs.js';
 import { decline, declineAdjective, CASE_IDS } from './nouns.js';
 
 const cell = (text) => ({ text });
 
+const basicTenses = (data) => data.paradigms.tenses.filter((t) => BASIC_TENSES.includes(t.id));
 const tenseName = (data, id) => data.paradigms.tenses.find((t) => t.id === id).name;
 const caseRows = (data) => data.declensions.cases;
 
@@ -16,7 +17,7 @@ function need(list, id, what) {
   return entry;
 }
 
-export function verbTable(data, id, tenses = TENSE_IDS) {
+export function verbTable(data, id, tenses = BASIC_TENSES) {
   const verb = need(data.verbs, id, 'Verb');
   const columns = tenses.map((t) => conjugate(verb, data.paradigms, t));
   return {
@@ -89,10 +90,10 @@ export function endingsTable(data) {
   return {
     title: 'Personalendungen im Aktiv',
     corner: 'Person',
-    columns: data.paradigms.tenses.map((t) => t.name),
+    columns: basicTenses(data).map((t) => t.name),
     rows: data.paradigms.persons.map((person, i) => ({
       label: person.short,
-      cells: data.paradigms.tenses.map((t) => {
+      cells: basicTenses(data).map((t) => {
         // Im Präsens von esse/posse steht in der 1. Person -m statt -o.
         const ending = data.paradigms.endings[t.id][i];
         return { text: `-${ending}`, segments: [{ text: `-${ending}`, kind: 'ending' }] };
@@ -139,7 +140,7 @@ export function rolesTable(data) {
 export function buildTables(data, source) {
   switch (source.kind) {
     case 'verb':
-      return [verbTable(data, source.id, source.tense ? [source.tense] : TENSE_IDS)];
+      return [verbTable(data, source.id, source.tense ? [source.tense] : BASIC_TENSES)];
     case 'conjugations':
       return [conjugationTable(data, source.ids, source.tense)];
     case 'noun':

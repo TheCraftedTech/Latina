@@ -1,7 +1,12 @@
 // Konjugation. Regelmäßige Formen entstehen aus Stamm + Vokal + Zeitzeichen + Endung,
 // unregelmäßige stehen ausdrücklich in den Daten.
 
-export const TENSE_IDS = ['praesens', 'imperfekt', 'perfekt'];
+import { conjugateVerb } from './morph/verb.js';
+
+// Die drei Zeiten des Anfangsunterrichts; aus ihnen bestehen auch die festen Grammatiktabellen.
+export const BASIC_TENSES = ['praesens', 'imperfekt', 'perfekt'];
+export const TENSE_IDS = [...BASIC_TENSES, 'plusquamperfekt', 'futur1', 'futur2'];
+export const SUBJUNCTIVE_TENSES = ['praesens', 'imperfekt', 'perfekt', 'plusquamperfekt'];
 
 const IRREGULAR_ENDINGS = ['m', 's', 't', 'mus', 'tis', 'nt'];
 const AUXILIARY = {
@@ -17,9 +22,31 @@ function makeForm(parts) {
   return { text: segments.map((s) => s.text).join(''), segments };
 }
 
-/** Liefert die sechs Formen (1. Sg. bis 3. Pl.) eines Verbs in einer Zeit. */
-export function conjugate(verb, paradigms, tense = 'praesens') {
+const SEGMENT_KINDS = ['stem', 'vowel', 'sign', 'ending'];
+const machine = new WeakMap();
+
+/** Alle Formen aus der Formen-Maschine (für Futur, Plusquamperfekt, Passiv und Konjunktiv). */
+function allForms(verb, paradigms) {
+  let result = machine.get(verb);
+  if (!result) {
+    const first = (tense) => conjugate(verb, paradigms, tense)[0].text;
+    result = conjugateVerb({ p1: first('praesens'), inf: infinitive(verb, paradigms), perf: first('perfekt'), sup: verb.sup ?? '' });
+    machine.set(verb, result);
+  }
+  return result.forms;
+}
+
+/**
+ * Liefert die sechs Formen (1. Sg. bis 3. Pl.) eines Verbs in einer Zeit; null, wenn es sie
+ * nicht gibt (z. B. Passiv bei esse). mood: ind | sub, voice: act | pass.
+ */
+export function conjugate(verb, paradigms, tense = 'praesens', { mood = 'ind', voice = 'act' } = {}) {
   if (!TENSE_IDS.includes(tense)) throw new Error(`Unbekannte Zeit: ${tense}`);
+  if (mood !== 'ind' || voice !== 'act' || !BASIC_TENSES.includes(tense)) {
+    const cells = allForms(verb, paradigms)[`${mood}.${voice}.${tense}`];
+    if (!cells || cells.some((cell) => !cell)) return null;
+    return cells.map((cell) => makeForm(cell.map((text, i) => [text, SEGMENT_KINDS[i]])));
+  }
   const endings = paradigms.endings[tense];
 
   if (tense === 'perfekt') {
@@ -70,23 +97,54 @@ export function principalParts(verb, paradigms) {
   ].join(', ');
 }
 
-export function germanForm(verb, tense, index) {
+const WERDEN = ['werde', 'wirst', 'wird', 'werden', 'werdet', 'werden'];
+const WURDEN = ['wurde', 'wurdest', 'wurde', 'wurden', 'wurdet', 'wurden'];
+const PAST_AUXILIARY = {
+  haben: ['hatte', 'hattest', 'hatte', 'hatten', 'hattet', 'hatten'],
+  sein: ['war', 'warst', 'war', 'waren', 'wart', 'waren']
+};
+const REFLEXIVE = ['mich', 'dich', 'sich', 'uns', 'euch', 'sich'];
+
+/** Deutsche Übersetzung einer Indikativform. Für den Konjunktiv gibt es keine eindeutige. */
+export function germanForm(verb, tense, index, voice = 'act') {
+  const de = verb.de;
   const pronoun = PRONOUNS[index];
-  if (tense === 'praesens') return `${pronoun} ${verb.de.praesens[index]}`;
-  if (tense === 'imperfekt') return `${pronoun} ${verb.de.praeteritum[index]}`;
-  return `${pronoun} ${AUXILIARY[verb.de.aux][index]} ${verb.de.partizip}`;
+  const say = (...words) => [pronoun, ...words].join(' ');
+  if (voice === 'pass') {
+    const participle = de.partizip;
+    if (tense === 'praesens') return say(WERDEN[index], participle);
+    if (tense === 'imperfekt') return say(WURDEN[index], participle);
+    if (tense === 'perfekt') return say(AUXILIARY.sein[index], participle, 'worden');
+    if (tense === 'plusquamperfekt') return say(PAST_AUXILIARY.sein[index], participle, 'worden');
+    if (tense === 'futur1') return say(WERDEN[index], participle, 'werden');
+    return say(WERDEN[index], participle, 'worden sein');
+  }
+  if (tense === 'praesens') return say(de.praesens[index]);
+  if (tense === 'imperfekt') return say(de.praeteritum[index]);
+  if (tense === 'perfekt') return say(AUXILIARY[de.aux][index], de.partizip);
+  if (tense === 'plusquamperfekt') return say(PAST_AUXILIARY[de.aux][index], de.partizip);
+  // „sich freuen“: das Rückwärtsfürwort gehört zur Person.
+  const infinitiveDe = de.inf.replace(/^sich /, '');
+  const reflexive = de.inf.startsWith('sich ') ? [REFLEXIVE[index]] : [];
+  if (tense === 'futur1') return say(WERDEN[index], ...reflexive, infinitiveDe);
+  return say(WERDEN[index], ...reflexive, de.partizip, de.aux);
 }
 
 /**
  * Alle Bestimmungen, die zu einer Form passen. Ohne Längenzeichen sind manche
- * Formen mehrdeutig (venit: Präsens oder Perfekt), darum immer eine Liste.
+ * Formen mehrdeutig (venit: Präsens oder Perfekt; legam: Futur oder Konjunktiv),
+ * darum immer eine Liste.
  */
 export function analyzeVerbForm(text, verb, paradigms) {
   const results = [];
-  for (const tense of TENSE_IDS) {
-    conjugate(verb, paradigms, tense).forEach((form, personIndex) => {
-      if (form.text === text) results.push({ tense, personIndex });
-    });
+  for (const mood of ['ind', 'sub']) {
+    for (const voice of verb.passive ? ['act', 'pass'] : ['act']) {
+      for (const tense of mood === 'sub' ? SUBJUNCTIVE_TENSES : TENSE_IDS) {
+        conjugate(verb, paradigms, tense, { mood, voice })?.forEach((form, personIndex) => {
+          if (form.text === text) results.push({ tense, personIndex, mood, voice });
+        });
+      }
+    }
   }
   return results;
 }

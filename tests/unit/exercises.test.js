@@ -12,7 +12,11 @@ const SETTINGS = [
   { tenses: ['praesens'], declensions: ['a', 'o', 'kons'] },
   { tenses: ['praesens', 'imperfekt', 'perfekt'], declensions: ['a', 'o', 'kons', 'u', 'e'] },
   { tenses: ['perfekt'], declensions: ['a'] },
-  { tenses: ['imperfekt'], declensions: ['e'] }
+  { tenses: ['imperfekt'], declensions: ['e'] },
+  { tenses: ['futur1', 'plusquamperfekt', 'futur2'], declensions: ['a'] },
+  { tenses: ['praesens', 'imperfekt'], declensions: ['o'], voices: ['pass'], moods: ['ind'] },
+  { tenses: ['praesens', 'imperfekt', 'perfekt', 'plusquamperfekt'], declensions: ['a'], voices: ['act', 'pass'], moods: ['sub'] },
+  { tenses: ['praesens', 'imperfekt', 'perfekt', 'plusquamperfekt', 'futur1', 'futur2'], declensions: ['kons'], voices: ['act', 'pass'], moods: ['ind', 'sub'], wordset: 'gross' }
 ];
 
 function check(q, where) {
