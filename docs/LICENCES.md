@@ -54,5 +54,14 @@ Playwright (Apache 2.0) und pypdf (BSD) in der lokalen `.venv`; nicht Teil der W
 
 ## Lizenz des Projekts
 
-Noch nicht festgelegt. Ohne Lizenzdatei bleiben alle Rechte am eigenen Code vorbehalten;
-die oben genannten abgeleiteten Dateien stehen unabhängig davon unter CC BY-SA 4.0.
+Festgelegt am 17.12.2026:
+
+| Teil | Lizenz | Warum |
+| --- | --- | --- |
+| Programmcode (`js/`, `css/`, `tools/`, `tests/`, HTML, Service Worker) und diese Dokumentation | MIT, [LICENSE](../LICENSE) | selbst geschrieben; darf frei weiterverwendet werden |
+| Inhalte (`data/`, `tools/vocab/`, `tests/unit/fixtures/`, `assets/pdf/`) | CC BY-SA 4.0, [data/LICENSE.md](../data/LICENSE.md) | Die aus Wiktionary und Dickinson abgeleiteten Daten verlangen Weitergabe unter gleichen Bedingungen; die eigenen Sätze und Texte stehen der Einfachheit halber darunter mit |
+| Schrift, GitHub-Zeichen | SIL OFL 1.1, MIT | wie oben angegeben |
+| Name und Logo „TheCraftedTech“, Fußzeilen-Abzeichen | alle Rechte vorbehalten | eigene Marke |
+
+Dickinson nennt keine Versionsnummer seiner CC-BY-SA-Lizenz (geprüft am 17.12.2026 auf
+<https://dcc.dickinson.edu/terms-use>).

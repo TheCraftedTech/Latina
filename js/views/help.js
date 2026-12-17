@@ -86,6 +86,7 @@ export function render(ctx, { args } = {}) {
         'Deutsche Bedeutungen im großen Verzeichnis: deutsches Wiktionary (CC BY-SA 4.0); nicht jedes Wort hat eine'
       ]),
       h('p', {}, 'Geprüft: Für jedes Wort im großen Verzeichnis wurden die gebildeten Formen mit den Tabellen des Wiktionary verglichen (zusammen über 1,2 Millionen). Das Wiktionary ist ein Gemeinschaftswerk und kann selbst Fehler enthalten. Die deutschen Bedeutungen sollte eine Lehrkraft gegenlesen.'),
+      h('p', {}, 'Lizenzen: Der Programmcode steht unter der MIT-Lizenz, die Wortdaten, Sätze und Erklärtexte unter CC BY-SA 4.0. Name und Logo von TheCraftedTech sind davon ausgenommen.'),
       h('p', {},
         h('a', { href: 'https://dcc.dickinson.edu/latin-core-list1', rel: 'noopener', target: '_blank' }, 'Zur Wortliste'),
         ' · ',
@@ -96,7 +97,7 @@ export function render(ctx, { args } = {}) {
     ),
     section(
       'Datenschutz',
-      h('p', {}, 'Latina hat keine Konten, keine Cookies und keine Statistik-Dienste. Ergebnisse und Einstellungen liegen nur im Speicher dieses Browsers und lassen sich unter „Fortschritt“ löschen. Der Webserver, der die Seite ausliefert (z. B. GitHub Pages), protokolliert wie jeder Webserver die Abrufe.')
+      h('p', {}, 'Keine Konten, keine Cookies, keine Statistik-Dienste. Ergebnisse, Einstellungen und Namen liegen nur im Speicher dieses Browsers. ', h('a', { href: '#/datenschutz' }, 'Zur Datenschutzerklärung'))
     )
   );
   // #/hilfe/offline springt zum Schalter.

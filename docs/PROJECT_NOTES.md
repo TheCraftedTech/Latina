@@ -65,9 +65,10 @@ Stand: 17.12.2026
   nicht gebeugten Wörtern außerhalb der festen Listen, bei 64 Wörtern des großen Verzeichnisses
   und bei den zwei Doppeleinträgen „deus/dea“ und „dominus/domina“. Vermutungen und selbst eingegebene
   Stammformen haben nur Längen, wenn man sie mit eintippt.
-- Kein Impressum und keine eigene Datenschutzseite. Für eine öffentlich angebotene Seite in
-  Deutschland sollte das der Betreiber prüfen und selbst ergänzen.
-- Keine Projektlizenz festgelegt.
+- Kein Impressum (Entscheidung am 17.12.2026). Das Hosting bei GitHub Pages befreit nicht von der
+  Pflicht; ob sie gilt, hängt vom Angebot selbst ab (§ 5 DDG, § 18 MStV).
+- Die Datenschutzseite nennt als Kontakt nur das GitHub-Profil. Die DSGVO verlangt Name und
+  Kontaktdaten der verantwortlichen Person.
 
 ## Bekannte Einschränkungen
 

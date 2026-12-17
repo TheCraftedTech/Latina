@@ -1,5 +1,14 @@
 # Änderungen
 
+## 1.8.0 – 17.12.2026
+
+- Datenschutzseite, verlinkt in der Fußzeile und unter „Hilfe“
+- Lizenz festgelegt: MIT für den Code, CC BY-SA 4.0 für Daten und Texte
+- README für die GitHub-Seite neu aufgebaut, neue Screenshots
+- Korrigiert: „Fortschritt löschen“ löschte auch die gespeicherten Lektionen
+- Korrigiert: Auf der Seite „Lernspiele“ standen Aufzählungspunkte neben den Karten statt eines
+  Kartenrasters
+
 ## 1.7.0 – 17.12.2026
 
 - Unregelmäßige Wörter: „Formen verdecken“ für die Tafel und als Lückenblatt zum Drucken

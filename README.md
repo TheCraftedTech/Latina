@@ -1,102 +1,87 @@
-# Latina
+<p align="center">
+  <img src="assets/icons/icon.svg" alt="" width="96" height="96">
+</p>
 
-Latein-Grammatik für den Unterricht (ab Klasse 6): nachschlagen, gemeinsam an der Tafel üben,
-Vokabeln lernen, spielen und Arbeitsblätter drucken. Reine Website ohne Konto, Server oder
-Datenbank. Auf Wunsch wird sie auf dem Gerät gespeichert und läuft dann ohne Internet.
+<h1 align="center">Latina</h1>
 
-![Übung an der Tafel](assets/screenshots/tafel.png)
+<p align="center">
+  <strong>Latein-Grammatik gemeinsam üben, ab Klasse 6.</strong><br>
+  An der Tafel, am Laptop oder auf dem Tablet. Ohne Konto, ohne Werbung, auch ohne Internet.
+</p>
 
-## Was drin ist
+<p align="center">
+  <a href="https://thecraftedtech.github.io/Latina/"><strong>→ Latina im Browser öffnen</strong></a>
+</p>
 
-| Bereich | Inhalt |
+![Startseite mit der zerlegten Verbform amabamus](assets/screenshots/start.png)
+
+## Was Latina kann
+
+| | |
 | --- | --- |
-| **Unterricht** | Thema wählen, „Übung starten“. Nummerierte Fortschrittsleiste, sofortige Rückmeldung mit Erklärung, Ergebnisübersicht. |
-| **Übungen** | Multiple Choice, Zuordnen, Verbinden, Lückentext, Tabelle vervollständigen, Fehler finden, Tabelle zusammensetzen. |
-| **Grammatik** | Sechzehn Themen mit Tabellen, darunter eine Seite mit Merksprüchen und Eselsbrücken. |
-| **Unregelmäßige Wörter** | *esse, posse, īre, ferre, velle, nōlle, ille, hic, vīs* und viele mehr: alle Formen fest ausgeschrieben, nebeneinander im Überblick, mit Stammformen zum Lernen, druckbar. „Formen verdecken“ macht daraus eine Tafelabfrage (antippen deckt auf) oder ein Lückenblatt; „Dazu üben“ fragt genau dieses Wort ab. |
-| **Wörter** | Irgendeine Form eines lateinischen Wortes eintippen („tulerunt“, „corporibus“) und sofort alle Tabellen sehen. Über 41 000 Wörter; unbekannte werden nach den Regeln gebeugt und als Vermutung gekennzeichnet. |
-| **Stammformen selbst eingeben** | Stammformen aus dem Lehrbuch eintippen, alle Tabellen bekommen. |
-| **Vokabeltrainer** | Karteikasten mit fünf Fächern; häufigste Wörter, eine Wortart oder eine eigene Lektionsliste. |
-| **Lektionen** | Vokabeln einer Lektion zusammenstellen und als Link an die Klasse geben; damit üben, spielen, Arbeitsblätter erstellen. |
-| **Lernspiele** | Für die Tafel: Quizwand, Satz-Detektiv, Sortierkisten, Tauziehen, Paare finden, Formenwürfel und „Wer ist dran?“ (Namen auslosen). Tauziehen und Paare finden auch mit den Vokabeln einer Lektion. |
-| **Arbeitsblätter** | Übungsblätter, Tabellen und Übersichten drucken oder als PDF speichern, auf Wunsch mit Lösungsblatt. |
-| **Fortschritt** | Bleibt im Speicher des Browsers und lässt sich löschen. |
+| **Unterricht** | Thema wählen, „Übung starten“, gemeinsam lösen. Sofortige Rückmeldung mit Erklärung. |
+| **Übungen** | Sieben Arten: Multiple Choice, Zuordnen, Verbinden, Lückentext, Tabelle vervollständigen, Fehler finden, Tabelle zusammensetzen. |
+| **Grammatik** | Sechzehn Themen mit Tabellen, Merksprüchen und Eselsbrücken. |
+| **Unregelmäßige Wörter** | *esse, posse, ire, ferre, velle, nolle, ille, hic, vis* und viele mehr mit allen Formen. |
+| **Wörter** | Eine beliebige Form eintippen („tulerunt“, „corporibus“) und alle Tabellen sehen. Über 41 000 Wörter. |
+| **Vokabeltrainer und Lektionen** | Karteikasten mit fünf Fächern; eigene Wortlisten als Link an die Klasse. |
+| **Lernspiele** | Quizwand, Satz-Detektiv, Sortierkisten, Tauziehen, Paare finden, Formenwürfel, „Wer ist dran?“ |
+| **Drucken** | Arbeitsblätter mit Lösungen, Vokabelkärtchen, Vokabeltests für zwei Gruppen. |
 
-Dazu kommen Übungen zu den **unregelmäßigen Formen** (alle Wörter der Seite oben) und zu den **Stammformen**.
-Außerdem gibt es eigene Übungen zu **Participium coniunctum und Ablativus absolutus** (16 feste Sätze mit
-Erklärseite), zu den **Fragewörtern** (quis, quid, ubi, cur …), zu **ire, ferre, velle, nolle, malle**, zu den **i-Stämmen** (civis, urbs, mare; unter Deklinationen zuschalten), zu **Deponentien** (aktiv oder
-passiv übersetzen?), zu **Partizipien** (PPA, PPP, PFA: erkennen, übersetzen, KNG,
-Tabellen) und zum **AcI** (26 feste Sätze: Satzteile bestimmen, ergänzen, übersetzen,
-Zeitverhältnis). Außerdem **Relativsätze** (21 feste Sätze: Form wählen, Kasus und Bezugswort
-bestimmen) und **ille, iste, ipse, idem**. Dieser spätere Stoff gehört nicht zu „Alles gemischt“.
+Geübt werden Deklinationen und Konjugationen, außerdem AcI, Participium coniunctum, Ablativus
+absolutus, Relativsätze, Fragewörter, Deponentien, Partizipien, unregelmäßige Formen und
+Stammformen.
 
-Übungen und Spiele laufen wahlweise mit dem Grundwortschatz oder mit dem großen Wortschatz
-(rund 970 Verben, Nomen und Adjektive). Für die Verbaufgaben stellt die Lehrkraft ein, was die
-Klasse kennt: sechs Zeiten, Aktiv und Passiv, Indikativ und Konjunktiv. Voreingestellt ist das
-Präsens Indikativ Aktiv.
+## Einblicke
 
-### Längenzeichen
+| | |
+| :---: | :---: |
+| ![Eine Übung an der Tafel](assets/screenshots/tafel.png)<br>Üben an der Tafel | ![Nachschlagen der Form tulerunt](assets/screenshots/woerter.png)<br>Jede Form nachschlagen |
+| ![Die Formen von ille](assets/screenshots/unregelmaessig.png)<br>Unregelmäßige Wörter | ![Übersicht der Lernspiele](assets/screenshots/spiele.png)<br>Spiele für die Klasse |
 
-Unter **Unterricht → Weitere Einstellungen** lässt sich „Längenzeichen (ā, ē, ī) anzeigen“
-einschalten; voreingestellt ist es aus. Die Seite lädt dann einmal neu und zeigt Wörter, Formentabellen,
-Aufgaben, Spiele und Arbeitsblätter mit Längen. Gesucht und getippt werden darf weiter ohne.
-Ohne Längen bleiben Übungssätze, Wörter, die nicht gebeugt werden (außer in den festen Listen),
-64 Wörter des großen Verzeichnisses, deren Längen sich nicht bestätigen ließen, und eigene
-Stammformen, die ohne Zeichen eingetippt werden.
+## In drei Schritten zur ersten Stunde
 
-### Lektionen weitergeben
+1. **[Latina öffnen](https://thecraftedtech.github.io/Latina/)** und „Unterricht“ wählen.
+2. Unter **Weitere Einstellungen** festlegen, was die Klasse schon kennt (voreingestellt ist nur
+   das Präsens Indikativ Aktiv).
+3. Thema antippen und **Übung starten**.
 
-Unter **Wörter → Lektionen** tippt die Lehrkraft je Zeile ein Wort ein (`porta`, oder mit der
-Bedeutung aus dem Buch: `porta = die Tür`). Der Link der fertigen Lektion enthält die ganze Liste:
-Wer ihn öffnet, kann die Wörter im Vokabeltrainer üben oder „In Übungen verwenden“ wählen. Dann
-fragt das Thema **Vokabeln** (Unterricht, Übungen, Tauziehen, Paare finden, Arbeitsblätter) genau
-diese Wörter mit euren Bedeutungen ab. Es wird nichts hochgeladen.
+Es gibt nichts zu installieren und niemanden anzumelden.
 
-### Vokabelkärtchen
+### Gut zu wissen
 
-Aus einer Lektion („Kärtchen“) oder aus dem Vokabeltrainer („Kärtchen drucken“): 8 oder 16 je
-A4-Blatt, beidseitig (an der langen Kante wenden) oder als Streifen zum Falten.
+- **Ohne Internet:** Latina speichert sich beim ersten Besuch auf dem Gerät. Unter
+  **Hilfe → Ohne Internet** lässt sich das abschalten; die gespeicherten Dateien werden dann
+  gelöscht.
+- **Längenzeichen (ā, ē, ī):** unter **Unterricht → Weitere Einstellungen** zuschaltbar. Ohne
+  Längen bleiben Übungssätze, einige unveränderliche Wörter, 64 Wörter des großen Verzeichnisses
+  und eigene Stammformen, die ohne Zeichen eingetippt werden.
+- **Grundwortschatz oder groß:** Übungen und Spiele laufen auf Wunsch mit rund 970 Verben, Nomen
+  und Adjektiven.
+- **Lektionen:** Unter **Wörter → Lektionen** je Zeile ein Wort eintragen (`porta` oder mit der
+  Bedeutung aus dem Buch `porta = die Tür`). Der Link enthält die ganze Liste, hochgeladen wird
+  nichts.
+- **Unregelmäßige Wörter:** unter **Grammatik**. „Formen verdecken“ macht daraus eine
+  Tafelabfrage oder ein Lückenblatt, „Dazu üben“ fragt genau dieses Wort ab.
 
-### Vokabeltest
+## Stand der Inhalte
 
-An derselben Stelle: ein Test zum Ausdrucken mit Namenszeile, Punkten und Note, Latein → Deutsch,
-Deutsch → Latein oder gemischt, für eine oder zwei Gruppen. Gruppe A und B bekommen dieselben
-Wörter in anderer Reihenfolge; Lösungsblätter sind auf Wunsch dabei.
+Die Wortformen wurden gegen das Wiktionary geprüft. **Von einer Lehrkraft gegengelesen sind die
+Inhalte noch nicht**, vor allem die deutschen Bedeutungen, die Beispielsätze und die
+Merksprüche. Fehler bitte als [Issue melden](https://github.com/TheCraftedTech/Latina/issues).
 
-### Unregelmäßige Wörter
+## Datenschutz
 
-Unter **Grammatik → Unregelmäßige Wörter**. Die Formen stehen ausgeschrieben in
-`data/grammar/irregular.json` (Pronomen in `data/pronouns/pronouns.json`), sie entstehen nicht erst
-beim Anzeigen. Verglichen wurden sie mit dem Wiktionary (Stand 17.12.2026); wo dieses abweicht oder
-nichts führt, gilt die Grammatik von Allen & Greenough. Einzelheiten:
-[docs/GRAMMAR_DATA.md](docs/GRAMMAR_DATA.md).
+Kein Konto, keine Cookies, kein Tracking. Ergebnisse, Einstellungen und Namen bleiben im Browser.
+Beim Aufruf speichert der Hoster GitHub Pages die IP-Adresse. Die vollständige Erklärung steht
+[auf der Website](https://thecraftedtech.github.io/Latina/#/datenschutz).
 
-### Formenbildung
+## Für Entwickler
 
-Für alle anderen Wörter sind nur die Stammformen gespeichert (z. B. `mitto, mittere, misi, missum`). Alle Formen bildet
-die App selbst nach den Regeln:
+Vanilla JavaScript, HTML und CSS. Kein Build-Schritt, keine Laufzeit-Pakete, keine fremden Server.
 
-- **Verben:** alle Konjugationen; Indikativ und Konjunktiv in allen Zeiten, Aktiv und Passiv,
-  Imperative, Infinitive, Partizipien, Gerundium, Gerundivum, Supinum. Deponentien,
-  Semideponentien, unpersönliche und unvollständige Verben, *sum, possum, eo, fero, volo, nolo,
-  malo, fio* samt Zusammensetzungen.
-- **Nomen:** alle fünf Deklinationen, i-Stämme, Neutra, Pluralwörter und Sonderfälle
-  (*vis, domus, deus, bos, nemo* …).
-- **Adjektive:** drei Formenklassen, Steigerung (auch unregelmäßig) und Adverbien; Zahlwörter.
-- **Pronomen:** ausgeschriebene Tabellen.
-
-Geprüft ist jedes Wort des großen Verzeichnisses gegen die Tabellen des Wiktionary, zusammen über
-1,2 Millionen Formen. 99,6 % der Wörter entstehen allein nach Regeln; bei den übrigen sind die
-abweichenden Formen als Ausnahme zum Wort gespeichert. Wörter, die sich auch so nicht fehlerfrei
-bilden lassen (rund 100), fehlen im Verzeichnis.
-
-### Offline
-
-Unter **Hilfe → Ohne Internet** (oder über die Anzeige „Online“ in der Fußzeile) lässt sich das
-Speichern auf dem Gerät ein- und ausschalten. Beim Ausschalten werden die gespeicherten Dateien
-gelöscht.
-
-## Lokal starten
+<details>
+<summary><strong>Lokal starten</strong></summary>
 
 Die Seite muss über einen Webserver laufen (Doppelklick auf `index.html` genügt nicht).
 
@@ -104,9 +89,12 @@ Die Seite muss über einen Webserver laufen (Doppelklick auf `index.html` genüg
 python tools/serve.py
 ```
 
-Dann <http://127.0.0.1:8000/> öffnen. Es gibt keinen Build-Schritt und keine Pakete.
+Dann <http://127.0.0.1:8000/> öffnen.
 
-## Veröffentlichen mit GitHub Pages
+</details>
+
+<details>
+<summary><strong>Mit GitHub Pages veröffentlichen</strong></summary>
 
 1. Änderungen nach GitHub übertragen (`git push`).
 2. Im Repository: **Settings → Pages → Build and deployment → Deploy from a branch**,
@@ -114,9 +102,14 @@ Dann <http://127.0.0.1:8000/> öffnen. Es gibt keinen Build-Schritt und keine Pa
 3. Die Seite erscheint unter `https://thecraftedtech.github.io/Latina/`.
 
 Diese Adresse steht in `index.html` (Vorschaubild, canonical) und in `404.html`. Bei einem anderen
-Namen oder einer eigenen Domain dort anpassen.
+Namen oder einer eigenen Domain dort anpassen, ebenso in dieser README. Die Datenschutzseite
+(`js/views/privacy.js`) nennt GitHub Pages und TheCraftedTech; wer die Website selbst betreibt,
+ersetzt diese Angaben durch die eigenen.
 
-## Nach jeder Änderung
+</details>
+
+<details>
+<summary><strong>Nach jeder Änderung und Tests</strong></summary>
 
 ```
 python tools/build_precache.py
@@ -124,8 +117,6 @@ python tools/build_precache.py
 
 Das aktualisiert die Liste der Offline-Dateien und die Versionsnummer im Service Worker. Ohne
 diesen Schritt sehen Besucher mit Offline-Speicher weiter den alten Stand. `--check` prüft nur.
-
-## Tests
 
 Grammatik- und Übungslogik (Node 20 oder neuer, keine Pakete nötig):
 
@@ -144,21 +135,10 @@ python -m venv .venv
 Unter macOS und Linux heißt der Pfad `.venv/bin/python`. Ohne Edge zusätzlich
 `.venv/bin/python -m playwright install chromium`.
 
-## Werkzeuge
+</details>
 
-| Befehl | Zweck |
-| --- | --- |
-| `tools/build_precache.py` | Offline-Liste und Version schreiben |
-| `tools/make_assets.py [icons] [screens] [pdfs]` | Icons, Vorschaubild, Screenshots, fertige PDFs neu erzeugen |
-| `tools/import_vocabulary.py <core.csv> <ordner>` | Wörterbuch neu bauen |
-| `tools/derive_practice_words.mjs` | Zusatzwörter für Übungen und Spiele ableiten |
-| `tools/extract_lexicon.py`, `tools/build_lexicon.mjs` | großes Formenverzeichnis neu bauen und prüfen |
-| `tools/verify_morphology.mjs <ordner>` | gebildete Formen mit der Quelle vergleichen |
-| `tools/check_meanings.mjs <datei>` | deutsche Bedeutungen mit dem deutschen Wiktionary vergleichen |
-
-Einzelheiten in [GRAMMAR_DATA](docs/GRAMMAR_DATA.md).
-
-## Aufbau
+<details>
+<summary><strong>Aufbau und Werkzeuge</strong></summary>
 
 ```
 index.html, service-worker.js, manifest.webmanifest
@@ -172,25 +152,55 @@ data/             Grammatik, Wortschatz, Sätze, Themen (JSON)
 tests/, tools/, docs/
 ```
 
-## Woher der Wortschatz kommt
+| Befehl | Zweck |
+| --- | --- |
+| `tools/build_precache.py` | Offline-Liste und Version schreiben |
+| `tools/make_assets.py [icons] [screens] [pdfs]` | Icons, Vorschaubild, Screenshots, fertige PDFs neu erzeugen |
+| `tools/import_vocabulary.py <core.csv> <ordner>` | Wörterbuch neu bauen |
+| `tools/derive_practice_words.mjs` | Zusatzwörter für Übungen und Spiele ableiten |
+| `tools/extract_lexicon.py`, `tools/build_lexicon.mjs` | großes Formenverzeichnis neu bauen und prüfen |
+| `tools/verify_morphology.mjs <ordner>` | gebildete Formen mit der Quelle vergleichen |
+| `tools/check_meanings.mjs <datei>` | deutsche Bedeutungen mit dem deutschen Wiktionary vergleichen |
 
-- **Auswahl der häufigsten Wörter:** Dickinson College Commentaries, *Latin Core Vocabulary*
-  (CC BY-SA).
-- **Zusätzlicher Schulwortschatz:** eigene Auswahl für dieses Projekt.
-- **Stammformen:** englisches Wiktionary (CC BY-SA 4.0) über kaikki.org.
-- **Großes Formenverzeichnis** (`data/lexicon/`): englisches Wiktionary, deutsche Bedeutungen aus
-  dem deutschen Wiktionary (beide CC BY-SA 4.0).
-- **Deutsche Bedeutungen im Grundwortschatz:** für dieses Projekt formuliert. Sie sind noch **nicht von einer
-  Lehrkraft geprüft**; eine maschinelle Gegenprobe mit dem deutschen Wiktionary bestätigte 1167
-  von 1580 Einträgen, 64 wichen im Wortlaut ab, 349 führt es nicht.
+</details>
 
-Vollständig in [Quellen und Lizenzen](docs/LICENCES.md).
+<details>
+<summary><strong>Wie die Formen entstehen</strong></summary>
 
-## Dokumentation
+Die unregelmäßigen Wörter stehen ausgeschrieben in `data/grammar/irregular.json` und
+`data/pronouns/pronouns.json`. Von allen anderen Wörtern sind nur die Stammformen gespeichert
+(z. B. `mitto, mittere, misi, missum`); alle Formen bildet die App nach den Regeln:
 
-- [Projektnotizen](docs/PROJECT_NOTES.md): Stand, Entscheidungen, offene Punkte
-- [Grammatikdaten](docs/GRAMMAR_DATA.md)
-- [Änderungen](docs/CHANGELOG.md)
-- [Quellen und Lizenzen](docs/LICENCES.md)
+- **Verben:** alle Konjugationen; Indikativ und Konjunktiv in allen Zeiten, Aktiv und Passiv,
+  Imperative, Infinitive, Partizipien, Gerundium, Gerundivum, Supinum; dazu Deponentien,
+  Semideponentien, unpersönliche und unregelmäßige Verben samt Zusammensetzungen.
+- **Nomen:** alle fünf Deklinationen, i-Stämme, Neutra, Pluralwörter und Sonderfälle.
+- **Adjektive:** drei Formenklassen, Steigerung und Adverbien; Zahlwörter.
+- **Pronomen:** ausgeschriebene Tabellen.
+
+Jedes Wort des großen Verzeichnisses ist gegen die Tabellen des Wiktionary geprüft, zusammen über
+1,2 Millionen Formen. 99,6 % der Wörter entstehen allein nach Regeln; bei den übrigen sind die
+abweichenden Formen als Ausnahme gespeichert. Rund 100 Wörter, die sich auch so nicht fehlerfrei
+bilden lassen, fehlen.
+
+</details>
+
+Mehr in den [Projektnotizen](docs/PROJECT_NOTES.md), den [Grammatikdaten](docs/GRAMMAR_DATA.md)
+und den [Änderungen](docs/CHANGELOG.md).
+
+## Lizenz
+
+| Was | Lizenz |
+| --- | --- |
+| Programmcode | [MIT](LICENSE) |
+| Wortdaten, Sätze, Erklärtexte, fertige PDFs | [CC BY-SA 4.0](data/LICENSE.md) |
+| Schrift Plus Jakarta Sans | [SIL OFL 1.1](assets/brand/OFL-PlusJakartaSans.txt) |
+| Name und Logo „TheCraftedTech“ | nicht freigegeben |
+
+Der Wortschatz stützt sich auf die *Latin Core Vocabulary* der Dickinson College Commentaries
+(CC BY-SA) sowie das englische und deutsche Wiktionary (CC BY-SA 4.0). Alle Einzelheiten stehen
+unter [Quellen und Lizenzen](docs/LICENCES.md).
+
+---
 
 © 2026 TheCraftedTech

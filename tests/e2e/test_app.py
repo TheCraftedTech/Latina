@@ -470,6 +470,14 @@ class AppTest(unittest.TestCase):
         expect(page.locator("main")).to_contain_text("ferebamus")
         self.assertEqual(self.errors, [])
 
+    def test_privacy_page(self):
+        page = self.open("#/")
+        page.click(".site-footer a[href='#/datenschutz']")
+        expect(page.locator("main h1")).to_have_text("Datenschutz")
+        expect(page.locator("main")).to_contain_text("GitHub Pages")
+        self.assertEqual(page.evaluate("document.documentElement.scrollWidth - window.innerWidth"), 0)
+        self.assertEqual(self.errors, [])
+
     def test_offline_switch(self):
         page = self.open("#/hilfe/offline", workers="allow", clock=False)
         state = page.locator("#offline-state")

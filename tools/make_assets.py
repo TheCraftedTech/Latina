@@ -109,9 +109,14 @@ def make_screens(page, base):
     make_social(page, base)
     folder = ROOT / "assets" / "screenshots"
     folder.mkdir(parents=True, exist_ok=True)
+    # tafel.png und handy.png stehen auch im Manifest; die übrigen nur in der README.
     for name, width, height, route in (
         ("tafel.png", 1280, 800, "#/uebung?thema=personalendungen&art=mc&n=10"),
         ("handy.png", 390, 844, "#/unterricht"),
+        ("start.png", 1280, 800, "#/"),
+        ("woerter.png", 1280, 800, "#/woerter?q=tulerunt"),
+        ("unregelmaessig.png", 1280, 800, "#/grammatik/unregelmaessig?wort=ille"),
+        ("spiele.png", 1280, 800, "#/spiele"),
     ):
         page.set_viewport_size({"width": width, "height": height})
         page.goto(base + route)

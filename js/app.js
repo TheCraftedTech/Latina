@@ -14,6 +14,7 @@ import * as worksheets from './views/worksheets.js';
 import * as progress from './views/progress.js';
 import * as help from './views/help.js';
 import * as words from './views/words.js';
+import * as privacy from './views/privacy.js';
 
 const ROUTES = {
   '': [home, 'Latein-Grammatik für den Unterricht'],
@@ -25,7 +26,8 @@ const ROUTES = {
   spiele: [games, 'Lernspiele'],
   arbeitsblaetter: [worksheets, 'Arbeitsblätter'],
   fortschritt: [progress, 'Fortschritt'],
-  hilfe: [help, 'Hilfe']
+  hilfe: [help, 'Hilfe'],
+  datenschutz: [privacy, 'Datenschutz']
 };
 
 const main = document.getElementById('main');
