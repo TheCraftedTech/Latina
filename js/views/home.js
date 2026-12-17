@@ -9,7 +9,8 @@ const SEGMENT_NAMES = { stem: 'Stamm', vowel: 'Vokal', sign: 'Zeitzeichen', endi
 const DIRECTORY = [
   ['Im Unterricht', [
     ['unterricht', 'Unterricht', 'Thema wählen und gemeinsam an der Tafel üben'],
-    ['arbeitsblaetter', 'Arbeitsblätter', 'Drucken oder als PDF speichern']
+    ['arbeitsblaetter', 'Arbeitsblätter', 'Drucken oder als PDF speichern'],
+    ['woerter/lektion', 'Lektionen', 'Eigene Wörterliste als Link an die Klasse']
   ]],
   ['Selbst üben', [
     ['uebungen', 'Übungen', 'Sieben Übungsarten'],

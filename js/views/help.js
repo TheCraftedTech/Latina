@@ -51,6 +51,16 @@ export function render(ctx, { args } = {}) {
       ])
     ),
     section(
+      'Lektion an die Klasse weitergeben',
+      list(true, [
+        '„Wörter“ → „Lektionen“: Name eintragen, je Zeile ein Wort. Mit „porta = die Tür“ gilt die Bedeutung aus eurem Buch.',
+        '„Lektion öffnen“, dann den Link über das Symbol neben der Überschrift kopieren. Die Wörter stehen im Link selbst.',
+        '„In Übungen verwenden“ lenkt Übungen, Spiele und Arbeitsblätter auf diese Wörter; „Lektion aufheben“ stellt es zurück.',
+        '„Kärtchen“ druckt Vokabelkärtchen zum Ausschneiden.'
+      ]),
+      h('p', {}, h('a', { class: 'button', href: '#/woerter/lektion' }, 'Zu den Lektionen'))
+    ),
+    section(
       'Drucken und PDF',
       h('p', {}, 'Unter „Arbeitsblätter“ auf „Drucken / Als PDF speichern“ tippen und im Druckdialog als Ziel „Als PDF speichern“ wählen.')
     ),
