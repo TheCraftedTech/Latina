@@ -1,12 +1,13 @@
 // Fragewörter: quis, quid und ihre Formen, dazu ubi, unde, cur und die anderen.
 import { pronounTables } from '../../grammar/tables.js';
 import { choice, assignment, connection, cloze } from '../helpers.js';
+import { bare } from '../../core/macrons.js';
 
 const capital = (text) => text[0].toUpperCase() + text.slice(1);
 
 function gap(ctx) {
   const sentence = ctx.rng.pick(ctx.data.questions.sentences);
-  const word = ctx.data.questions.words.find((w) => w.la === sentence.answer.toLowerCase());
+  const word = ctx.data.questions.words.find((w) => bare(w.la) === bare(sentence.answer.toLowerCase()));
   return { sentence, explanation: `${sentence.answer} = ${word.de}: ${sentence.de}` };
 }
 

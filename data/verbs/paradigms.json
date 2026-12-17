@@ -16,44 +16,44 @@
     { "id": "3pl", "name": "3. Person Plural", "short": "3. Pl.", "pronoun": "sie", "person": 3, "number": "pl" }
   ],
   "endings": {
-    "praesens": ["o", "s", "t", "mus", "tis", "nt"],
+    "praesens": ["ō", "s", "t", "mus", "tis", "nt"],
     "imperfekt": ["m", "s", "t", "mus", "tis", "nt"],
-    "perfekt": ["i", "isti", "it", "imus", "istis", "erunt"]
+    "perfekt": ["ī", "istī", "it", "imus", "istis", "ērunt"]
   },
   "conjugations": {
     "a": {
       "name": "a-Konjugation",
-      "infinitive": "are",
-      "praesensVowels": ["", "a", "a", "a", "a", "a"],
-      "imperfektVowel": "a",
-      "imperative": ["a", "ate"]
+      "infinitive": "āre",
+      "praesensVowels": ["", "ā", "a", "ā", "ā", "a"],
+      "imperfektVowel": "ā",
+      "imperative": ["ā", "āte"]
     },
     "e": {
       "name": "e-Konjugation",
-      "infinitive": "ere",
-      "praesensVowels": ["e", "e", "e", "e", "e", "e"],
-      "imperfektVowel": "e",
-      "imperative": ["e", "ete"]
+      "infinitive": "ēre",
+      "praesensVowels": ["e", "ē", "e", "ē", "ē", "e"],
+      "imperfektVowel": "ē",
+      "imperative": ["ē", "ēte"]
     },
     "kons": {
       "name": "konsonantische Konjugation",
       "infinitive": "ere",
       "praesensVowels": ["", "i", "i", "i", "i", "u"],
-      "imperfektVowel": "e",
+      "imperfektVowel": "ē",
       "imperative": ["e", "ite"]
     },
     "i": {
       "name": "i-Konjugation",
-      "infinitive": "ire",
-      "praesensVowels": ["i", "i", "i", "i", "i", "iu"],
-      "imperfektVowel": "ie",
-      "imperative": ["i", "ite"]
+      "infinitive": "īre",
+      "praesensVowels": ["i", "ī", "i", "ī", "ī", "iu"],
+      "imperfektVowel": "iē",
+      "imperative": ["ī", "īte"]
     },
     "gemischt": {
       "name": "gemischte Konjugation (kurzvokalische i-Konjugation)",
       "infinitive": "ere",
       "praesensVowels": ["i", "i", "i", "i", "i", "iu"],
-      "imperfektVowel": "ie",
+      "imperfektVowel": "iē",
       "imperative": ["e", "ite"]
     }
   }

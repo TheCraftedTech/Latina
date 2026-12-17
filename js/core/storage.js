@@ -6,6 +6,8 @@ const HISTORY_LIMIT = 50;
 export const DEFAULT_SETTINGS = {
   autoAdvance: false,
   largeText: false,
+  // Längenzeichen (ā, ē …) anzeigen.
+  macrons: false,
   tenses: ['praesens'],
   voices: ['act'],
   moods: ['ind'],

@@ -3,6 +3,13 @@
 Alle Daten liegen als JSON in `data/`. Lateinische Formen entstehen aus diesen Daten und den
 Regeln in `js/grammar/`.
 
+## Längenzeichen
+
+Alle Wortdaten stehen **mit** Längenzeichen (`amāre`, `fēmin`, Endung `ō`). Die App entfernt sie
+beim Laden, solange „Längenzeichen anzeigen“ aus ist. `id`-Felder bleiben ohne. Im Wörterbuch
+stehen `pp` (ohne) und `mpp`/`mx`/`mfs` (mit) nebeneinander. Sätze und Erklärtexte werden nicht
+verändert.
+
 ## Grundwortschatz (Übungen, Spiele, Arbeitsblätter)
 
 | Datei | Inhalt |
@@ -130,6 +137,10 @@ node tools/verify_morphology.mjs <zwischenordner> --list
 | Pronomen | 2 | 72 | 0 |
 
 Die Unit-Tests prüfen eine Stichprobe von 60 Wörtern (`tests/unit/fixtures/morph-reference.json`).
+
+Längenzeichen: `build_lexicon.mjs` übernimmt sie nur, wenn alle markierten Formen eines Wortes mit
+den Tabellen der Quelle übereinstimmen (Nomen 24 887, Adjektive 9 804, Verben 6 295); die übrigen
+tragen das Merkmal `nm` und bleiben ohne.
 
 ```
 node tools/check_meanings.mjs <dewikt-latein.jsonl> --list

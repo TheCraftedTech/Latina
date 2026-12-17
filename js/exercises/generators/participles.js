@@ -4,11 +4,12 @@ import { decline, NUMBER_IDS } from '../../grammar/nouns.js';
 import { lexemeForms } from '../../grammar/morph/index.js';
 import { participleParts, participleForms } from '../../grammar/morph/tables.js';
 import { choice, fixedChoice, assignment, connection, cloze, unique } from '../helpers.js';
+import { shown } from '../../core/macrons.js';
 
 export const KINDS = {
   ppa: { name: 'Partizip Präsens Aktiv', sign: 'Erkennungszeichen: -ns, -ntis.' },
   ppp: { name: 'Partizip Perfekt Passiv', sign: 'Erkennungszeichen: -tus oder -sus, -a, -um.' },
-  pfa: { name: 'Partizip Futur Aktiv', sign: 'Erkennungszeichen: -urus, -a, -um.' }
+  pfa: { name: 'Partizip Futur Aktiv', sign: 'Erkennungszeichen: -ūrus, -a, -um.' }
 };
 const KIND_IDS = Object.keys(KINDS);
 const GENDER_IDS = ['m', 'f', 'n'];
@@ -73,8 +74,9 @@ function pickForm(ctx, id = ctx.rng.pick(KIND_IDS), verb = ctx.rng.pick(verbsWit
   return { verb, id, participle, form: randomForm(ctx, participle) };
 }
 
+const signOf = (id) => shown(KINDS[id].sign);
 const explain = (ctx, { verb, id, participle, form }) =>
-  `${form} gehört zu ${participle.nom}, dem ${KINDS[id].name} von ${lemma(ctx, verb)}. ${KINDS[id].sign}`;
+  `${form} gehört zu ${participle.nom}, dem ${KINDS[id].name} von ${lemma(ctx, verb)}. ${signOf(id)}`;
 
 const allForms = (participle) =>
   unique(GENDER_IDS.flatMap((g) => NUMBER_IDS.flatMap((n) => participle.forms[g][n].slice(0, CASES))));
@@ -170,7 +172,7 @@ export const partizipien = {
     return assignment(ctx, {
       prompt: 'Welches Partizip ist das jeweils?',
       slots: ctx.rng.shuffle(picked).map((p) => ({ label: p.form, latinLabel: true, answer: KINDS[p.id].name })),
-      explanation: KIND_IDS.map((id) => `${KINDS[id].name}: ${KINDS[id].sign}`).join(' ')
+      explanation: KIND_IDS.map((id) => `${KINDS[id].name}: ${signOf(id)}`).join(' ')
     });
   },
   connect(ctx) {
@@ -184,7 +186,7 @@ export const partizipien = {
       prompt: 'Verbinde jedes Partizip mit seiner Bedeutung.',
       leftLatin: true,
       pairs,
-      explanation: 'PPA: „-end“ (ridens – lachend). PPP: „ge-“ (laudatus – gelobt). PFA: kommt erst (laudaturus – einer, der loben wird).'
+      explanation: shown('PPA: „-end“ (rīdēns – lachend). PPP: „ge-“ (laudātus – gelobt). PFA: kommt erst (laudātūrus – einer, der loben wird).')
     });
   },
   table(ctx) {

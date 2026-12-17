@@ -2,6 +2,7 @@
 import { byId } from '../../core/data.js';
 import { conjugate, germanForm, imperative, infinitive, isIrregular, analyzeVerbForm, BASIC_TENSES, SUBJUNCTIVE_TENSES } from '../../grammar/verbs.js';
 import { choice, fixedChoice, assignment, connection, cloze, endingOf, withoutEnding, uniqueBy, dative } from '../helpers.js';
+import { bare, shown } from '../../core/macrons.js';
 
 const regularVerbs = (ctx) => ctx.data.focus?.verbs ?? ctx.data.verbs.filter((v) => !isIrregular(v));
 const esseVerbs = (ctx) => ['esse', 'posse'].map((id) => byId(ctx.data.verbs, id));
@@ -66,7 +67,7 @@ function askPerson(ctx, verbs) {
   const meaning = indicative(slot) ? ` („${germanForm(verb, slot.tense, index, slot.voice)}“)` : '';
   // Zusammengesetzte Formen (amatus sum): die Person steht in der Form von esse.
   const ending = endingOf(form);
-  const clue = form.text.includes(' ') && !form.text.startsWith('non ')
+  const clue = form.text.includes(' ') && !bare(form.text).startsWith('non ')
     ? `In „${form.text}“ zeigt „${form.text.split(' ')[1]}“ die Person`
     : ending
       ? `${form.text} endet auf -${ending}`
@@ -273,13 +274,15 @@ function tableOf(ctx, verbs) {
 // ---------- Themen ----------
 
 // Bei diesen Zeiten sind die Endungen für alle Konjugationen gleich; nur sie taugen für „Personalendungen“.
-const PASSIVE_ENDINGS = { praesens: ['or', 'ris', 'tur', 'mur', 'mini', 'ntur'], imperfekt: ['r', 'ris', 'tur', 'mur', 'mini', 'ntur'] };
+const PASSIVE_ENDINGS = { praesens: ['or', 'ris', 'tur', 'mur', 'minī', 'ntur'], imperfekt: ['r', 'ris', 'tur', 'mur', 'minī', 'ntur'] };
 const ACTIVE_ENDINGS = {
-  plusquamperfekt: ['eram', 'eras', 'erat', 'eramus', 'eratis', 'erant'],
-  futur2: ['ero', 'eris', 'erit', 'erimus', 'eritis', 'erint']
+  plusquamperfekt: ['eram', 'erās', 'erat', 'erāmus', 'erātis', 'erant'],
+  futur2: ['erō', 'eris', 'erit', 'erimus', 'eritis', 'erint']
 };
-const endingsFor = (ctx, { tense, voice }) =>
-  voice === 'pass' ? PASSIVE_ENDINGS[tense] : ctx.data.paradigms.endings[tense] ?? ACTIVE_ENDINGS[tense];
+const endingsFor = (ctx, { tense, voice }) => {
+  if (voice === 'pass') return PASSIVE_ENDINGS[tense]?.map(shown);
+  return ctx.data.paradigms.endings[tense] ?? ACTIVE_ENDINGS[tense]?.map(shown);
+};
 const uniform = (ctx) => (slot) => indicative(slot) && Boolean(endingsFor(ctx, slot));
 
 /** Eine Zeit mit einheitlichen Endungen, ohne auf ein bestimmtes Verb festgelegt zu sein. */

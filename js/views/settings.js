@@ -73,6 +73,11 @@ export function displaySettings(store) {
     checkbox('Große Schrift für die Tafel', store.settings.largeText, (largeText) => {
       store.updateSettings({ largeText });
       document.documentElement.classList.toggle('large-text', largeText);
+    }),
+    checkbox('Längenzeichen (ā, ē, ī) anzeigen', store.settings.macrons, (macrons) => {
+      store.updateSettings({ macrons });
+      // Alle Formen werden beim Start gebildet, darum einmal neu laden.
+      location.reload();
     })
   );
 }

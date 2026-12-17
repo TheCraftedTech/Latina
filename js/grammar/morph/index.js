@@ -1,5 +1,6 @@
 // Einstieg in die Formen-Maschine: ein Wort (Stammformen) hinein, alle Formen heraus.
 import { conjugateVerb } from './verb.js';
+import { MACRONS, hasMarks } from '../../core/macrons.js';
 import { declineNoun, declineAdjectiveForms, compare } from './nominal.js';
 
 export { conjugateVerb, declineNoun, declineAdjectiveForms, compare };
@@ -11,9 +12,12 @@ const TYPES = { Verb: 'verb', Nomen: 'noun', Adjektiv: 'adjective', Pronomen: 'a
  * Wörterbucheintrag { k, pp, gender?, np?, fs?, pl? } oder eigene Eingabe
  * { type, pp, gender? } in alle Formen umsetzen.
  */
-export function lexemeForms(entry) {
-  const result = regularForms(entry);
-  return entry.x ? withExceptions(result, entry.x) : result;
+export function lexemeForms(entry, { marks = MACRONS && (Boolean(entry.mpp) || entry.pp.some(hasMarks)) } = {}) {
+  // Mit Längenzeichen: die markierten Stammformen (mpp) und Ausnahmen (mx).
+  const marked = marks && entry.mpp;
+  const source = marked ? { ...entry, pp: entry.mpp, x: entry.mx, fs: entry.mfs ?? entry.fs } : entry;
+  const result = regularForms(source, marks);
+  return source.x ? withExceptions(result, source.x) : result;
 }
 
 const INFINITIVES = ['present.active', 'perfect.active', 'future.active', 'present.passive', 'perfect.passive', 'future.passive'];
@@ -53,20 +57,20 @@ function withExceptions(result, exceptions) {
   return result;
 }
 
-function regularForms(entry) {
+function regularForms(entry, marks) {
   const type = entry.type ?? TYPES[entry.k];
   if (type === 'verb') {
     const [p1, inf, perf, sup] = entry.pp;
-    const result = conjugateVerb({ p1, inf, perf, sup }, { noPassive: Boolean(entry.np), futureStem: entry.fs });
+    const result = conjugateVerb({ p1, inf, perf, sup }, { noPassive: Boolean(entry.np), futureStem: entry.fs, marks });
     return { type, ...result };
   }
   if (type === 'noun') {
     const [nom, gen] = entry.pp;
     const proper = /^[A-Z]/.test(nom);
-    return { type, table: declineNoun(nom, gen, (entry.gender ?? '').charAt(0), { proper }) };
+    return { type, table: declineNoun(nom, gen, (entry.gender ?? '').charAt(0), { proper, marks }) };
   }
   if (type === 'adjective') {
-    return { type, forms: declineAdjectiveForms(entry.pp), comparison: compare(entry.pp) };
+    return { type, forms: declineAdjectiveForms(entry.pp, { marks }), comparison: compare(entry.pp, { marks }) };
   }
   throw new Error(`Für diese Wortart gibt es keine Formen: ${entry.k ?? entry.type}`);
 }

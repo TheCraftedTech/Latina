@@ -37,18 +37,29 @@ Stand: 17.12.2026
 - Fortschritt, Einstellungen und Karteikasten in `localStorage`.
 - PWA: installierbar; Offline-Speicher auf der Hilfeseite ein- und ausschaltbar.
 
+## Längenzeichen
+
+- Die Daten führen die Längen immer mit; `js/core/macrons.js` entfernt sie beim Laden, solange
+  die Einstellung aus ist. Die Formenregeln vergleichen ohne (`bare`) und geben je nach Schalter aus.
+- `tests/unit/macrons.test.js` vergleicht jedes Übungswort mit dem an der Quelle geprüften
+  Verzeichnis. Nach neuen Wörtern laufen lassen.
+- Umschalten lädt die Seite neu, weil Daten und Tabellen einmal beim Start entstehen.
+
 ## Was noch fehlt
 
 - Der Infinitiv Futur im AcI wird nicht geübt.
 - Verbformen-Spiel „Paare finden“ fragt nur den Indikativ ab (Aktiv und Passiv), die Sortierkisten
   „Zeitformen“ nur Indikativ Aktiv.
 - Die Übungen nutzen für den großen Wortschatz nur Wörter, deren Formen die einfachen
-  Übungsregeln exakt bilden; i-Stämme, Deponentien und unregelmäßige Verben kommen aus festen,
-  kleinen Listen (14 Nomen, 11 Deponentien, ire, ferre, velle, nolle, malle).
+  Übungsregeln exakt bilden; Deponentien und unregelmäßige Verben kommen aus festen, kleinen
+  Listen (11 Deponentien, ire, ferre, velle, nolle, malle).
 - Eine Lektion wirkt in Übungen nur mit Verben, Nomen und Adjektiven der Übungsdaten; eigene
   Bedeutungen und übrige Wörter erscheinen nur in der Liste und im Vokabeltrainer. Unter 2 Verben,
   3 Nomen oder 2 Adjektiven kommen für diese Wortart die üblichen Wörter.
-- Keine Längenzeichen (Makrons).
+- Längenzeichen fehlen in Übungssätzen (Satzglieder, AcI, Relativ-, PC- und Fragesätze), bei
+  nicht gebeugten Wörtern außerhalb der festen Listen, bei 64 Wörtern des großen Verzeichnisses
+  und bei den zwei Doppeleinträgen „deus/dea“ und „dominus/domina“. Vermutungen und selbst eingegebene
+  Stammformen haben nur Längen, wenn man sie mit eintippt.
 - Kein Impressum und keine eigene Datenschutzseite. Für eine öffentlich angebotene Seite in
   Deutschland sollte das der Betreiber prüfen und selbst ergänzen.
 - Keine Projektlizenz festgelegt.

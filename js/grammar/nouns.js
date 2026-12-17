@@ -16,9 +16,11 @@ function buildForm(nom, stem, ending) {
 export function decline(noun, declensions) {
   const type = declensions.types[noun.type];
   if (!type) throw new Error(`Unbekannte Deklination: ${noun.type}`);
+  // e-Deklination: „diēī“ nach Vokal, sonst „reī“.
+  const fit = (ending) => (ending === 'eī' && /[aeiouāēīōū]$/.test(noun.stem) ? 'ēī' : ending);
   return {
-    sg: type.sg.map((ending) => buildForm(noun.nom, noun.stem, ending)),
-    pl: type.pl.map((ending) => buildForm(noun.nom, noun.stem, ending))
+    sg: type.sg.map((ending) => buildForm(noun.nom, noun.stem, fit(ending))),
+    pl: type.pl.map((ending) => buildForm(noun.nom, noun.stem, fit(ending)))
   };
 }
 

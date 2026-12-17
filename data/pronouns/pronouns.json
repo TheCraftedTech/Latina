@@ -7,11 +7,11 @@
         "label": "",
         "columns": ["ich", "du", "wir", "ihr"],
         "rows": [
-          ["ego", "tu", "nos", "vos"],
-          ["mei", "tui", "nostri / nostrum", "vestri / vestrum"],
-          ["mihi", "tibi", "nobis", "vobis"],
-          ["me", "te", "nos", "vos"],
-          ["me", "te", "nobis", "vobis"]
+          ["ego", "tū", "nōs", "vōs"],
+          ["meī", "tuī", "nostrī / nostrum", "vestrī / vestrum"],
+          ["mihi", "tibi", "nōbīs", "vōbīs"],
+          ["mē", "tē", "nōs", "vōs"],
+          ["mē", "tē", "nōbīs", "vōbīs"]
         ]
       }
     ]
@@ -26,20 +26,20 @@
         "rows": [
           ["is", "ea", "id"],
           ["eius", "eius", "eius"],
-          ["ei", "ei", "ei"],
+          ["eī", "eī", "eī"],
           ["eum", "eam", "id"],
-          ["eo", "ea", "eo"]
+          ["eō", "eā", "eō"]
         ]
       },
       {
         "label": "Plural",
         "columns": ["maskulin", "feminin", "neutrum"],
         "rows": [
-          ["ii", "eae", "ea"],
-          ["eorum", "earum", "eorum"],
-          ["iis", "iis", "iis"],
-          ["eos", "eas", "ea"],
-          ["iis", "iis", "iis"]
+          ["iī", "eae", "ea"],
+          ["eōrum", "eārum", "eōrum"],
+          ["iīs", "iīs", "iīs"],
+          ["eōs", "eās", "ea"],
+          ["iīs", "iīs", "iīs"]
         ]
       }
     ]
@@ -56,35 +56,35 @@
           ["huius", "huius", "huius"],
           ["huic", "huic", "huic"],
           ["hunc", "hanc", "hoc"],
-          ["hoc", "hac", "hoc"]
+          ["hōc", "hāc", "hōc"]
         ]
       },
       {
         "label": "Plural",
         "columns": ["maskulin", "feminin", "neutrum"],
         "rows": [
-          ["hi", "hae", "haec"],
-          ["horum", "harum", "horum"],
-          ["his", "his", "his"],
-          ["hos", "has", "haec"],
-          ["his", "his", "his"]
+          ["hī", "hae", "haec"],
+          ["hōrum", "hārum", "hōrum"],
+          ["hīs", "hīs", "hīs"],
+          ["hōs", "hās", "haec"],
+          ["hīs", "hīs", "hīs"]
         ]
       }
     ]
   },
   {
     "id": "se",
-    "title": "se (sich) – Reflexivpronomen",
+    "title": "sē (sich) – Reflexivpronomen",
     "groups": [
       {
         "label": "",
         "columns": ["Singular", "Plural"],
         "rows": [
           ["–", "–"],
-          ["sui", "sui"],
+          ["suī", "suī"],
           ["sibi", "sibi"],
-          ["se", "se"],
-          ["se", "se"]
+          ["sē", "sē"],
+          ["sē", "sē"]
         ]
       }
     ]
@@ -98,21 +98,21 @@
         "columns": ["maskulin", "feminin", "neutrum"],
         "rows": [
           ["ille", "illa", "illud"],
-          ["illius", "illius", "illius"],
-          ["illi", "illi", "illi"],
+          ["illīus", "illīus", "illīus"],
+          ["illī", "illī", "illī"],
           ["illum", "illam", "illud"],
-          ["illo", "illa", "illo"]
+          ["illō", "illā", "illō"]
         ]
       },
       {
         "label": "Plural",
         "columns": ["maskulin", "feminin", "neutrum"],
         "rows": [
-          ["illi", "illae", "illa"],
-          ["illorum", "illarum", "illorum"],
-          ["illis", "illis", "illis"],
-          ["illos", "illas", "illa"],
-          ["illis", "illis", "illis"]
+          ["illī", "illae", "illa"],
+          ["illōrum", "illārum", "illōrum"],
+          ["illīs", "illīs", "illīs"],
+          ["illōs", "illās", "illa"],
+          ["illīs", "illīs", "illīs"]
         ]
       }
     ]
@@ -126,21 +126,21 @@
         "columns": ["maskulin", "feminin", "neutrum"],
         "rows": [
           ["iste", "ista", "istud"],
-          ["istius", "istius", "istius"],
-          ["isti", "isti", "isti"],
+          ["istīus", "istīus", "istīus"],
+          ["istī", "istī", "istī"],
           ["istum", "istam", "istud"],
-          ["isto", "ista", "isto"]
+          ["istō", "istā", "istō"]
         ]
       },
       {
         "label": "Plural",
         "columns": ["maskulin", "feminin", "neutrum"],
         "rows": [
-          ["isti", "istae", "ista"],
-          ["istorum", "istarum", "istorum"],
-          ["istis", "istis", "istis"],
-          ["istos", "istas", "ista"],
-          ["istis", "istis", "istis"]
+          ["istī", "istae", "ista"],
+          ["istōrum", "istārum", "istōrum"],
+          ["istīs", "istīs", "istīs"],
+          ["istōs", "istās", "ista"],
+          ["istīs", "istīs", "istīs"]
         ]
       }
     ]
@@ -154,76 +154,76 @@
         "columns": ["maskulin", "feminin", "neutrum"],
         "rows": [
           ["ipse", "ipsa", "ipsum"],
-          ["ipsius", "ipsius", "ipsius"],
-          ["ipsi", "ipsi", "ipsi"],
+          ["ipsīus", "ipsīus", "ipsīus"],
+          ["ipsī", "ipsī", "ipsī"],
           ["ipsum", "ipsam", "ipsum"],
-          ["ipso", "ipsa", "ipso"]
+          ["ipsō", "ipsā", "ipsō"]
         ]
       },
       {
         "label": "Plural",
         "columns": ["maskulin", "feminin", "neutrum"],
         "rows": [
-          ["ipsi", "ipsae", "ipsa"],
-          ["ipsorum", "ipsarum", "ipsorum"],
-          ["ipsis", "ipsis", "ipsis"],
-          ["ipsos", "ipsas", "ipsa"],
-          ["ipsis", "ipsis", "ipsis"]
+          ["ipsī", "ipsae", "ipsa"],
+          ["ipsōrum", "ipsārum", "ipsōrum"],
+          ["ipsīs", "ipsīs", "ipsīs"],
+          ["ipsōs", "ipsās", "ipsa"],
+          ["ipsīs", "ipsīs", "ipsīs"]
         ]
       }
     ]
   },
   {
     "id": "idem",
-    "title": "idem, eadem, idem (derselbe)",
+    "title": "īdem, eadem, idem (derselbe)",
     "groups": [
       {
         "label": "Singular",
         "columns": ["maskulin", "feminin", "neutrum"],
         "rows": [
-          ["idem", "eadem", "idem"],
+          ["īdem", "eadem", "idem"],
           ["eiusdem", "eiusdem", "eiusdem"],
-          ["eidem", "eidem", "eidem"],
+          ["eīdem", "eīdem", "eīdem"],
           ["eundem", "eandem", "idem"],
-          ["eodem", "eadem", "eodem"]
+          ["eōdem", "eādem", "eōdem"]
         ]
       },
       {
         "label": "Plural",
         "columns": ["maskulin", "feminin", "neutrum"],
         "rows": [
-          ["iidem", "eaedem", "eadem"],
-          ["eorundem", "earundem", "eorundem"],
-          ["iisdem", "iisdem", "iisdem"],
-          ["eosdem", "easdem", "eadem"],
-          ["iisdem", "iisdem", "iisdem"]
+          ["iīdem", "eaedem", "eadem"],
+          ["eōrundem", "eārundem", "eōrundem"],
+          ["iīsdem", "iīsdem", "iīsdem"],
+          ["eōsdem", "eāsdem", "eadem"],
+          ["iīsdem", "iīsdem", "iīsdem"]
         ]
       }
     ]
   },
   {
     "id": "qui",
-    "title": "qui, quae, quod (der, die, das; welcher)",
+    "title": "quī, quae, quod (der, die, das; welcher)",
     "groups": [
       {
         "label": "Singular",
         "columns": ["maskulin", "feminin", "neutrum"],
         "rows": [
-          ["qui", "quae", "quod"],
+          ["quī", "quae", "quod"],
           ["cuius", "cuius", "cuius"],
           ["cui", "cui", "cui"],
           ["quem", "quam", "quod"],
-          ["quo", "qua", "quo"]
+          ["quō", "quā", "quō"]
         ]
       },
       {
         "label": "Plural",
         "columns": ["maskulin", "feminin", "neutrum"],
         "rows": [
-          ["qui", "quae", "quae"],
-          ["quorum", "quarum", "quorum"],
+          ["quī", "quae", "quae"],
+          ["quōrum", "quārum", "quōrum"],
           ["quibus", "quibus", "quibus"],
-          ["quos", "quas", "quae"],
+          ["quōs", "quās", "quae"],
           ["quibus", "quibus", "quibus"]
         ]
       }
@@ -238,10 +238,10 @@
         "columns": ["wer?", "was?"],
         "rows": [
           ["quis", "quid"],
-          ["cuius", "cuius rei"],
-          ["cui", "cui rei"],
+          ["cuius", "cuius reī"],
+          ["cui", "cui reī"],
           ["quem", "quid"],
-          ["quo", "qua re"]
+          ["quō", "quā rē"]
         ]
       }
     ]

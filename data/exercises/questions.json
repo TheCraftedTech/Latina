@@ -7,10 +7,10 @@
     {"la": "quem", "de": "wen"},
     {"la": "ubi", "de": "wo"},
     {"la": "unde", "de": "woher"},
-    {"la": "quo", "de": "wohin"},
-    {"la": "cur", "de": "warum"},
-    {"la": "quando", "de": "wann"},
-    {"la": "quomodo", "de": "wie"},
+    {"la": "quō", "de": "wohin"},
+    {"la": "cūr", "de": "warum"},
+    {"la": "quandō", "de": "wann"},
+    {"la": "quōmodo", "de": "wie"},
     {"la": "quot", "de": "wie viele"}
   ],
   "sentences": [
@@ -30,9 +30,9 @@
     {"answer": "Ubi", "after": "pater est? – In foro.", "de": "Wo ist der Vater? – Auf dem Forum."},
     {"answer": "Ubi", "after": "puellae rident? – In horto.", "de": "Wo lachen die Mädchen? – Im Garten."},
     {"answer": "Unde", "after": "venis? – Ex horto.", "de": "Woher kommst du? – Aus dem Garten."},
-    {"answer": "Quo", "after": "properatis? – In forum.", "de": "Wohin eilt ihr? – Auf das Forum."},
-    {"answer": "Cur", "after": "puer non ridet? – Quia fessus est.", "de": "Warum lacht der Junge nicht? – Weil er müde ist."},
-    {"answer": "Quando", "after": "amicus venit? – Hodie.", "de": "Wann kommt der Freund? – Heute."},
+    {"answer": "Quō", "after": "properatis? – In forum.", "de": "Wohin eilt ihr? – Auf das Forum."},
+    {"answer": "Cūr", "after": "puer non ridet? – Quia fessus est.", "de": "Warum lacht der Junge nicht? – Weil er müde ist."},
+    {"answer": "Quandō", "after": "amicus venit? – Hodie.", "de": "Wann kommt der Freund? – Heute."},
     {"answer": "Quot", "after": "equos habes? – Tres.", "de": "Wie viele Pferde hast du? – Drei."}
   ]
 }

@@ -1,4 +1,5 @@
 // Lädt alle Grammatikdaten. Pfade sind relativ zur Seite (GitHub Pages liegt in einem Unterordner).
+import { MACRONS, bareDeep } from './macrons.js';
 
 export const DATA_FILES = {
   paradigms: 'data/verbs/paradigms.json',
@@ -22,9 +23,19 @@ export const DATA_FILES = {
   adjectivesExtra: 'data/adjectives/adjectives-extra.json'
 };
 
+// Diese Wortdaten stehen mit Längenzeichen da; ist die Anzeige aus, werden sie beim Laden entfernt.
+// Sätze und Erklärtexte bleiben, wie sie geschrieben sind.
+const WORD_DATA = new Set([
+  'paradigms', 'verbs', 'deponents', 'declensions', 'nouns', 'adjectives', 'pronouns', 'vocabulary', 'questions',
+  'nounsExtra', 'verbsExtra', 'adjectivesExtra'
+]);
+
 export async function loadData(readJson = fetchJson) {
   const entries = await Promise.all(
-    Object.entries(DATA_FILES).map(async ([key, path]) => [key, await readJson(path)])
+    Object.entries(DATA_FILES).map(async ([key, path]) => {
+      const value = await readJson(path);
+      return [key, !MACRONS && WORD_DATA.has(key) ? bareDeep(value) : value];
+    })
   );
   return Object.fromEntries(entries);
 }

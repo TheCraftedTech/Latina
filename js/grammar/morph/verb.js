@@ -2,11 +2,19 @@
 //
 // Eingabe: { p1, inf, perf, sup } – z. B. amo, amare, amavi, amatum
 //          Deponens: p1 = hortor, inf = hortari, perf = hortatus sum
+// Längenzeichen: Die Regeln unten führen sie mit. Muster werden an den Formen ohne Zeichen
+// erkannt (bare), die Stämme aus den Originalen geschnitten – beide sind gleich lang.
+//
 // Ausgabe: { kind, forms: { Schlüssel: [Zellen] } }. Eine Zelle ist eine Liste von
 //          Bausteinen [Stamm, Vokal, Zeichen, Endung] oder null, wenn es die Form nicht gibt.
 
+import { MACRONS, bare } from '../../core/macrons.js';
+
 const ACT = ['m', 's', 't', 'mus', 'tis', 'nt'];
-const PAS = ['r', 'ris', 'tur', 'mur', 'mini', 'ntur'];
+const PAS = ['r', 'ris', 'tur', 'mur', 'minī', 'ntur'];
+// Vor -m, -t, -nt und -r ist der Vokal kurz: amās, aber amat; amēris, aber amer.
+const isShort = (ending) => ['m', 't', 'nt', 'r', 'ntur'].includes(ending);
+const fit = (vowel, ending) => (isShort(ending) ? vowel.slice(0, -1) + bare(vowel.slice(-1)) : vowel);
 
 export const ACTIVE_TENSES = ['praesens', 'imperfekt', 'futur1', 'perfekt', 'plusquamperfekt', 'futur2'];
 export const SUBJUNCTIVE_TENSES = ['praesens', 'imperfekt', 'perfekt', 'plusquamperfekt'];
@@ -21,68 +29,80 @@ export const cellText = (cell) => (cell ? cell.join('') : '');
 
 // Vokal + Endung im Präsens, je Konjugation.
 const PRESENT = {
-  a: [['', 'o'], ['a', 's'], ['a', 't'], ['a', 'mus'], ['a', 'tis'], ['a', 'nt']],
-  e: [['e', 'o'], ['e', 's'], ['e', 't'], ['e', 'mus'], ['e', 'tis'], ['e', 'nt']],
-  kons: [['', 'o'], ['i', 's'], ['i', 't'], ['i', 'mus'], ['i', 'tis'], ['u', 'nt']],
-  i: [['i', 'o'], ['i', 's'], ['i', 't'], ['i', 'mus'], ['i', 'tis'], ['iu', 'nt']],
-  gemischt: [['i', 'o'], ['i', 's'], ['i', 't'], ['i', 'mus'], ['i', 'tis'], ['iu', 'nt']]
+  a: [['', 'ō'], ['ā', 's'], ['a', 't'], ['ā', 'mus'], ['ā', 'tis'], ['a', 'nt']],
+  e: [['e', 'ō'], ['ē', 's'], ['e', 't'], ['ē', 'mus'], ['ē', 'tis'], ['e', 'nt']],
+  kons: [['', 'ō'], ['i', 's'], ['i', 't'], ['i', 'mus'], ['i', 'tis'], ['u', 'nt']],
+  i: [['i', 'ō'], ['ī', 's'], ['i', 't'], ['ī', 'mus'], ['ī', 'tis'], ['iu', 'nt']],
+  gemischt: [['i', 'ō'], ['i', 's'], ['i', 't'], ['i', 'mus'], ['i', 'tis'], ['iu', 'nt']]
 };
 const PRESENT_PASSIVE = {
-  a: [['', 'or'], ['a', 'ris'], ['a', 'tur'], ['a', 'mur'], ['a', 'mini'], ['a', 'ntur']],
-  e: [['e', 'or'], ['e', 'ris'], ['e', 'tur'], ['e', 'mur'], ['e', 'mini'], ['e', 'ntur']],
-  kons: [['', 'or'], ['e', 'ris'], ['i', 'tur'], ['i', 'mur'], ['i', 'mini'], ['u', 'ntur']],
-  i: [['i', 'or'], ['i', 'ris'], ['i', 'tur'], ['i', 'mur'], ['i', 'mini'], ['iu', 'ntur']],
-  gemischt: [['i', 'or'], ['e', 'ris'], ['i', 'tur'], ['i', 'mur'], ['i', 'mini'], ['iu', 'ntur']]
+  a: [['', 'or'], ['ā', 'ris'], ['ā', 'tur'], ['ā', 'mur'], ['ā', 'minī'], ['a', 'ntur']],
+  e: [['e', 'or'], ['ē', 'ris'], ['ē', 'tur'], ['ē', 'mur'], ['ē', 'minī'], ['e', 'ntur']],
+  kons: [['', 'or'], ['e', 'ris'], ['i', 'tur'], ['i', 'mur'], ['i', 'minī'], ['u', 'ntur']],
+  i: [['i', 'or'], ['ī', 'ris'], ['ī', 'tur'], ['ī', 'mur'], ['ī', 'minī'], ['iu', 'ntur']],
+  gemischt: [['i', 'or'], ['e', 'ris'], ['i', 'tur'], ['i', 'mur'], ['i', 'minī'], ['iu', 'ntur']]
 };
-const IMPERFECT_VOWEL = { a: 'a', e: 'e', kons: 'e', i: 'ie', gemischt: 'ie' };
-const SUBJUNCTIVE_VOWEL = { a: 'e', e: 'ea', kons: 'a', i: 'ia', gemischt: 'ia' };
-const PARTICIPLE_VOWEL = { a: 'a', e: 'e', kons: 'e', i: 'ie', gemischt: 'ie' };
-const ACTIVE_INFINITIVE = { a: 'are', e: 'ere', kons: 'ere', i: 'ire', gemischt: 'ere' };
-const PASSIVE_INFINITIVE = { a: 'ari', e: 'eri', kons: 'i', i: 'iri', gemischt: 'i' };
+const IMPERFECT_VOWEL = { a: 'ā', e: 'ē', kons: 'ē', i: 'iē', gemischt: 'iē' };
+const SUBJUNCTIVE_VOWEL = { a: 'ē', e: 'eā', kons: 'ā', i: 'iā', gemischt: 'iā' };
+const ACTIVE_INFINITIVE = { a: 'āre', e: 'ēre', kons: 'ere', i: 'īre', gemischt: 'ere' };
+const PASSIVE_INFINITIVE = { a: 'ārī', e: 'ērī', kons: 'ī', i: 'īrī', gemischt: 'ī' };
 
 /** Präsensstamm-Formen eines regelmäßigen Verbs, Aktiv und Passiv. */
 function regularPresentSystem(conj, stem) {
   const futureWithB = conj === 'a' || conj === 'e';
-  const futureVowel = conj === 'a' ? 'a' : conj === 'e' ? 'e' : conj === 'kons' ? '' : 'i';
+  const futureVowel = { a: 'ā', e: 'ē', kons: '', i: 'i', gemischt: 'i' }[conj];
   const activeInf = stem + ACTIVE_INFINITIVE[conj];
-  const vowel = (v) => (conj === 'a' ? 'a' : v);
+  const tail = activeInf.slice(stem.length);
+  const imperfect = (e) => f(stem, IMPERFECT_VOWEL[conj], fit('bā', e), e);
+  const subjunctive = (e) => f(stem, '', fit(SUBJUNCTIVE_VOWEL[conj], e), e);
+  // amārem, amārēs: der Infinitiv mit langem e vor der Personalendung.
+  const pastSubjunctive = (e) => f(stem, '', fit(`${tail.slice(0, -1)}ē`, e), e);
 
   const forms = {
     'ind.act.praesens': PRESENT[conj].map(([v, e]) => f(stem, v, '', e)),
     'ind.pass.praesens': PRESENT_PASSIVE[conj].map(([v, e]) => f(stem, v, '', e)),
-    'ind.act.imperfekt': ACT.map((e) => f(stem, IMPERFECT_VOWEL[conj], 'ba', e)),
-    'ind.pass.imperfekt': PAS.map((e) => f(stem, IMPERFECT_VOWEL[conj], 'ba', e)),
-    'ind.act.futur1': (futureWithB ? ['bo', 'bis', 'bit', 'bimus', 'bitis', 'bunt'] : ['am', 'es', 'et', 'emus', 'etis', 'ent']).map(
+    'ind.act.imperfekt': ACT.map(imperfect),
+    'ind.pass.imperfekt': PAS.map(imperfect),
+    'ind.act.futur1': (futureWithB ? ['bō', 'bis', 'bit', 'bimus', 'bitis', 'bunt'] : ['am', 'ēs', 'et', 'ēmus', 'ētis', 'ent']).map(
       (e) => f(stem, futureVowel, '', e)
     ),
-    'ind.pass.futur1': (futureWithB ? ['bor', 'beris', 'bitur', 'bimur', 'bimini', 'buntur'] : ['ar', 'eris', 'etur', 'emur', 'emini', 'entur']).map(
+    'ind.pass.futur1': (futureWithB ? ['bor', 'beris', 'bitur', 'bimur', 'biminī', 'buntur'] : ['ar', 'ēris', 'ētur', 'ēmur', 'ēminī', 'entur']).map(
       (e) => f(stem, futureVowel, '', e)
     ),
-    'sub.act.praesens': ACT.map((e) => f(stem, '', SUBJUNCTIVE_VOWEL[conj], e)),
-    'sub.pass.praesens': PAS.map((e) => f(stem, '', SUBJUNCTIVE_VOWEL[conj], e)),
-    'sub.act.imperfekt': ACT.map((e) => f(stem, '', activeInf.slice(stem.length), e)),
-    'sub.pass.imperfekt': PAS.map((e) => f(stem, '', activeInf.slice(stem.length), e))
+    'sub.act.praesens': ACT.map(subjunctive),
+    'sub.pass.praesens': PAS.map(subjunctive),
+    'sub.act.imperfekt': ACT.map(pastSubjunctive),
+    'sub.pass.imperfekt': PAS.map(pastSubjunctive)
   };
 
-  const shortVowel = { a: 'a', e: 'e', kons: 'i', i: 'i', gemischt: 'i' }[conj];
-  const thirdVowel = { a: 'a', e: 'e', kons: 'u', i: 'iu', gemischt: 'iu' }[conj];
-  forms['imp1.act'] = [f(stem, { a: 'a', e: 'e', kons: 'e', i: 'i', gemischt: 'e' }[conj]), f(stem, shortVowel, '', 'te')];
-  forms['imp2.act'] = [
-    f(stem, shortVowel, '', 'to'),
-    f(stem, shortVowel, '', 'to'),
-    f(stem, shortVowel, '', 'tote'),
-    f(stem, thirdVowel, '', 'nto')
-  ];
+  const singular = { a: 'ā', e: 'ē', kons: 'e', i: 'ī', gemischt: 'e' }[conj];
+  const middle = { a: 'ā', e: 'ē', kons: 'i', i: 'ī', gemischt: 'i' }[conj];
+  const third = { a: 'a', e: 'e', kons: 'u', i: 'iu', gemischt: 'iu' }[conj];
+  forms['imp1.act'] = [f(stem, singular), f(stem, middle, '', 'te')];
+  forms['imp2.act'] = [f(stem, middle, '', 'tō'), f(stem, middle, '', 'tō'), f(stem, middle, '', 'tōte'), f(stem, third, '', 'ntō')];
   forms['imp1.pass'] = [word(activeInf), forms['ind.pass.praesens'][4]];
-  forms['imp2.pass'] = [f(stem, shortVowel, '', 'tor'), f(stem, shortVowel, '', 'tor'), null, f(stem, thirdVowel, '', 'ntor')];
+  forms['imp2.pass'] = [f(stem, middle, '', 'tor'), f(stem, middle, '', 'tor'), null, f(stem, third, '', 'ntor')];
 
   return {
     forms,
     inf: word(activeInf),
     infPass: f(stem, '', '', PASSIVE_INFINITIVE[conj]),
-    participle: f(stem, vowel(PARTICIPLE_VOWEL[conj]), '', 'ns'),
-    gerundStem: stem + vowel(PARTICIPLE_VOWEL[conj]) + 'nd'
+    participle: f(stem, IMPERFECT_VOWEL[conj], '', 'ns'),
+    gerundStem: `${stem}${bare(IMPERFECT_VOWEL[conj])}nd`
   };
+}
+
+/** dare hat (außer in „dās“ und „dā“) ein kurzes a: damus, dabō, datur. */
+function shortenDare(system, stem) {
+  const short = (cell) => cell && cell.map((part, i) => (i === 1 || i === 2 ? part.replace(/^ā/, 'a') : part));
+  for (const [key, cells] of Object.entries(system.forms)) {
+    system.forms[key] = cells.map((cell, i) =>
+      (key === 'ind.act.praesens' && i === 1) || (key === 'imp1.act' && i === 0) ? cell : short(cell)
+    );
+  }
+  system.forms['imp1.pass'][0] = system.inf = word(`${stem}are`);
+  system.infPass = f(stem, '', '', 'arī');
+  return system;
 }
 
 // ---------- unregelmäßige Verben ----------
@@ -92,21 +112,21 @@ const withEndings = (base, endings) => endings.map((e) => f(base, '', '', e));
 
 /** esse und seine Zusammensetzungen. „prod-“ steht vor Vokal. */
 function sumSystem(prefix) {
-  const join = (t) => (prefix === 'pro' && t.startsWith('e') ? 'prod' : prefix) + t;
+  const join = (t) => (bare(prefix) === 'pro' && t.startsWith('e') ? 'prōd' : prefix) + t;
   const make = (text) => text.split(' ').map((t) => word(join(t)));
   return {
     forms: {
       'ind.act.praesens': make('sum es est sumus estis sunt'),
-      'ind.act.imperfekt': make('eram eras erat eramus eratis erant'),
-      'ind.act.futur1': make('ero eris erit erimus eritis erunt'),
-      'sub.act.praesens': make('sim sis sit simus sitis sint'),
-      'sub.act.imperfekt': make('essem esses esset essemus essetis essent'),
+      'ind.act.imperfekt': make('eram erās erat erāmus erātis erant'),
+      'ind.act.futur1': make('erō eris erit erimus eritis erunt'),
+      'sub.act.praesens': make('sim sīs sit sīmus sītis sint'),
+      'sub.act.imperfekt': make('essem essēs esset essēmus essētis essent'),
       'imp1.act': make('es este'),
-      'imp2.act': make('esto esto estote sunto')
+      'imp2.act': make('estō estō estōte suntō')
     },
     inf: word(join('esse')),
     infPass: null,
-    participle: prefix === 'ab' || prefix === 'prae' ? word(`${prefix}sens`) : null,
+    participle: ['ab', 'prae'].includes(bare(prefix)) ? word(`${prefix}sēns`) : null,
     gerundStem: null
   };
 }
@@ -114,14 +134,14 @@ function sumSystem(prefix) {
 const POSSUM = {
   forms: {
     'ind.act.praesens': list('possum potes potest possumus potestis possunt'),
-    'ind.act.imperfekt': list('poteram poteras poterat poteramus poteratis poterant'),
-    'ind.act.futur1': list('potero poteris poterit poterimus poteritis poterunt'),
-    'sub.act.praesens': list('possim possis possit possimus possitis possint'),
-    'sub.act.imperfekt': list('possem posses posset possemus possetis possent')
+    'ind.act.imperfekt': list('poteram poterās poterat poterāmus poterātis poterant'),
+    'ind.act.futur1': list('poterō poteris poterit poterimus poteritis poterunt'),
+    'sub.act.praesens': list('possim possīs possit possīmus possītis possint'),
+    'sub.act.imperfekt': list('possem possēs posset possēmus possētis possent')
   },
   inf: word('posse'),
   infPass: null,
-  participle: word('potens'),
+  participle: word('potēns'),
   gerundStem: null
 };
 
@@ -130,92 +150,96 @@ function eoSystem(prefix) {
   const make = (text) => prefixed(prefix, text);
   return {
     forms: {
-      'ind.act.praesens': make('eo is it imus itis eunt'),
-      'ind.act.imperfekt': make('ibam ibas ibat ibamus ibatis ibant'),
-      'ind.act.futur1': make('ibo ibis ibit ibimus ibitis ibunt'),
-      'sub.act.praesens': make('eam eas eat eamus eatis eant'),
-      'sub.act.imperfekt': make('irem ires iret iremus iretis irent'),
-      'ind.pass.praesens': make('eor iris itur imur imini euntur'),
-      'ind.pass.imperfekt': make('ibar ibaris ibatur ibamur ibamini ibantur'),
-      'ind.pass.futur1': make('ibor iberis ibitur ibimur ibimini ibuntur'),
-      'sub.pass.praesens': make('ear earis eatur eamur eamini eantur'),
-      'sub.pass.imperfekt': make('irer ireris iretur iremur iremini irentur'),
-      'imp1.act': make('i ite'),
-      'imp2.act': make('ito ito itote eunto'),
-      'imp1.pass': make('ire imini'),
-      'imp2.pass': make('itor itor - euntor')
+      'ind.act.praesens': make('eō īs it īmus ītis eunt'),
+      'ind.act.imperfekt': make('ībam ībās ībat ībāmus ībātis ībant'),
+      'ind.act.futur1': make('ībō ībis ībit ībimus ībitis ībunt'),
+      'sub.act.praesens': make('eam eās eat eāmus eātis eant'),
+      'sub.act.imperfekt': make('īrem īrēs īret īrēmus īrētis īrent'),
+      'ind.pass.praesens': make('eor īris ītur īmur īminī euntur'),
+      'ind.pass.imperfekt': make('ībar ībāris ībātur ībāmur ībāminī ībantur'),
+      'ind.pass.futur1': make('ībor īberis ībitur ībimur ībiminī ībuntur'),
+      'sub.pass.praesens': make('ear eāris eātur eāmur eāminī eantur'),
+      'sub.pass.imperfekt': make('īrer īrēris īrētur īrēmur īrēminī īrentur'),
+      'imp1.act': make('ī īte'),
+      'imp2.act': make('ītō ītō ītōte euntō'),
+      'imp1.pass': make('īre īminī'),
+      'imp2.pass': make('ītor ītor - euntor')
     },
-    inf: word(`${prefix}ire`),
-    infPass: word(`${prefix}iri`),
-    participle: word(`${prefix}iens`),
+    inf: word(`${prefix}īre`),
+    infPass: word(`${prefix}īrī`),
+    participle: word(`${prefix}iēns`),
     gerundStem: `${prefix}eund`
   };
 }
 
 function feroSystem(prefix) {
   const make = (text) => prefixed(prefix, text);
+  const personal = (stem, endings, vowel) => endings.map((e) => f(stem, '', '', fit(vowel, e) + e));
   return {
     forms: {
-      'ind.act.praesens': make('fero fers fert ferimus fertis ferunt'),
-      'ind.pass.praesens': make('feror ferris fertur ferimur ferimini feruntur'),
-      'ind.act.imperfekt': withEndings(`${prefix}fereba`, ACT),
-      'ind.pass.imperfekt': withEndings(`${prefix}fereba`, PAS),
-      'ind.act.futur1': make('feram feres feret feremus feretis ferent'),
-      'ind.pass.futur1': make('ferar fereris feretur feremur feremini ferentur'),
-      'sub.act.praesens': make('feram feras ferat feramus feratis ferant'),
-      'sub.pass.praesens': make('ferar feraris feratur feramur feramini ferantur'),
-      'sub.act.imperfekt': withEndings(`${prefix}ferre`, ACT),
-      'sub.pass.imperfekt': withEndings(`${prefix}ferre`, PAS),
+      'ind.act.praesens': make('ferō fers fert ferimus fertis ferunt'),
+      'ind.pass.praesens': make('feror ferris fertur ferimur feriminī feruntur'),
+      'ind.act.imperfekt': personal(`${prefix}ferēb`, ACT, 'ā'),
+      'ind.pass.imperfekt': personal(`${prefix}ferēb`, PAS, 'ā'),
+      'ind.act.futur1': make('feram ferēs feret ferēmus ferētis ferent'),
+      'ind.pass.futur1': make('ferar ferēris ferētur ferēmur ferēminī ferentur'),
+      'sub.act.praesens': make('feram ferās ferat ferāmus ferātis ferant'),
+      'sub.pass.praesens': make('ferar ferāris ferātur ferāmur ferāminī ferantur'),
+      'sub.act.imperfekt': personal(`${prefix}ferr`, ACT, 'ē'),
+      'sub.pass.imperfekt': personal(`${prefix}ferr`, PAS, 'ē'),
       'imp1.act': make('fer ferte'),
-      'imp2.act': make('ferto ferto fertote ferunto'),
-      'imp1.pass': make('ferre ferimini'),
+      'imp2.act': make('fertō fertō fertōte feruntō'),
+      'imp1.pass': make('ferre feriminī'),
       'imp2.pass': make('fertor fertor - feruntor')
     },
     inf: word(`${prefix}ferre`),
-    infPass: word(`${prefix}ferri`),
-    participle: word(`${prefix}ferens`),
+    infPass: word(`${prefix}ferrī`),
+    participle: word(`${prefix}ferēns`),
     gerundStem: `${prefix}ferend`
   };
 }
+
+/** Stamm + Vokal + Personalendung mit der Kürzungsregel. */
+const personal = (stem, vowel) => ACT.map((e) => f(stem, '', '', fit(vowel, e) + e));
 
 function volitional(present, subjunctiveStem, infinitive, stem, imperatives) {
   return {
     forms: {
       'ind.act.praesens': list(present),
-      'ind.act.imperfekt': withEndings(`${stem}eba`, ACT),
-      'ind.act.futur1': ['am', 'es', 'et', 'emus', 'etis', 'ent'].map((e) => f(stem, '', '', e)),
-      'sub.act.praesens': withEndings(`${subjunctiveStem}i`, ACT),
-      'sub.act.imperfekt': withEndings(infinitive, ACT),
+      'ind.act.imperfekt': personal(`${stem}ēb`, 'ā'),
+      'ind.act.futur1': ['am', 'ēs', 'et', 'ēmus', 'ētis', 'ent'].map((e) => f(stem, '', '', e)),
+      'sub.act.praesens': personal(subjunctiveStem, 'ī'),
+      'sub.act.imperfekt': personal(infinitive.slice(0, -1), 'ē'),
       ...imperatives
     },
     inf: word(infinitive),
     infPass: null,
-    participle: f(stem, '', '', 'ens'),
+    participle: f(stem, '', '', 'ēns'),
     gerundStem: `${stem}end`
   };
 }
 
-const VOLO = () => volitional('volo vis vult volumus vultis volunt', 'vel', 'velle', 'vol', {});
+const VOLO = () => volitional('volō vīs vult volumus vultis volunt', 'vel', 'velle', 'vol', {});
 const NOLO = () =>
-  volitional('nolo non_vis non_vult nolumus non_vultis nolunt', 'nol', 'nolle', 'nol', {
-    'imp1.act': list('noli nolite'),
-    'imp2.act': list('nolito nolito nolitote nolunto')
+  volitional('nōlō nōn_vīs nōn_vult nōlumus nōn_vultis nōlunt', 'nōl', 'nōlle', 'nōl', {
+    'imp1.act': list('nōlī nōlīte'),
+    'imp2.act': list('nōlītō nōlītō nōlītōte nōluntō')
   });
 const MALO = () => {
-  const system = volitional('malo mavis mavult malumus mavultis malunt', 'mal', 'malle', 'mal', {});
-  return { ...system, participle: word('malens'), gerundStem: null };
+  const system = volitional('mālō māvīs māvult mālumus māvultis mālunt', 'māl', 'mālle', 'māl', {});
+  return { ...system, participle: word('mālēns'), gerundStem: null };
 };
 
 /** aio („sage“) hat nur wenige Formen. */
 const AIO = {
   forms: {
-    'ind.act.praesens': [word('aio'), word('ais'), word('ait'), null, word('aitis'), word('aiunt')],
-    'ind.act.imperfekt': withEndings('aieba', ACT),
-    'sub.act.praesens': [word('aiam'), word('aias'), word('aiat'), null, null, word('aiant')]
+    'ind.act.praesens': [word('āiō'), word('ais'), word('ait'), null, word('āitis'), word('āiunt')],
+    'ind.act.imperfekt': personal('āiēb', 'ā'),
+    'sub.act.praesens': [word('āiam'), word('āiās'), word('āiat'), null, null, word('āiant')]
   },
   inf: null,
   infPass: null,
-  participle: word('aiens'),
+  participle: word('āiēns'),
   gerundStem: null
 };
 
@@ -223,36 +247,38 @@ function fioSystem(prefix) {
   const make = (text) => prefixed(prefix, text);
   return {
     forms: {
-      'ind.act.praesens': make('fio fis fit fimus fitis fiunt'),
-      'ind.act.imperfekt': withEndings(`${prefix}fieba`, ACT),
-      'ind.act.futur1': make('fiam fies fiet fiemus fietis fient'),
-      'sub.act.praesens': make('fiam fias fiat fiamus fiatis fiant'),
-      'sub.act.imperfekt': withEndings(`${prefix}fiere`, ACT),
-      'imp1.act': make('fi fite')
+      'ind.act.praesens': make('fīō fīs fit fīmus fītis fīunt'),
+      'ind.act.imperfekt': personal(`${prefix}fīēb`, 'ā'),
+      'ind.act.futur1': make('fīam fīēs fīet fīēmus fīētis fīent'),
+      'sub.act.praesens': make('fīam fīās fīat fīāmus fīātis fīant'),
+      'sub.act.imperfekt': personal(`${prefix}fier`, 'ē'),
+      'imp1.act': make('fī fīte')
     },
-    inf: word(`${prefix}fieri`),
+    inf: word(`${prefix}fierī`),
     infPass: null,
-    participle: word(`${prefix}fiens`),
+    participle: word(`${prefix}fīēns`),
     gerundStem: null
   };
 }
 
 /** Liefert das Formensystem eines unregelmäßigen Verbs oder null. */
 function irregularSystem(p1, inf) {
-  if (p1 === 'sum' && inf === 'esse') return sumSystem('');
-  if (p1 === 'possum') return POSSUM;
-  if (inf.endsWith('esse') && p1.endsWith('sum')) {
-    const prefix = p1.slice(0, -3) === 'prod' ? 'pro' : p1.slice(0, -3);
-    return sumSystem(prefix);
+  const p = bare(p1);
+  const i = bare(inf);
+  if (p === 'sum' && i === 'esse') return sumSystem('');
+  if (p === 'possum') return POSSUM;
+  if (i.endsWith('esse') && p.endsWith('sum')) {
+    const prefix = p1.slice(0, -3);
+    return sumSystem(bare(prefix) === 'prod' ? prefix.slice(0, -1) : prefix);
   }
   // Alle Zusammensetzungen: ein Verb auf -eo mit Infinitiv -ire kann nur zu „ire“ gehören.
-  if (inf.endsWith('ire') && p1.endsWith('eo')) return eoSystem(p1.slice(0, -2));
-  if (inf.endsWith('ferre') && p1.endsWith('fero')) return feroSystem(p1.slice(0, -4));
-  if (p1 === 'volo' && inf === 'velle') return VOLO();
-  if (p1 === 'nolo') return NOLO();
-  if (p1 === 'malo' && inf === 'malle') return MALO();
-  if (p1.endsWith('fio') && inf.endsWith('fieri')) return fioSystem(p1.slice(0, -3));
-  if (p1 === 'aio') return AIO;
+  if (i.endsWith('ire') && p.endsWith('eo')) return eoSystem(p1.slice(0, -2));
+  if (i.endsWith('ferre') && p.endsWith('fero')) return feroSystem(p1.slice(0, -4));
+  if (p === 'volo' && i === 'velle') return VOLO();
+  if (p === 'nolo') return NOLO();
+  if (p === 'malo' && i === 'malle') return MALO();
+  if (p.endsWith('fio') && i.endsWith('fieri')) return fioSystem(p1.slice(0, -3));
+  if (p === 'aio') return AIO;
   return null;
 }
 
@@ -262,21 +288,23 @@ const DEPONENT = /(or)$/;
 
 /** Konjugation aus 1. Person und Infinitiv. */
 export function detectConjugation(p1, inf) {
-  if (DEPONENT.test(p1)) {
-    if (inf.endsWith('ari')) return { conj: 'a', stem: inf.slice(0, -3), deponent: true };
-    if (inf.endsWith('eri') && p1.endsWith('eor')) return { conj: 'e', stem: inf.slice(0, -3), deponent: true };
-    if (inf.endsWith('iri')) return { conj: 'i', stem: inf.slice(0, -3), deponent: true };
-    if (inf.endsWith('i')) {
-      return { conj: p1.endsWith('ior') ? 'gemischt' : 'kons', stem: inf.slice(0, -1), deponent: true };
-    }
+  const p = bare(p1);
+  const i = bare(inf);
+  const found = (conj, cut, extra) => ({ conj, stem: inf.slice(0, -cut), ...extra });
+  if (DEPONENT.test(p)) {
+    const deponent = { deponent: true };
+    if (i.endsWith('ari')) return found('a', 3, deponent);
+    if (i.endsWith('eri') && p.endsWith('eor')) return found('e', 3, deponent);
+    if (i.endsWith('iri')) return found('i', 3, deponent);
+    if (i.endsWith('i')) return found(p.endsWith('ior') ? 'gemischt' : 'kons', 1, deponent);
     return null;
   }
-  if (inf.endsWith('are')) return { conj: 'a', stem: inf.slice(0, -3) };
-  if (inf.endsWith('ire')) return { conj: 'i', stem: inf.slice(0, -3) };
-  if (inf.endsWith('ere')) {
-    if (p1.endsWith('eo')) return { conj: 'e', stem: inf.slice(0, -3) };
-    if (p1.endsWith('io')) return { conj: 'gemischt', stem: inf.slice(0, -3) };
-    return { conj: 'kons', stem: inf.slice(0, -3) };
+  if (i.endsWith('are')) return found('a', 3);
+  if (i.endsWith('ire')) return found('i', 3);
+  if (i.endsWith('ere')) {
+    if (p.endsWith('eo')) return found('e', 3);
+    if (p.endsWith('io')) return found('gemischt', 3);
+    return found('kons', 3);
   }
   return null;
 }
@@ -293,45 +321,57 @@ export const CONJUGATION_NAMES = {
 // ---------- Zusammenbau ----------
 
 const PERFECT_ENDINGS = {
-  'ind.act.perfekt': ['i', 'isti', 'it', 'imus', 'istis', 'erunt'],
-  'ind.act.plusquamperfekt': ['eram', 'eras', 'erat', 'eramus', 'eratis', 'erant'],
-  'ind.act.futur2': ['ero', 'eris', 'erit', 'erimus', 'eritis', 'erint'],
-  'sub.act.perfekt': ['erim', 'eris', 'erit', 'erimus', 'eritis', 'erint'],
-  'sub.act.plusquamperfekt': ['issem', 'isses', 'isset', 'issemus', 'issetis', 'issent']
+  'ind.act.perfekt': ['ī', 'istī', 'it', 'imus', 'istis', 'ērunt'],
+  'ind.act.plusquamperfekt': ['eram', 'erās', 'erat', 'erāmus', 'erātis', 'erant'],
+  'ind.act.futur2': ['erō', 'eris', 'erit', 'erimus', 'eritis', 'erint'],
+  'sub.act.perfekt': ['erim', 'erīs', 'erit', 'erīmus', 'erītis', 'erint'],
+  'sub.act.plusquamperfekt': ['issem', 'issēs', 'isset', 'issēmus', 'issētis', 'issent']
 };
 
 const COMPOUND = {
   perfekt: ['ind', 'sum es est sumus estis sunt'],
-  plusquamperfekt: ['ind', 'eram eras erat eramus eratis erant'],
-  futur2: ['ind', 'ero eris erit erimus eritis erunt']
+  plusquamperfekt: ['ind', 'eram erās erat erāmus erātis erant'],
+  futur2: ['ind', 'erō eris erit erimus eritis erunt']
 };
 const COMPOUND_SUBJUNCTIVE = {
-  perfekt: 'sim sis sit simus sitis sint',
-  plusquamperfekt: 'essem esses esset essemus essetis essent'
+  perfekt: 'sim sīs sit sīmus sītis sint',
+  plusquamperfekt: 'essem essēs esset essēmus essētis essent'
 };
 
 /** amatus sum … amati sumus */
 function compoundCells(stem, auxiliary) {
-  return auxiliary.split(' ').map((aux, i) => f(stem, '', '', `${i < 3 ? 'us' : 'i'} ${aux}`));
+  return auxiliary.split(' ').map((aux, i) => f(stem, '', '', `${i < 3 ? 'us' : 'ī'} ${aux}`));
 }
 
 const PRESENT_KEYS = Object.keys(regularPresentSystem('a', 'x').forms);
 
 const SHORT_IMPERATIVE = /(dico|duco)$/;
 
+/** Zellen ohne Längenzeichen. */
+const bareCells = (cells) => cells.map((cell) => cell && cell.map(bare));
+
 /**
  * Alle Formen eines Verbs.
- * options: { noPassive, onlyThird } – aus den Wörterbuchdaten.
+ * options: { noPassive, onlyThird } – aus den Wörterbuchdaten; marks: Längenzeichen behalten.
  */
 export function conjugateVerb(parts, options = {}) {
+  const result = build(parts, options);
+  if (options.marks ?? MACRONS) return result;
+  const forms = Object.fromEntries(Object.entries(result.forms).map(([key, cells]) => [key, bareCells(cells)]));
+  return { ...result, forms };
+}
+
+function build(parts, options) {
   const p1 = parts.p1;
   const inf = parts.inf ?? '';
-  const perf = p1 === 'aio' ? '' : parts.perf ?? '';
+  const perf = bare(p1) === 'aio' ? '' : parts.perf ?? '';
   const sup = parts.sup ?? '';
+  const first = bare(p1);
+  const compoundPerfect = bare(perf).endsWith(' sum');
 
   // Nur im Perfekt vorhanden: coepi, memini, odi.
-  if (p1.endsWith('i') && (!inf || inf.endsWith('isse'))) return perfectOnly(p1, sup, options);
-  if (options.onlyThird === undefined && /(et|at|it)$/.test(p1) && /re$/.test(inf)) {
+  if (first.endsWith('i') && (!inf || bare(inf).endsWith('isse'))) return perfectOnly(p1, sup, options);
+  if (options.onlyThird === undefined && /(et|at|it)$/.test(first) && /re$/.test(bare(inf))) {
     return impersonal(p1, inf, perf, options);
   }
 
@@ -344,18 +384,19 @@ export function conjugateVerb(parts, options = {}) {
     ({ conj } = detected);
     deponent = Boolean(detected.deponent);
     system = regularPresentSystem(conj, detected.stem);
+    if (conj === 'a' && !deponent && first.endsWith('do') && inf.endsWith('are')) system = shortenDare(system, detected.stem);
   }
 
-  const semiDeponent = !deponent && perf.endsWith(' sum');
-  const participleStem = perf.endsWith(' sum') ? perf.slice(0, -6) : sup.replace(/u[msr]$|um$|us$/, '');
-  const perfectStem = perf && !perf.endsWith(' sum') ? perf.replace(/i$/, '') : '';
-  const passiveParticipleStem = perf.endsWith(' sum') || sup ? participleStem : '';
+  const semiDeponent = !deponent && compoundPerfect;
+  const participleStem = compoundPerfect ? perf.slice(0, -6) : sup.replace(/u[msr]$|um$|us$/, '');
+  const perfectStem = perf && !compoundPerfect ? perf.replace(/[iī]$/, '') : '';
+  const passiveParticipleStem = compoundPerfect || sup ? participleStem : '';
   const futureStem = options.futureStem ?? (sup && sup.endsWith('um') ? sup.slice(0, -2) : participleStem);
 
   const out = { ...system.forms };
 
   // facio, calefacio: das Passiv im Präsensstamm ist fio (-ficio bleibt regelmäßig).
-  const factitive = p1.endsWith('facio') ? p1.slice(0, -5) : null;
+  const factitive = first.endsWith('facio') ? p1.slice(0, -5) : null;
   if (factitive !== null) {
     for (const key of PRESENT_KEYS.filter((k) => k.includes('.pass'))) {
       const source = fioSystem(factitive).forms[key.replace('.pass', '.act')];
@@ -365,16 +406,16 @@ export function conjugateVerb(parts, options = {}) {
   }
 
   // Verkürzte Imperative: dic, duc, fac.
-  if (SHORT_IMPERATIVE.test(p1) && conj === 'kons') out['imp1.act'] = [word(p1.slice(0, -1)), out['imp1.act'][1]];
-  if (p1 === 'facio') out['imp1.act'] = [word('fac'), out['imp1.act'][1]];
+  if (SHORT_IMPERATIVE.test(first) && conj === 'kons') out['imp1.act'] = [word(p1.slice(0, -1)), out['imp1.act'][1]];
+  if (first === 'facio') out['imp1.act'] = [word('fac'), out['imp1.act'][1]];
 
   // ---- Perfektstamm, Aktiv ----
   if (perfectStem) {
     for (const [key, endings] of Object.entries(PERFECT_ENDINGS)) out[key] = endings.map((e) => f(perfectStem, '', '', e));
-    // „ii“ (ire): vor „is“ verschmelzen die beiden i (isti, issem).
-    if (system.forms && /(^|[a-z])i$/.test(perfectStem) && p1.endsWith('eo') && conj === 'unregelmaessig') {
+    // „ii“ (ire): vor „is“ verschmelzen die beiden i (īstī, īssem).
+    if (system.forms && bare(perfectStem).endsWith('i') && first.endsWith('eo') && conj === 'unregelmaessig') {
       for (const key of ['ind.act.perfekt', 'sub.act.plusquamperfekt']) {
-        out[key] = out[key].map((c) => (cellText(c).includes('iis') ? word(cellText(c).replace('iis', 'is')) : c));
+        out[key] = out[key].map((c) => (bare(cellText(c)).includes('iis') ? word(cellText(c).replace(/[iī]is/, 'īs')) : c));
       }
     }
   }
@@ -388,7 +429,7 @@ export function conjugateVerb(parts, options = {}) {
       out[`sub.${voice}.${tense}`] = compoundCells(passiveParticipleStem, aux);
     }
   }
-  if (p1 === 'fio') {
+  if (first === 'fio') {
     for (const [tense, [, aux]] of Object.entries(COMPOUND)) out[`ind.act.${tense}`] = compoundCells('fact', aux);
     for (const [tense, aux] of Object.entries(COMPOUND_SUBJUNCTIVE)) out[`sub.act.${tense}`] = compoundCells('fact', aux);
   }
@@ -409,7 +450,8 @@ export function conjugateVerb(parts, options = {}) {
   }
 
   // ---- Infinitive, Partizipien, Gerundium, Supinum ----
-  const future = futureStem ? `${futureStem}ur` : p1 === 'sum' || (system.inf && system.inf[0].endsWith('esse')) ? `${p1.replace(/sum$/, '')}futur` : '';
+  const toBe = first === 'sum' || (system.inf && bare(system.inf[0]).endsWith('esse'));
+  const future = futureStem ? `${futureStem}ūr` : toBe ? `${p1.replace(/sum$/, '')}futūr` : '';
   const infinitive = deponent ? system.infPass : system.inf;
   out.inf = [
     infinitive,
@@ -417,24 +459,24 @@ export function conjugateVerb(parts, options = {}) {
       ? word(cellText(out['sub.act.plusquamperfekt'][0]).slice(0, -1))
       : passiveParticipleStem && (deponent || semiDeponent)
         ? f(passiveParticipleStem, '', '', 'um esse')
-        : p1 === 'fio'
+        : first === 'fio'
           ? word('factum esse')
           : null,
-    p1 === 'fio' ? word('factum iri') : future ? f(future, '', '', 'um esse') : null,
-    !deponent && transitive ? (factitive !== null ? word(`${factitive}fieri`) : system.infPass) : null,
+    first === 'fio' ? word('factum īrī') : future ? f(future, '', '', 'um esse') : null,
+    !deponent && transitive ? (factitive !== null ? word(`${factitive}fierī`) : system.infPass) : null,
     !deponent && !semiDeponent && transitive && passiveParticipleStem ? f(passiveParticipleStem, '', '', 'um esse') : null,
-    !deponent && !semiDeponent && transitive && sup ? f(sup, '', '', ' iri') : null
+    !deponent && !semiDeponent && transitive && sup ? f(sup, '', '', ' īrī') : null
   ];
   out.part = [
     system.participle,
     passiveParticipleStem && (deponent || semiDeponent || transitive) ? f(passiveParticipleStem, '', '', 'us') : null,
-    future && p1 !== 'fio' ? f(future, '', '', 'us') : null
+    future && first !== 'fio' ? f(future, '', '', 'us') : null
   ];
   if (system.gerundStem) {
-    out.gerund = ['i', 'o', 'um', 'o'].map((e) => f(system.gerundStem, '', '', e));
+    out.gerund = ['ī', 'ō', 'um', 'ō'].map((e) => f(system.gerundStem, '', '', e));
     out.gerundive = [transitive || deponent ? f(system.gerundStem, '', '', 'us') : null];
   }
-  if (sup && sup.endsWith('um')) out.supine = [word(sup), word(sup.slice(0, -1))];
+  if (sup && sup.endsWith('um')) out.supine = [word(sup), word(`${sup.slice(0, -2)}ū`)];
 
   return { conj, deponent, semiDeponent, forms: out };
 }
@@ -443,13 +485,13 @@ function perfectOnly(p1, sup, options) {
   const stem = p1.slice(0, -1);
   const forms = {};
   for (const [key, endings] of Object.entries(PERFECT_ENDINGS)) forms[key] = endings.map((e) => f(stem, '', '', e));
-  if (p1 === 'memini') forms['imp2.act'] = [word('memento'), word('memento'), word('mementote'), null];
-  const future = options.futureStem ?? (sup ? sup.slice(0, -2) : '');
+  if (bare(p1) === 'memini') forms['imp2.act'] = [word('mementō'), word('mementō'), word('mementōte'), null];
+  const future = options.futureStem || sup ? `${options.futureStem ?? sup.slice(0, -2)}ūr` : '';
   // Die Perfektformen haben Gegenwartsbedeutung: meminisse = sich erinnern.
   const infinitive = word(`${stem}isse`);
-  const perfectName = p1 === 'coepi';
-  forms.inf = [perfectName ? null : infinitive, perfectName ? infinitive : null, future ? f(future, '', '', 'urum esse') : null, null, null, null];
-  forms.part = [p1 === 'memini' ? word('meminens') : null, null, future ? f(future, '', '', 'urus') : null];
+  const perfectName = bare(p1) === 'coepi';
+  forms.inf = [perfectName ? null : infinitive, perfectName ? infinitive : null, future ? f(future, '', '', 'um esse') : null, null, null, null];
+  forms.part = [bare(p1) === 'memini' ? word('meminēns') : null, null, future ? f(future, '', '', 'us') : null];
   return { conj: 'unregelmaessig', deponent: false, semiDeponent: false, perfectOnly: true, forms };
 }
 
@@ -457,17 +499,17 @@ function perfectOnly(p1, sup, options) {
 function impersonal(p1, inf, perf, options) {
   // Von der 3. Person auf die 1. schließen, regelmäßig bilden und nur die 3. Person behalten.
   const stem = inf.slice(0, -3);
-  const conj = inf.endsWith('are') ? 'a' : inf.endsWith('ire') ? 'i' : p1.endsWith('et') ? 'e' : 'kons';
+  const conj = bare(inf).endsWith('are') ? 'a' : bare(inf).endsWith('ire') ? 'i' : bare(p1).endsWith('et') ? 'e' : 'kons';
   const system = regularPresentSystem(conj, stem);
   const forms = {};
   // licet und decet haben auch „licent, decent“.
-  const plural = /(lic|dec)et$/.test(p1);
+  const plural = /(lic|dec)et$/.test(bare(p1));
   const third = (cells) => cells.map((c, i) => (i === 2 || (i === 5 && plural) ? c : null));
   for (const [key, cells] of Object.entries(system.forms)) {
     if (!key.includes('.pass') && !key.startsWith('imp')) forms[key] = third(cells);
   }
-  const perfectStem = perf.replace(/it$|i$/, '');
-  if (perfectStem && !perf.endsWith(' est')) {
+  const perfectStem = perf.replace(/it$|[iī]$/, '');
+  if (perfectStem && !bare(perf).endsWith(' est')) {
     for (const [key, endings] of Object.entries(PERFECT_ENDINGS)) forms[key] = third(endings.map((e) => f(perfectStem, '', '', e)));
   }
   forms.inf = [system.inf, perfectStem ? word(`${perfectStem}isse`) : null, null, null, null, null];

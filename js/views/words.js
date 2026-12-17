@@ -10,6 +10,7 @@ import { guessFromForm, parseStemForms } from '../grammar/guess.js';
 import { lexemeForms } from '../grammar/morph/index.js';
 import { formSections, classification } from '../grammar/morph/tables.js';
 import { pronounTables } from '../grammar/tables.js';
+import { MACRONS, bare } from '../core/macrons.js';
 import * as trainer from './trainer.js';
 import * as lesson from './lesson.js';
 
@@ -95,7 +96,7 @@ function browse(words) {
 }
 
 const meaningShort = (text) => text.split(/[;,(]/)[0].trim();
-const entryKey = (entry) => `${entry.kind}|${(entry.lexeme?.pp?.slice(0, 2) ?? []).join(',').toLowerCase()}`;
+const entryKey = (entry) => `${entry.kind}|${bare((entry.lexeme?.pp?.slice(0, 2) ?? []).join(',').toLowerCase())}`;
 
 /** Treffer aus dem Grundwortschatz und dem großen Verzeichnis, genaue Formen zuerst. */
 function lookup(words, big, query) {
@@ -288,7 +289,9 @@ function search(data, words, query) {
 const DEFAULT_SECTIONS = { verb: ['indikativ'], noun: ['deklination'], adjective: ['positiv'] };
 const VOICES = [{ value: 'act', label: 'Aktiv' }, { value: 'pass', label: 'Passiv' }];
 
-const cellsOf = (tables) => tables.flatMap((t) => t.rows.flatMap((row) => row.cells.map((cell) => cell.text.toLowerCase())));
+// Gesucht wird ohne Längenzeichen, darum auch die Zellen ohne vergleichen.
+const plainCell = (text) => bare(text.toLowerCase());
+const cellsOf = (tables) => tables.flatMap((t) => t.rows.flatMap((row) => row.cells.map((cell) => plainCell(cell.text))));
 
 /**
  * Auswahl der Abschnitte (Indikativ, Konjunktiv …) und darunter die Tabellen.
@@ -313,7 +316,7 @@ export function formBrowser(result, highlight = '') {
   const output = h('div', { class: 'forms', 'aria-live': 'polite' });
 
   const mark = () => {
-    for (const cell of output.querySelectorAll('td')) cell.classList.toggle('found', cell.textContent.toLowerCase() === highlight);
+    for (const cell of output.querySelectorAll('td')) cell.classList.toggle('found', plainCell(cell.textContent) === highlight);
   };
   const show = () => {
     clear(
@@ -362,12 +365,10 @@ export function formBrowser(result, highlight = '') {
 }
 
 function principalLine(result, entry) {
-  if (result.type === 'verb') {
-    const [p1, inf, perf, sup] = entry.lexeme.pp;
-    return [p1, inf, perf, sup].filter(Boolean).join(', ');
-  }
-  if (result.type === 'noun') return `${entry.lexeme.pp.join(', ')}${entry.lexeme.gender ? ` ${entry.lexeme.gender.charAt(0)}.` : ''}`;
-  return entry.lexeme.pp.join(', ');
+  const pp = (MACRONS && entry.lexeme.mpp) || entry.lexeme.pp;
+  if (result.type === 'verb') return pp.filter(Boolean).join(', ');
+  if (result.type === 'noun') return `${pp.join(', ')}${entry.lexeme.gender ? ` ${entry.lexeme.gender.charAt(0)}.` : ''}`;
+  return pp.join(', ');
 }
 
 function wordPage(data, id) {
@@ -435,9 +436,11 @@ export function ownLexeme(type, values, gender) {
   if (INPUTS[type].some((field) => !/^[a-z]*( sum)?$/.test(clean(field.id)))) {
     throw new Error('Bitte nur lateinische Buchstaben eingeben (beim Deponens: „locutus sum“).');
   }
-  if (type === 'verb') return { type, pp: ['p1', 'inf', 'perf', 'sup'].map(clean) };
-  if (type === 'noun') return { type, pp: [clean('nom'), clean('gen')], gender };
-  const pp = ['m', 'f', 'n'].map(clean).filter(Boolean);
+  // Selbst gesetzte Längenzeichen bleiben erhalten, wenn sie angezeigt werden sollen.
+  const typed = (id) => (MACRONS ? (values[id] ?? '').normalize('NFC').trim().toLowerCase() : clean(id));
+  if (type === 'verb') return { type, pp: ['p1', 'inf', 'perf', 'sup'].map(typed) };
+  if (type === 'noun') return { type, pp: [typed('nom'), typed('gen')], gender };
+  const pp = ['m', 'f', 'n'].map(typed).filter(Boolean);
   if (pp.length < 2) throw new Error('Gib mindestens zwei Formen an, z. B. „brevis, breve“ oder „audax, audacis“.');
   return { type, pp };
 }

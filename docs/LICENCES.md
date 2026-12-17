@@ -32,7 +32,7 @@ Nennung der Quellen und unter gleichen Bedingungen.
   maschinenlesbarer Fassung von <https://kaikki.org/dictionary/Latin/>. Erzeugt mit
   wiktextract: Tatu Ylonen, *Wiktextract: Wiktionary as Machine-Readable Structured Data*,
   LREC 2022.
-- **Änderungen:** nur die Stammformen übernommen, Längenzeichen entfernt, Formen nach eigenen
+- **Änderungen:** nur die Stammformen (samt Längenzeichen) übernommen, Formen nach eigenen
   Regeln gebildet, deutsche Bedeutungen ergänzt (`tools/vocab/`, für dieses Projekt formuliert).
 - **Gegenprobe der Bedeutungen in `words.json`:** [deutsches Wiktionary](https://de.wiktionary.org/).
   In `words.json` wurde daraus nichts übernommen.

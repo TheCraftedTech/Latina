@@ -1,5 +1,12 @@
 # Änderungen
 
+## 1.5.0 – 17.12.2026
+
+- Längenzeichen (ā, ē, ī, ō, ū) zuschaltbar: Wörter, Formentabellen, Aufgaben, Spiele und
+  Arbeitsblätter; für 40 986 der 41 050 Wörter gegen das Wiktionary geprüft
+- Korrigiert: „dare“ hat jetzt überall das richtige kurze a
+- Der große Wortschatz enthält 36 Nomen mehr (i-Stämme und gemischte Deklination)
+
 ## 1.4.0 – 17.12.2026
 
 - Vier neue Tafelaktionen: Quizwand, Satz-Detektiv, Sortierkisten und „Wer ist dran?“

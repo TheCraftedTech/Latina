@@ -2,6 +2,7 @@
 // unregelmäßige stehen ausdrücklich in den Daten.
 
 import { conjugateVerb } from './morph/verb.js';
+import { bare, hasMarks } from '../core/macrons.js';
 
 // Die drei Zeiten des Anfangsunterrichts; aus ihnen bestehen auch die festen Grammatiktabellen.
 export const BASIC_TENSES = ['praesens', 'imperfekt', 'perfekt'];
@@ -24,6 +25,9 @@ function makeForm(parts) {
   return { text: segments.map((s) => s.text).join(''), segments };
 }
 
+// „dare“ (und circumdare) hat ein kurzes a: damus, dabam – lang nur in „dās“ und „dā“.
+const shortA = (verb) => verb.conjugation === 'a' && verb.stem.endsWith('d') && bare(verb.perfectStem).endsWith('ded');
+
 const SEGMENT_KINDS = ['stem', 'vowel', 'sign', 'ending'];
 const machine = new WeakMap();
 
@@ -34,7 +38,7 @@ function allForms(verb, paradigms) {
     const first = (tense) => conjugate(verb, paradigms, tense)[0].text;
     result = conjugateVerb(
       isDeponent(verb)
-        ? { p1: verb.p1, inf: verb.id, perf: verb.perf }
+        ? { p1: verb.p1, inf: infinitive(verb, paradigms), perf: verb.perf }
         : { p1: first('praesens'), inf: infinitive(verb, paradigms), perf: first('perfekt'), sup: verb.sup ?? '' }
     );
     machine.set(verb, result);
@@ -56,18 +60,23 @@ export function conjugate(verb, paradigms, tense = 'praesens', { mood = 'ind', v
     return cells.map((cell) => makeForm(cell.map((text, i) => [text, SEGMENT_KINDS[i]])));
   }
   const endings = paradigms.endings[tense];
+  // Ob die Daten Längenzeichen führen, sieht man an der Endung -ō.
+  const marked = hasMarks(paradigms.endings.praesens[0]);
 
   if (tense === 'perfekt') {
     // ire: vor „is“ verschmelzen die beiden i (ii, isti, iit).
-    const stemFor = (ending) =>
-      isIrregular(verb) && verb.perfectStem === 'i' && ending.startsWith('is') ? '' : verb.perfectStem;
-    return endings.map((ending) => makeForm([[stemFor(ending), 'stem'], [ending, 'ending']]));
+    const contracted = (ending) => isIrregular(verb) && verb.perfectStem === 'i' && bare(ending).startsWith('is');
+    return endings.map((ending) =>
+      contracted(ending)
+        ? makeForm([[marked ? ending.replace(/^i/, 'ī') : ending, 'ending']])
+        : makeForm([[verb.perfectStem, 'stem'], [ending, 'ending']])
+    );
   }
 
   if (isIrregular(verb)) {
     return verb.forms[tense].map((text, i) => {
       // eo, fero, volo, nolo, malo enden in der 1. Person auf -o.
-      const ending = i === 0 && text.endsWith('o') ? 'o' : IRREGULAR_ENDINGS[i];
+      const ending = i === 0 && /[oō]$/.test(text) ? text.slice(-1) : IRREGULAR_ENDINGS[i];
       if (!text.endsWith(ending)) return makeForm([[text, 'stem']]);
       return makeForm([[text.slice(0, -ending.length), 'stem'], [ending, 'ending']]);
     });
@@ -76,14 +85,17 @@ export function conjugate(verb, paradigms, tense = 'praesens', { mood = 'ind', v
   const conjugation = paradigms.conjugations[verb.conjugation];
   if (!conjugation) throw new Error(`Unbekannte Konjugation: ${verb.conjugation}`);
 
+  const vowel = (text, second) => (shortA(verb) && !second ? bare(text) : text);
+
   return endings.map((ending, i) => {
     if (tense === 'praesens') {
-      return makeForm([[verb.stem, 'stem'], [conjugation.praesensVowels[i], 'vowel'], [ending, 'ending']]);
+      return makeForm([[verb.stem, 'stem'], [vowel(conjugation.praesensVowels[i], i === 1), 'vowel'], [ending, 'ending']]);
     }
     return makeForm([
       [verb.stem, 'stem'],
-      [conjugation.imperfektVowel, 'vowel'],
-      ['ba', 'sign'],
+      [vowel(conjugation.imperfektVowel), 'vowel'],
+      // Vor -m, -t und -nt ist das a kurz.
+      [marked && !['m', 't', 'nt'].includes(ending) ? 'bā' : 'ba', 'sign'],
       [ending, 'ending']
     ]);
   });
@@ -92,12 +104,15 @@ export function conjugate(verb, paradigms, tense = 'praesens', { mood = 'ind', v
 /** [Singular, Plural] oder null, wenn das Verb keinen Imperativ hat. */
 export function imperative(verb, paradigms) {
   if (verb.imperative !== undefined) return verb.imperative;
-  return paradigms.conjugations[verb.conjugation].imperative.map((ending) => verb.stem + ending);
+  return paradigms.conjugations[verb.conjugation].imperative.map(
+    (ending, plural) => verb.stem + (shortA(verb) && plural ? bare(ending) : ending)
+  );
 }
 
 export function infinitive(verb, paradigms) {
-  if (isIrregular(verb) || isDeponent(verb)) return verb.id;
-  return verb.stem + paradigms.conjugations[verb.conjugation].infinitive;
+  if (isIrregular(verb) || isDeponent(verb)) return verb.inf ?? verb.id;
+  const ending = paradigms.conjugations[verb.conjugation].infinitive;
+  return verb.stem + (shortA(verb) ? bare(ending) : ending);
 }
 
 /** Stammformen für die Anzeige, z. B. „amare, amo, amavi“. */

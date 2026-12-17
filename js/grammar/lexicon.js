@@ -3,6 +3,7 @@ import { conjugate, infinitive, isIrregular, principalParts } from './verbs.js';
 import { decline, declineAdjective } from './nouns.js';
 import { lexemeForms, declineAdjectiveForms } from './morph/index.js';
 import { participleParts, participleForms, TENSE_NAMES } from './morph/tables.js';
+import { bare, hasMarks, shown } from '../core/macrons.js';
 
 const GENDER_NAMES = { m: 'maskulin', f: 'feminin', n: 'neutrum' };
 const NUMBER_NAMES = { sg: 'Singular', pl: 'Plural' };
@@ -11,13 +12,13 @@ const PERSONAL_WORDS = ['ich', 'du', 'wir', 'ihr'];
 const PERSON_NAMES = ['1. Person Singular', '2. Person Singular', '3. Person Singular', '1. Person Plural', '2. Person Plural', '3. Person Plural'];
 const FULL_CASE_NAMES = ['Nominativ', 'Genitiv', 'Dativ', 'Akkusativ', 'Ablativ', 'Vokativ'];
 const PRONOUN_HEADS = {
-  personal: { la: 'ego, tu, nos, vos', de: 'ich, du, wir, ihr' },
+  personal: { la: 'ego, tū, nōs, vōs', de: 'ich, du, wir, ihr' },
   'is-ea-id': { la: 'is, ea, id', de: 'er, sie, es; dieser, diese, dieses' },
   hic: { la: 'hic, haec, hoc', de: 'dieser, diese, dieses (hier)' }
 };
 const WORD_KINDS = ['Verb', 'Nomen', 'Adjektiv'];
 
-const headOf = (la) => la.split(/[\s,;:(]+/)[0].toLowerCase();
+const headOf = (la) => bare(la.split(/[\s,;:(]+/)[0].toLowerCase());
 
 /** Die geprüften Wörter der App als Stammformen, wie im großen Wörterbuch. */
 function curatedEntries(data) {
@@ -29,7 +30,7 @@ function curatedEntries(data) {
       // Bei „ferre“ und „ire“ gehört das Supinum (latum, itum) zum Merken dazu.
       la: [principalParts(verb, data.paradigms), isIrregular(verb) ? verb.sup : ''].filter(Boolean).join(', '),
       de: verb.de.inf,
-      key: first('praesens'),
+      key: bare(first('praesens')),
       lexeme: { type: 'verb', pp: [first('praesens'), infinitive(verb, data.paradigms), first('perfekt'), isIrregular(verb) ? verb.sup ?? '' : ''] }
     };
   });
@@ -40,7 +41,7 @@ function curatedEntries(data) {
       kind: 'Nomen',
       la: `${noun.nom}, ${genitive} ${noun.gender}.`,
       de: noun.de,
-      key: noun.nom.toLowerCase(),
+      key: bare(noun.nom.toLowerCase()),
       lexeme: { type: 'noun', pp: [noun.nom, genitive], gender: noun.gender }
     };
   });
@@ -52,7 +53,7 @@ function curatedEntries(data) {
       kind: 'Adjektiv',
       la: pp.join(', '),
       de: adjective.de,
-      key: pp[0].toLowerCase(),
+      key: bare(pp[0].toLowerCase()),
       lexeme: { type: 'adjective', pp }
     };
   });
@@ -65,7 +66,7 @@ function pronounEntries(data) {
       la: pronoun.title.split(' (')[0].split(' –')[0],
       de: pronoun.title.match(/\((.*)\)/)?.[1] ?? pronoun.title.split('– ')[1] ?? ''
     };
-    return { id: `pronomen-${pronoun.id}`, kind: 'Pronomen', la: head.la, de: head.de, key: headOf(head.la), pronoun };
+    return { id: `pronomen-${pronoun.id}`, kind: 'Pronomen', la: shown(head.la), de: head.de, key: headOf(head.la), pronoun };
   });
 }
 
@@ -95,7 +96,7 @@ export function buildLexicon(data, dictionary = null) {
     // Pronomen mit eigenen Tabellen (ego, is, hic …) stehen schon da.
     if (source.pron) continue;
     // Die erste Stammform, nicht die Anzeige: bei Verben steht dort der Infinitiv vorn.
-    const key = source.pp ? source.pp[0].toLowerCase() : headOf(source.la);
+    const key = source.pp ? bare(source.pp[0].toLowerCase()) : headOf(source.la);
     const lexeme = source.pp ? source : null;
     const known = byKey.get(`${source.k}|${key}`);
     if (known) {
@@ -158,7 +159,8 @@ function verbForms(result, add) {
   for (const participle of participleParts(result)) {
     genderedForms(participleForms(participle), add, `${participle.title}:`);
     if (participle.id !== 'ppa') continue;
-    add(join(declineAdjectiveForms(participle.pp).m.sg[4]), `${participle.title}: Ablativ Singular als Eigenschaftswort`);
+    const adjective = declineAdjectiveForms(participle.pp, { marks: participle.pp.some(hasMarks) });
+    add(join(adjective.m.sg[4]), `${participle.title}: Ablativ Singular als Eigenschaftswort`);
   }
 }
 
@@ -201,7 +203,7 @@ function formIndex(lexicon) {
     const add = (form, analysis) => {
       // „vestri / vestrum“ sind zwei Formen in einer Zelle.
       for (const part of form.split('/')) {
-        const key = part.trim().toLowerCase();
+        const key = bare(part.trim().toLowerCase());
         if (!key || key === '–') continue;
         let hits = index.get(key);
         if (!hits) index.set(key, (hits = new Map()));

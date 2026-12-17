@@ -3,6 +3,7 @@ import { byId } from '../../core/data.js';
 import { CASE_IDS, NUMBER_IDS } from '../../grammar/nouns.js';
 import { pronounTables } from '../../grammar/tables.js';
 import { choice, fixedChoice, assignment, connection, cloze, unique } from '../helpers.js';
+import { bare } from '../../core/macrons.js';
 
 const GENDER_IDS = ['m', 'f', 'n'];
 const GENDER_NAMES = { m: 'maskulin', f: 'feminin', n: 'neutrum' };
@@ -82,7 +83,8 @@ const sentenceText = (s, gap = s.answer) => `${s.before} ${gap} ${s.after}`;
 const rule = (ctx, s) =>
   `${s.answer}: Genus und Numerus vom Bezugswort ${s.noun} (${GENDER_NAMES[s.gender]}, ${numberName(s.number)}), ` +
   `der Kasus aus dem Relativsatz (${caseName(ctx, s.case)}). ${s.de}`;
-const allForms = (ctx) => unique(pronounForms(ctx.data, 'qui').map((e) => e.form));
+// Die Sätze stehen ohne Längenzeichen da, also auch die Antworten – sonst gälte „quō“ neben „quo“.
+const allForms = (ctx) => unique(pronounForms(ctx.data, 'qui').map((e) => bare(e.form)));
 
 export const relativ = {
   mc(ctx) {

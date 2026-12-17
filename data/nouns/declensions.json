@@ -12,15 +12,15 @@
   ],
   "genders": { "m": "maskulinum", "f": "femininum", "n": "neutrum" },
   "types": {
-    "a": { "name": "a-Deklination", "sg": ["a", "ae", "ae", "am", "a"], "pl": ["ae", "arum", "is", "as", "is"] },
-    "o": { "name": "o-Deklination (maskulin auf -us)", "sg": ["us", "i", "o", "um", "o"], "pl": ["i", "orum", "is", "os", "is"] },
-    "o-er": { "name": "o-Deklination (maskulin auf -r)", "sg": [null, "i", "o", "um", "o"], "pl": ["i", "orum", "is", "os", "is"] },
-    "o-n": { "name": "o-Deklination (neutrum)", "sg": ["um", "i", "o", "um", "o"], "pl": ["a", "orum", "is", "a", "is"] },
-    "kons": { "name": "konsonantische Deklination (m./f.)", "sg": [null, "is", "i", "em", "e"], "pl": ["es", "um", "ibus", "es", "ibus"] },
-    "kons-n": { "name": "konsonantische Deklination (neutrum)", "sg": [null, "is", "i", null, "e"], "pl": ["a", "um", "ibus", "a", "ibus"] },
-    "gemischt": { "name": "gemischte Deklination (m./f., Genitiv Plural -ium)", "sg": [null, "is", "i", "em", "e"], "pl": ["es", "ium", "ibus", "es", "ibus"] },
-    "i-n": { "name": "i-Deklination (neutrum)", "sg": [null, "is", "i", null, "i"], "pl": ["ia", "ium", "ibus", "ia", "ibus"] },
-    "u": { "name": "u-Deklination", "sg": ["us", "us", "ui", "um", "u"], "pl": ["us", "uum", "ibus", "us", "ibus"] },
-    "e": { "name": "e-Deklination", "sg": ["es", "ei", "ei", "em", "e"], "pl": ["es", "erum", "ebus", "es", "ebus"] }
+    "a": { "name": "a-Deklination", "sg": ["a", "ae", "ae", "am", "ā"], "pl": ["ae", "ārum", "īs", "ās", "īs"] },
+    "o": { "name": "o-Deklination (maskulin auf -us)", "sg": ["us", "ī", "ō", "um", "ō"], "pl": ["ī", "ōrum", "īs", "ōs", "īs"] },
+    "o-er": { "name": "o-Deklination (maskulin auf -r)", "sg": [null, "ī", "ō", "um", "ō"], "pl": ["ī", "ōrum", "īs", "ōs", "īs"] },
+    "o-n": { "name": "o-Deklination (neutrum)", "sg": ["um", "ī", "ō", "um", "ō"], "pl": ["a", "ōrum", "īs", "a", "īs"] },
+    "kons": { "name": "konsonantische Deklination (m./f.)", "sg": [null, "is", "ī", "em", "e"], "pl": ["ēs", "um", "ibus", "ēs", "ibus"] },
+    "kons-n": { "name": "konsonantische Deklination (neutrum)", "sg": [null, "is", "ī", null, "e"], "pl": ["a", "um", "ibus", "a", "ibus"] },
+    "gemischt": { "name": "gemischte Deklination (m./f., Genitiv Plural -ium)", "sg": [null, "is", "ī", "em", "e"], "pl": ["ēs", "ium", "ibus", "ēs", "ibus"] },
+    "i-n": { "name": "i-Deklination (neutrum)", "sg": [null, "is", "ī", null, "ī"], "pl": ["ia", "ium", "ibus", "ia", "ibus"] },
+    "u": { "name": "u-Deklination", "sg": ["us", "ūs", "uī", "um", "ū"], "pl": ["ūs", "uum", "ibus", "ūs", "ibus"] },
+    "e": { "name": "e-Deklination", "sg": ["ēs", "eī", "eī", "em", "ē"], "pl": ["ēs", "ērum", "ēbus", "ēs", "ēbus"] }
   }
 }

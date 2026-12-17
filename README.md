@@ -29,9 +29,18 @@ Zeitverhältnis). Außerdem **Relativsätze** (21 feste Sätze: Form wählen, Ka
 bestimmen) und **ille, iste, ipse, idem**. Dieser spätere Stoff gehört nicht zu „Alles gemischt“.
 
 Übungen und Spiele laufen wahlweise mit dem Grundwortschatz oder mit dem großen Wortschatz
-(rund 900 Verben, Nomen und Adjektive). Für die Verbaufgaben stellt die Lehrkraft ein, was die
+(rund 970 Verben, Nomen und Adjektive). Für die Verbaufgaben stellt die Lehrkraft ein, was die
 Klasse kennt: sechs Zeiten, Aktiv und Passiv, Indikativ und Konjunktiv. Voreingestellt ist das
 Präsens Indikativ Aktiv.
+
+### Längenzeichen
+
+Unter **Unterricht → Weitere Einstellungen** lässt sich „Längenzeichen (ā, ē, ī) anzeigen“
+einschalten; voreingestellt ist es aus. Die Seite lädt dann einmal neu und zeigt Wörter, Formentabellen,
+Aufgaben, Spiele und Arbeitsblätter mit Längen. Gesucht und getippt werden darf weiter ohne.
+Ohne Längen bleiben Übungssätze, Wörter, die nicht gebeugt werden (außer in den festen Listen),
+64 Wörter des großen Verzeichnisses, deren Längen sich nicht bestätigen ließen, und eigene
+Stammformen, die ohne Zeichen eingetippt werden.
 
 ### Lektionen weitergeben
 

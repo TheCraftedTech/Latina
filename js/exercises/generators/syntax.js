@@ -2,6 +2,7 @@
 import { byId } from '../../core/data.js';
 import { decline, NUMBER_IDS, CASE_IDS } from '../../grammar/nouns.js';
 import { choice, fixedChoice, assignment, connection, cloze, unique } from '../helpers.js';
+import { shown } from '../../core/macrons.js';
 
 const cases = (ctx) => ctx.data.declensions.cases;
 const roleName = (ctx, id) => ctx.data.sentences.roles.find((r) => r.id === id).name;
@@ -59,8 +60,8 @@ export const kasus = {
 /** Präposition + Nomen; „in“ steht mit beiden Fällen, je nach Frage. */
 const PHRASES = [
   ['ad', 'villa', 'akk'], ['per', 'silva', 'akk'], ['post', 'templum', 'akk'], ['ante', 'villa', 'akk'],
-  ['apud', 'senator', 'akk'], ['contra', 'senator', 'akk'],
-  ['cum', 'amicus', 'abl'], ['cum', 'ancilla', 'abl'], ['sine', 'donum', 'abl'], ['de', 'equus', 'abl'],
+  ['apud', 'senator', 'akk'], ['contrā', 'senator', 'akk'],
+  ['cum', 'amicus', 'abl'], ['cum', 'ancilla', 'abl'], ['sine', 'donum', 'abl'], ['dē', 'equus', 'abl'],
   ['ex', 'hortus', 'abl'], ['ex', 'oppidum', 'abl'],
   ['in', 'hortus', 'abl', 'wo?'], ['in', 'hortus', 'akk', 'wohin?'],
   ['in', 'silva', 'abl', 'wo?'], ['in', 'silva', 'akk', 'wohin?'],
@@ -74,7 +75,7 @@ function phrase(ctx) {
   const forms = decline(noun, ctx.data.declensions);
   const form = forms[number][CASE_IDS.indexOf(caseId)].text;
   return {
-    prep,
+    prep: shown(prep),
     noun,
     caseId,
     number,
@@ -145,7 +146,7 @@ export const praepositionen = {
     return assignment(ctx, {
       prompt: 'Welcher Fall gehört zu welcher Präposition?',
       slots,
-      explanation: 'a, ab, e, ex und de, cum und sine, pro und prae – stehen mit dem Ablativ.'
+      explanation: shown('ā, ab, ē, ex und dē, cum und sine, prō und prae – stehen mit dem Ablativ.')
     });
   },
   connect(ctx) {

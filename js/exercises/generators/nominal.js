@@ -3,6 +3,7 @@ import { byId } from '../../core/data.js';
 import { decline, declineAdjective, analyzeNounForm, CASE_IDS, NUMBER_IDS } from '../../grammar/nouns.js';
 import { nounTable, pronounTables } from '../../grammar/tables.js';
 import { choice, assignment, connection, cloze, endingOf, withoutEnding, unique, dative } from '../helpers.js';
+import { shown } from '../../core/macrons.js';
 
 const GENDER_IDS = ['m', 'f', 'n'];
 const GENDER_NAMES = { m: 'maskulin', f: 'feminin', n: 'neutrum' };
@@ -159,7 +160,7 @@ export const pronomen = {
       prompt: 'Lege jedes Pronomen auf seine Bestimmung.',
       tilesLatin: true,
       slots: chosen.map((e) => ({ label: e.label, answer: e.form })),
-      explanation: 'ego, tu, nos, vos – die Formen lernt man am besten spaltenweise.'
+      explanation: shown('ego, tū, nōs, vōs – die Formen lernt man am besten spaltenweise.')
     });
   },
   connect(ctx) {
@@ -169,7 +170,7 @@ export const pronomen = {
       prompt: 'Verbinde Pronomen und Bestimmung.',
       leftLatin: true,
       pairs: onlyOnce.map((e) => ({ left: e.form, right: e.label })),
-      explanation: 'Diese Formen sind eindeutig – nos, vos, me und te können dagegen Verschiedenes sein.'
+      explanation: shown('Diese Formen sind eindeutig – nōs, vōs, mē und tē können dagegen Verschiedenes sein.')
     });
   },
   table(ctx) {
@@ -300,7 +301,7 @@ export const adjektive = {
     const wanted = determination(ctx, { case: caseId, number });
     const endings = GENDER_IDS.flatMap((g) => [...adjForms[g].sg, ...adjForms[g].pl]).map(endingOf).filter(Boolean);
     return cloze(ctx, {
-      prompt: `Ergänze die Endung von „${adjective.id}“ (${wanted}).`,
+      prompt: `Ergänze die Endung von „${adjective.nomM}“ (${wanted}).`,
       before: `${form.text} ${withoutEnding(match)}`,
       after: '',
       answer: endingOf(match),

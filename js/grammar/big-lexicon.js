@@ -1,21 +1,32 @@
 // Das große Formenverzeichnis: über 40 000 Wörter, je Zeile eines.
 // Zeile: Art \t Stammformen(,) \t Genus \t Merkmale \t Deutsch \t Ausnahmen(JSON)
+// Stammformen und Ausnahmen stehen mit Längenzeichen da; „nm“ heißt: ohne geprüfte Zeichen.
 
 import { headwordOf } from './headword.js';
 import { entryForms } from './lexicon.js';
+import { MACRONS, bare, bareDeep } from '../core/macrons.js';
 
 const KIND_CODES = { Verb: 'V', Nomen: 'N', Adjektiv: 'A' };
 const KINDS = Object.fromEntries(Object.entries(KIND_CODES).map(([kind, code]) => [code, kind]));
 
 export function packEntry(entry) {
-  const flags = [entry.np ? 'np' : '', entry.pl ? 'pl' : '', entry.name ? 'name' : '', entry.fs ? `fs=${entry.fs}` : ''];
+  const marked = Boolean(entry.mpp);
+  const futureStem = marked ? entry.mfs ?? entry.fs : entry.fs;
+  const exceptions = marked ? entry.mx : entry.x;
+  const flags = [
+    entry.np ? 'np' : '',
+    entry.pl ? 'pl' : '',
+    entry.name ? 'name' : '',
+    futureStem ? `fs=${futureStem}` : '',
+    marked ? '' : 'nm'
+  ];
   const fields = [
     KIND_CODES[entry.k],
-    entry.pp.join(','),
+    (marked ? entry.mpp : entry.pp).join(','),
     (entry.gender ?? '').charAt(0),
     flags.filter(Boolean).join(' '),
     (entry.de ?? '').replace(/\s+/g, ' '),
-    entry.x ? JSON.stringify(entry.x) : ''
+    exceptions ? JSON.stringify(exceptions) : ''
   ];
   return fields.join('\t').replace(/\t+$/, '');
 }
@@ -30,6 +41,18 @@ export function unpackEntry(line) {
   }
   if (de) entry.de = de;
   if (exceptions) entry.x = JSON.parse(exceptions);
+  if (entry.nm) return entry;
+  // Mit Längenzeichen gespeichert: die schlichten Fassungen daraus ableiten.
+  entry.mpp = entry.pp;
+  entry.pp = entry.mpp.map(bare);
+  if (entry.x) {
+    entry.mx = entry.x;
+    entry.x = bareDeep(entry.mx);
+  }
+  if (entry.fs) {
+    entry.mfs = entry.fs;
+    entry.fs = bare(entry.mfs);
+  }
   return entry;
 }
 
@@ -69,7 +92,7 @@ export function buildIndex(text) {
   for (const line of text.split('\n')) {
     if (!line) continue;
     const lexeme = unpackEntry(line);
-    const entry = { id: `g${entries.length}`, kind: lexeme.k, la: headwordOf(lexeme.k, lexeme.pp, lexeme.gender), de: lexeme.de ?? '', big: true, lexeme };
+    const entry = { id: `g${entries.length}`, kind: lexeme.k, la: headwordOf(lexeme.k, (MACRONS && lexeme.mpp) || lexeme.pp, lexeme.gender), de: lexeme.de ?? '', big: true, lexeme };
     entries.push(entry);
     for (const key of new Set(lexeme.pp.filter(Boolean).map(searchKey))) {
       let list = keys.get(key);
@@ -101,7 +124,7 @@ export function findForm(index, query) {
     let found = false;
     try {
       entryForms(entry, (form, analysis) => {
-        if (form.toLowerCase() !== query) return;
+        if (bare(form.toLowerCase()) !== bare(query)) return;
         found = true;
         if (analysis && !analyses.includes(analysis)) analyses.push(analysis);
       });

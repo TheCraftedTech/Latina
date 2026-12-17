@@ -2,6 +2,7 @@
 import { principalParts } from '../../grammar/verbs.js';
 import { decline, declineAdjective } from '../../grammar/nouns.js';
 import { choice, assignment, connection, uniqueBy } from '../helpers.js';
+import { shown } from '../../core/macrons.js';
 
 // Mit weniger Wörtern gäbe es keine vier Antworten zur Auswahl.
 export const MINIMUM_CARDS = 4;
@@ -38,7 +39,8 @@ const cache = new WeakMap();
 /** Karten der Lektion, wenn sie genug hat; sonst die Übungswörter. */
 export function vocabularyCards(data, settings) {
   const lesson = settings.lesson?.cards ?? [];
-  if (lesson.length >= MINIMUM_CARDS) return lesson;
+  // Gespeicherte Lektionskarten können noch Längenzeichen tragen.
+  if (lesson.length >= MINIMUM_CARDS) return lesson.map((card) => ({ ...card, la: shown(card.la) }));
   if (!cache.has(data.verbs)) cache.set(data.verbs, practiceCards(data));
   return cache.get(data.verbs);
 }

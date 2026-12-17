@@ -393,6 +393,35 @@ class AppTest(unittest.TestCase):
         expect(page.get_by_role("button", name="Deponentien")).to_be_visible()
         self.assertEqual(self.errors, [])
 
+    def test_macrons_switch(self):
+        page = self.open("#/unterricht")
+        box = page.get_by_label("Längenzeichen (ā, ē, ī) anzeigen")
+        page.click("summary:has-text('Weitere Einstellungen')")
+        expect(box).not_to_be_checked()
+        with page.expect_navigation():
+            box.check()
+        page.wait_for_selector("html[data-ready]")
+        page.click("summary:has-text('Weitere Einstellungen')")
+        expect(box).to_be_checked()
+        self.goto(page, "#/grammatik/wort/fero")
+        expect(page.locator("main")).to_contain_text("ferēbāmus")
+        self.goto(page, "#/woerter/acer")
+        expect(page.locator("main")).to_contain_text("ācrī")
+        self.goto(page, "#/woerter?q=amabamus")
+        expect(page.locator("td.found").first).to_have_text("amābāmus")
+        for route in ("#/grammatik/tabellen", "#/woerter/pronomen-ille", "#/spiele/wuerfel", "#/spiele/paare", "#/arbeitsblaetter", "#/uebung?thema=alles&art=mixed&n=6"):
+            self.goto(page, route)
+            self.assertNotIn("konnte nicht", page.locator("main").inner_text(), route)
+        self.assertEqual(self.errors, [])
+        self.goto(page, "#/unterricht")
+        page.click("summary:has-text('Weitere Einstellungen')")
+        with page.expect_navigation():
+            box.uncheck()
+        page.wait_for_selector("html[data-ready]")
+        self.goto(page, "#/grammatik/wort/fero")
+        expect(page.locator("main")).to_contain_text("ferebamus")
+        self.assertEqual(self.errors, [])
+
     def test_offline_switch(self):
         page = self.open("#/hilfe/offline", workers="allow", clock=False)
         state = page.locator("#offline-state")

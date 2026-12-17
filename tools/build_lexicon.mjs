@@ -8,8 +8,9 @@
 import { createReadStream, mkdirSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
-import { compareEntry } from './morph_reference.mjs';
-import { packEntry } from '../js/grammar/big-lexicon.js';
+import { compareEntry, markedParts, markedFutureStem } from './morph_reference.mjs';
+import { packEntry, unpackEntry } from '../js/grammar/big-lexicon.js';
+import { bare } from '../js/core/macrons.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const [cache, ...flags] = process.argv.slice(2);
@@ -17,6 +18,26 @@ if (!cache) throw new Error('Zwischenordner fehlt.');
 
 const MAX_EXCEPTIONS = 40;
 const lines = [];
+
+/** Ergänzt die Längenzeichen, wenn sich alle Formen auch mit ihnen fehlerfrei bilden lassen. */
+function addMarks(entry, source) {
+  const mpp = markedParts(entry, source);
+  if (!mpp || mpp.some((part, i) => bare(part) !== entry.pp[i])) return false;
+  const candidate = { ...entry, mpp, mfs: markedFutureStem(entry, source) };
+  // Der Vergleich braucht die markierten Fassungen in pp und x.
+  const probe = { ...entry, pp: mpp, mpp, fs: candidate.mfs ?? entry.fs, x: undefined, mx: undefined };
+  let result = compareEntry(probe, source, { marks: true });
+  if (result.wrong.length) {
+    if (result.wrong[0].startsWith('Fehler') || Object.keys(result.fixes).length > MAX_EXCEPTIONS) return false;
+    candidate.mx = result.fixes;
+    result = compareEntry({ ...probe, mx: result.fixes }, source, { marks: true });
+    if (result.wrong.length) return false;
+  }
+  // Gegenprobe: Ohne Zeichen muss die gespeicherte Zeile ebenfalls stimmen.
+  if (compareEntry(unpackEntry(packEntry(candidate)), source).wrong.length) return false;
+  Object.assign(entry, candidate);
+  return true;
+}
 const stats = {};
 const dropped = [];
 
@@ -43,6 +64,7 @@ for await (const line of createInterface({ input: createReadStream(`${cache}/can
   }
   total.words += 1;
   total.forms += result.checked;
+  if (addMarks(entry, source)) total.marked = (total.marked ?? 0) + 1;
   lines.push(packEntry(entry));
 }
 

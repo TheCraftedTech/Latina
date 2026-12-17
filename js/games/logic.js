@@ -3,6 +3,7 @@ import { byId, practiceData } from '../core/data.js';
 import { conjugate, germanForm, infinitive, isIrregular, SUBJUNCTIVE_TENSES } from '../grammar/verbs.js';
 import { decline, CASE_IDS, NUMBER_IDS } from '../grammar/nouns.js';
 import { uniqueBy } from '../exercises/helpers.js';
+import { bare, shown } from '../core/macrons.js';
 import { DECLENSION_TYPES } from '../exercises/generators/nominal.js';
 import { vocabularyCards, sameMeaning } from '../exercises/generators/vocabulary.js';
 
@@ -21,9 +22,9 @@ export const PAIR_KINDS = [
 ];
 
 const PRONOUN_PAIRS = [
-  ['ego', 'ich'], ['tu', 'du'], ['mihi', 'mir'], ['tibi', 'dir'],
-  ['mei', 'meiner'], ['tui', 'deiner'], ['mecum', 'mit mir'], ['tecum', 'mit dir'],
-  ['nobiscum', 'mit uns'], ['vobiscum', 'mit euch']
+  ['ego', 'ich'], ['tū', 'du'], ['mihi', 'mir'], ['tibi', 'dir'],
+  ['meī', 'meiner'], ['tuī', 'deiner'], ['mēcum', 'mit mir'], ['tēcum', 'mit dir'],
+  ['nōbīscum', 'mit uns'], ['vōbīscum', 'mit euch']
 ];
 
 // Nur Bedeutungen, die sich nicht überschneiden.
@@ -44,10 +45,10 @@ export function memoryPairs(kind, all, settings, rng, count = 6) {
     return chosen;
   }
   if (kind === 'pronomen') {
-    pairs = PRONOUN_PAIRS.map(([latin, german]) => ({ latin, german }));
+    pairs = PRONOUN_PAIRS.map(([latin, german]) => ({ latin: shown(latin), german }));
   } else if (kind === 'praepositionen') {
     pairs = data.vocabulary.prepositions
-      .filter((p) => PREPOSITION_IDS.includes(p.la))
+      .filter((p) => PREPOSITION_IDS.includes(bare(p.la)))
       .map((p) => ({ latin: p.la, german: p.la === 'sub' ? 'unter' : p.de }));
   } else {
     pairs = rng.shuffle((data.focus?.verbs ?? data.verbs.filter((v) => !isIrregular(v)))).map((verb) => {

@@ -1,5 +1,6 @@
 // Macht aus den Formen der Maschine Tabellen in Abschnitten (Indikativ, Konjunktiv …).
 import { declineAdjectiveForms, DECLENSION_NAMES } from './nominal.js';
+import { bare, hasMarks } from '../../core/macrons.js';
 import { CONJUGATION_NAMES } from './verb.js';
 
 export const PERSON_LABELS = ['1. Sg.', '2. Sg.', '3. Sg.', '1. Pl.', '2. Pl.', '3. Pl.'];
@@ -113,7 +114,10 @@ export function participleParts(result) {
   if (part[0]) {
     const nom = text(part[0]);
     // eo: iens, euntis
-    const genitive = nom.endsWith('iens') && result.forms.gerund?.[0].join('').includes('eund') ? `${nom.slice(0, -4)}euntis` : `${nom.slice(0, -2)}ntis`;
+    // amāns, amantis: vor -nt wird der Vokal kurz.
+    const genitive = bare(nom).endsWith('iens') && bare(result.forms.gerund?.[0].join('') ?? '').includes('eund')
+      ? `${nom.slice(0, -4)}euntis`
+      : `${nom.slice(0, -3)}${bare(nom.slice(-3, -2))}ntis`;
     list.push({ id: 'ppa', title: 'Partizip Präsens Aktiv', pp: [nom, genitive] });
   }
   for (const [index, id, title] of [[1, 'ppp', 'Partizip Perfekt Passiv'], [2, 'pfa', 'Partizip Futur Aktiv']]) {
@@ -130,13 +134,14 @@ export function participleParts(result) {
  * das Partizip im Satz braucht; als Eigenschaftswort gebraucht, endet er auf -i.
  */
 export function participleForms({ id, pp }) {
-  const forms = declineAdjectiveForms(pp);
+  // Die Partizipien kommen schon mit oder ohne Längenzeichen an; so bleiben sie auch.
+  const forms = declineAdjectiveForms(pp, { marks: pp.some(hasMarks) });
   if (id !== 'ppa') return forms;
   const result = { ...forms };
   for (const g of ['m', 'f', 'n']) {
     const sg = [...forms[g].sg];
     const cell = [...sg[4]];
-    const last = cell.findLastIndex((part) => part.endsWith('i'));
+    const last = cell.findLastIndex((part) => bare(part).endsWith('i'));
     cell[last] = `${cell[last].slice(0, -1)}e`;
     sg[4] = cell;
     result[g] = { ...forms[g], sg };

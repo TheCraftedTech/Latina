@@ -27,7 +27,8 @@ export function render(ctx, { args } = {}) {
       list(false, [
         'Alles funktioniert durch Antippen. Kärtchen lassen sich auch ziehen: erst Kärtchen, dann Feld – oder umgekehrt.',
         '„Vollbild“ blendet die Browserleisten aus.',
-        '„Große Schrift für die Tafel“ vergrößert alle Texte.'
+        '„Große Schrift für die Tafel“ vergrößert alle Texte.',
+        '„Längenzeichen anzeigen“ schreibt ā, ē, ī, ō, ū an Wörtern und Formen (beides unter „Unterricht“ → „Weitere Einstellungen“). Übungssätze bleiben ohne.'
       ])
     ),
     section(

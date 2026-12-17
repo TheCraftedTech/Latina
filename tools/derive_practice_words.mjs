@@ -10,6 +10,10 @@ import { fileURLToPath } from 'node:url';
 import { conjugate, imperative } from '../js/grammar/verbs.js';
 import { decline, declineAdjective, CASE_IDS, NUMBER_IDS } from '../js/grammar/nouns.js';
 import { lexemeForms } from '../js/grammar/morph/index.js';
+import { setMacrons, bare } from '../js/core/macrons.js';
+
+// Die Zusatzwörter behalten ihre Längenzeichen; verglichen wird samt Längen.
+setMacrons(true);
 
 const root = new URL('../', import.meta.url);
 const read = async (path) => JSON.parse(await readFile(new URL(path, root), 'utf8'));
@@ -29,23 +33,25 @@ const same = (a, b) => a.length === b.length && a.every((value, i) => value === 
 const shortMeaning = (text) => text.split(/[;,(]/)[0].trim();
 
 function nouns() {
-  const taken = new Set(curated.nouns.map((n) => n.nom));
+  const taken = new Set(curated.nouns.map((n) => bare(n.nom)));
   const meanings = new Set(curated.nouns.map((n) => n.de));
   const result = [];
   for (const word of dictionary) {
     if (word.k !== 'Nomen' || !word.pp || word.pl || !['m', 'f', 'n'].includes(word.gender?.charAt(0))) continue;
-    const [nom, genitive] = word.pp;
+    const [nom, genitive] = word.mpp ?? word.pp;
+    const id = bare(nom);
     const de = shortMeaning(word.de);
-    if (!genitive || nom !== nom.toLowerCase() || taken.has(nom) || meanings.has(de) || !/^(der|die|das) /.test(de)) continue;
+    if (!genitive || nom !== nom.toLowerCase() || taken.has(id) || meanings.has(de) || !/^(der|die|das) /.test(de)) continue;
     const full = lexemeForms(word).table;
     for (const [type, pattern] of Object.entries(declensions.types)) {
       const ending = pattern.sg[1];
-      if (!genitive.endsWith(ending)) continue;
-      const noun = { id: nom, nom, stem: genitive.slice(0, -ending.length), type, gender: word.gender.charAt(0), de };
+      // Ohne Längen vergleichen: „diēī“ endet auf „ēī“, „reī“ auf „eī“. Die Formen unten prüfen genau.
+      if (!bare(genitive).endsWith(bare(ending))) continue;
+      const noun = { id, nom, stem: genitive.slice(0, -ending.length), type, gender: word.gender.charAt(0), de };
       const forms = decline(noun, declensions);
       if (!NUMBER_IDS.every((n) => same(forms[n].map((f) => f.text), full[n].slice(0, 5).map(text)))) continue;
       result.push(noun);
-      taken.add(nom);
+      taken.add(id);
       meanings.add(de);
       break;
     }
@@ -54,21 +60,22 @@ function nouns() {
 }
 
 function adjectives() {
-  const taken = new Set(curated.adjectives.map((a) => a.nomM));
+  const taken = new Set(curated.adjectives.map((a) => bare(a.nomM)));
   const meanings = new Set(curated.adjectives.map((a) => a.de));
   const result = [];
   for (const word of dictionary) {
     if (word.k !== 'Adjektiv' || word.pp?.length !== 3) continue;
-    const [nomM, nomF] = word.pp;
+    const [nomM, nomF] = word.mpp ?? word.pp;
+    const id = bare(nomM);
     const de = shortMeaning(word.de);
-    if (!nomF.endsWith('a') || nomM !== nomM.toLowerCase() || taken.has(nomM) || meanings.has(de) || /^(der|die|das) /.test(de)) continue;
-    const adjective = { id: nomM, nomM, stem: nomF.slice(0, -1), de };
+    if (!nomF.endsWith('a') || nomM !== nomM.toLowerCase() || taken.has(id) || meanings.has(de) || /^(der|die|das) /.test(de)) continue;
+    const adjective = { id, nomM, stem: nomF.slice(0, -1), de };
     const forms = declineAdjective(adjective, declensions);
     const full = lexemeForms(word).forms;
     const fits = NUMBER_IDS.every((n) => CASE_IDS.every((_, i) => ['m', 'f', 'n'].every((g) => forms[g][n][i].text === text(full[g][n][i]))));
     if (!fits) continue;
     result.push(adjective);
-    taken.add(nomM);
+    taken.add(id);
     meanings.add(de);
   }
   return result;
@@ -82,12 +89,13 @@ function verbCandidates() {
   const result = [];
   for (const word of dictionary) {
     if (word.k !== 'Verb' || !word.pp) continue;
-    const [head, inf, perfect] = word.pp;
-    if (!inf || taken.has(inf) || !perfect.endsWith('i') || perfect.includes(' ')) continue;
+    const [head, inf, perfect, supine] = word.mpp ?? word.pp;
+    const id = bare(inf ?? '');
+    if (!inf || taken.has(id) || !bare(perfect).endsWith('i') || perfect.includes(' ')) continue;
     const full = lexemeForms(word);
     if (full.deponent || full.impersonal || full.perfectOnly || full.conj === 'unregelmaessig') continue;
     const pattern = paradigms.conjugations[full.conj];
-    const verb = { id: inf, conjugation: full.conj, stem: inf.slice(0, -pattern.infinitive.length), perfectStem: perfect.slice(0, -1) };
+    const verb = { id, conjugation: full.conj, stem: inf.slice(0, -pattern.infinitive.length), perfectStem: perfect.slice(0, -1) };
     const fits = Object.entries(TENSES).every(([tense, key]) =>
       same(conjugate(verb, paradigms, tense).map((f) => f.text), full.forms[key].map(text))
     );
@@ -95,10 +103,9 @@ function verbCandidates() {
     // „dic“, „duc“: abweichende Imperative stehen ausdrücklich in den Daten.
     const given = full.forms['imp1.act'].map(text);
     if (!same(imperative(verb, paradigms), given)) verb.imperative = given;
-    const supine = word.pp[3];
     if (supine?.endsWith('um')) verb.sup = supine;
-    result.push({ verb, head, meaning: word.de });
-    taken.add(inf);
+    result.push({ verb, head: bare(head), meaning: word.de });
+    taken.add(id);
   }
   return result;
 }

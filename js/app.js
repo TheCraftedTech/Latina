@@ -1,6 +1,7 @@
 // Einstieg: Daten laden, Navigation und Routing.
 import { loadData } from './core/data.js';
 import { createStore } from './core/storage.js';
+import { setMacrons } from './core/macrons.js';
 import { initOffline } from './core/offline.js';
 import { h, clear } from './ui/dom.js';
 import * as home from './views/home.js';
@@ -56,6 +57,8 @@ async function start() {
   initOffline(document.getElementById('net-status'));
   const store = createStore(safeStorage());
   document.documentElement.classList.toggle('large-text', store.settings.largeText);
+  // Vor dem Laden: danach richten sich Daten und Formenregeln.
+  setMacrons(store.settings.macrons);
 
   let data;
   try {
