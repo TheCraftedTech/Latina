@@ -33,6 +33,11 @@ Bedeutung aus dem Buch: `porta = die Tür`). Der Link der fertigen Lektion enth�
 Wer ihn öffnet, kann die Wörter im Vokabeltrainer üben oder „In Übungen verwenden“ wählen. Es wird
 nichts hochgeladen.
 
+### Vokabelkärtchen
+
+Aus einer Lektion („Kärtchen“) oder aus dem Vokabeltrainer („Kärtchen drucken“): 8 oder 16 je
+A4-Blatt, beidseitig (an der langen Kante wenden) oder als Streifen zum Falten.
+
 ### Formenbildung
 
 Gespeichert sind nur die Stammformen (z. B. `mitto, mittere, misi, missum`). Alle Formen bildet

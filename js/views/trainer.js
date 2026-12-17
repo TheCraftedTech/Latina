@@ -1,9 +1,10 @@
 // Vokabeltrainer mit Karteikasten (Leitner). Stand nur auf diesem Gerät.
 import { h, clear, chipGroup } from '../ui/dom.js';
 import { pageHead } from '../ui/page.js';
+import { cardsView } from '../print/cards.js';
 import { loadDictionary } from '../grammar/dictionary.js';
 import { pickCards, rate, boxCounts, BOXES } from '../games/leitner.js';
-import { parseList, resolveList, lessonCards } from '../core/lesson.js';
+import { parseList, resolveList, lessonCards, MAX_WORDS } from '../core/lesson.js';
 
 const PACK = 50;
 const ROUND = 15;
@@ -59,12 +60,30 @@ function trainer(data, store, entries) {
             h(
               'div',
               { class: 'button-row' },
-              h('button', { type: 'button', class: 'button primary big', id: 'trainer-start', onclick: () => round(cards) }, `${Math.min(ROUND, cards.length)} Karten üben`)
+              h('button', { type: 'button', class: 'button primary big', id: 'trainer-start', onclick: () => round(cards) }, `${Math.min(ROUND, cards.length)} Karten üben`),
+              h('button', { type: 'button', class: 'button big', id: 'trainer-print', onclick: () => printable(cards) }, 'Kärtchen drucken')
             )
           ]
         : h('p', { class: 'hint' }, state.set === 'own' ? 'Trage oben die Vokabeln ein, je Zeile ein Wort (Grundform, z. B. „porta“). Eigene Bedeutung: „porta = die Tür“.' : 'Keine Wörter in dieser Auswahl.'),
       unknown.length ? h('p', { class: 'hint' }, `Nicht im Wörterbuch: ${unknown.join(', ')}`) : null,
       untranslated.length ? h('p', { class: 'hint' }, `Ohne deutsche Bedeutung (mit „= …“ ergänzen): ${untranslated.join(', ')}`) : null
+    );
+  }
+
+  function printable(cards) {
+    keyHandler = null;
+    // Eine ganze Wortart wäre ein Stapel Papier: höchstens so viele wie eine Lektion.
+    const chosen = cards.slice(0, MAX_WORDS);
+    options.hidden = true;
+    clear(
+      stage,
+      cards.length > chosen.length ? h('p', { class: 'hint no-print' }, `Die ersten ${MAX_WORDS} von ${cards.length} Wörtern.`) : null,
+      cardsView(chosen, {
+        onBack: () => {
+          options.hidden = false;
+          overview();
+        }
+      })
     );
   }
 

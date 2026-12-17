@@ -5,6 +5,7 @@ import { parseList, listText, lessonHref, lessonFromQuery, resolveWords, lessonC
 import { loadData, practiceData, lessonCoverage } from '../../js/core/data.js';
 import { buildLexicon } from '../../js/grammar/lexicon.js';
 import { buildIndex } from '../../js/grammar/big-lexicon.js';
+import { cardPages } from '../../js/print/cards.js';
 
 const read = (path) => readFile(new URL(`../../${path}`, import.meta.url), 'utf8');
 const data = await loadData(async (path) => JSON.parse(await read(path)));
@@ -53,4 +54,22 @@ test('eine aktive Lektion bestimmt die Übungswörter', () => {
   assert.equal(result.focus.adjectives, null);
   assert.equal(lessonCoverage(data, words), 5);
   assert.equal(practiceData(data, { lesson: null }).focus, null);
+});
+
+test('Kärtchen: Rückseiten spiegelbildlich, leere Felder bleiben an ihrem Platz', () => {
+  const cards = Array.from({ length: 11 }, (_, i) => ({ la: `l${i}`, de: `d${i}` }));
+  const pages = cardPages(cards, { size: 'gross', mode: 'duplex' });
+  assert.equal(pages.length, 4);
+  assert.ok(pages.every((page) => page.length === 8));
+  // Vorderseite l0 | l1, Rückseite d1 | d0: nach dem Wenden liegt d0 hinter l0.
+  assert.deepEqual(pages[1].slice(0, 2).map((f) => f.card.de), ['d1', 'd0']);
+  assert.deepEqual(pages[2].map((f) => f?.card.la ?? null), ['l8', 'l9', 'l10', null, null, null, null, null]);
+  assert.deepEqual(pages[3].map((f) => f?.card.de ?? null), ['d9', 'd8', null, 'd10', null, null, null, null]);
+});
+
+test('Kärtchen zum Falten: Wort und Bedeutung nebeneinander', () => {
+  const cards = Array.from({ length: 10 }, (_, i) => ({ la: `l${i}`, de: `d${i}` }));
+  const pages = cardPages(cards, { size: 'klein', mode: 'falten' });
+  assert.deepEqual(pages.map((page) => page.length), [16, 4]);
+  assert.deepEqual(pages[0].slice(0, 2).map((f) => [f.side, f.card.la]), [['la', 'l0'], ['de', 'l0']]);
 });

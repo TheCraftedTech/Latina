@@ -6,6 +6,7 @@
   speichern, drucken; im Vokabeltrainer und in Übungen, Spielen und Arbeitsblättern verwenden
 - Eigene Liste im Vokabeltrainer: eigene Bedeutungen mit „=“, auch Wörter aus dem großen
   Verzeichnis
+- Vokabelkärtchen zum Ausdrucken: beidseitig oder zum Falten, zwei Größen
 
 ## 1.2.0 – 17.12.2026
 

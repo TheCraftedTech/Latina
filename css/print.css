@@ -59,4 +59,17 @@
   .sheet table.grammar td { height: 22pt; }
   .solution-page { break-before: page; border: 0; margin: 0; padding: 0; }
   .sheet-section h3 { break-after: avoid; }
+  /* Kärtchen: nur sie selbst, in festen Maßen auf A4 (16 mm Rand). */
+  main:has(.card-pages) :is(.page-head, .tabs, .trainer-options, h2, .word-count, .hint) { display: none !important; }
+  .card-pages { max-width: none; }
+  .card-page { width: 178mm; border: 0; padding: 0; margin: 0; break-inside: avoid; }
+  .card-page:not(:last-child) { break-after: page; }
+  .vcard, .klein .vcard { box-sizing: border-box; height: 63mm; min-height: 0; border-color: #999; }
+  .klein .vcard { height: 31.5mm; }
+  .vcard.empty { border-color: transparent; }
+  .vcard .latin, .vcard.de p { font-size: 18pt; }
+  .klein .vcard .latin, .klein .vcard.de p { font-size: 12.5pt; }
+  .vcard-kind { font-size: 8pt; color: #666; }
+  .klein .vcard-kind { display: none; }
+  .falten .vcard.la { border-right-style: dotted; }
 }

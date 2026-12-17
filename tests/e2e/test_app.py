@@ -5,6 +5,7 @@
 Damit die Tests die richtigen Antworten kennen, wird Date.now() festgehalten: Die Seite
 würfelt dann dieselben Aufgaben, die der Test mit denselben Modulen nachbaut.
 """
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -279,6 +280,24 @@ class AppTest(unittest.TestCase):
         expect(other.locator(".lesson-list")).to_have_count(0)
         self.goto(page, "#/woerter/lektion")
         expect(page.locator(".lesson-list")).to_contain_text("Lektion 3")
+        self.assertEqual(self.errors, [])
+
+    def test_vocabulary_cards(self):
+        words = "porta%3Brex%3Bamare%3Bvia%3Bbellum%3Bservus%3Bdonum%3Bmonere%3Bamica"
+        page = self.open(f"#/woerter/lektion?n=Karten&w={words}")
+        page.click("#lesson-print-cards")
+        expect(page.locator(".card-page")).to_have_count(4)
+        for mode, size, expected in (("Beidseitig", "Groß", 4), ("Zum Falten", "Groß", 3), ("Zum Falten", "Klein", 2), ("Beidseitig", "Klein", 2)):
+            page.get_by_role("button", name=mode).click()
+            page.get_by_role("button", name=size).click()
+            expect(page.locator(".card-page")).to_have_count(expected)
+            pdf = page.pdf(format="A4", prefer_css_page_size=True)
+            self.assertEqual(len(re.findall(rb"/Type\s*/Page\b", pdf)), expected, (mode, size))
+        page.get_by_role("button", name="Zurück").click()
+        expect(page.locator(".lesson-table tbody tr")).to_have_count(9)
+        self.goto(page, "#/woerter/trainer")
+        page.click("#trainer-print")
+        expect(page.locator(".vcard.la")).to_have_count(50)
         self.assertEqual(self.errors, [])
 
     def test_offline_switch(self):

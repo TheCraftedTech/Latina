@@ -377,3 +377,13 @@ a.word-row:hover { background: var(--surface); }
 .lesson-notice p { margin: 0; flex: 1 1 24rem; }
 .lesson-builder + .section, .button-row + [role="status"] > .notice { margin-top: var(--space-4); }
 [role="status"] > .notice { margin-bottom: var(--space-4); }
+
+/* Vokabelkärtchen: Vorschau. Die Maße fürs Papier stehen in print.css. */
+.card-pages { max-width: 44rem; }
+.card-page { display: grid; grid-template-columns: 1fr 1fr; background: #fff; border: 1px solid var(--line-strong); margin-bottom: var(--space-4); padding: var(--space-2); }
+.vcard { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 7rem; padding: var(--space-2); border: 1px dashed var(--line-strong); overflow: hidden; overflow-wrap: anywhere; hyphens: auto; }
+.klein .vcard { min-height: 3.5rem; }
+.vcard p { margin: 0; }
+.vcard .latin, .vcard.de p { font-size: var(--step-1); }
+.klein .vcard .latin, .klein .vcard.de p { font-size: var(--step-0); }
+.vcard-kind { font-size: var(--step--1); color: var(--ink-soft); }

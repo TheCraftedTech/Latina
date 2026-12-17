@@ -21,6 +21,7 @@ Stand: 17.12.2026
 - „Stammformen selbst eingeben“, Vokabeltrainer mit Karteikasten.
 - Lektionspakete (`#/woerter/lektion`): Name und Wörter stehen in der Adresse (höchstens 200);
   eine aktive Lektion lenkt die Wortauswahl der Übungen, mit Hinweis und „Lektion aufheben“.
+- Vokabelkärtchen (`js/print/cards.js`) aus Lektion und Vokabeltrainer, höchstens 200 auf einmal.
 - Spiele: Tauziehen, Paare finden, Formenwürfel.
 - Arbeitsblätter mit Lösungsblatt, sieben fertige PDFs, Druckvermerk „© TheCraftedTech“.
 - Fortschritt, Einstellungen und Karteikasten in `localStorage`.
@@ -76,6 +77,6 @@ Stand: 17.12.2026
 ## Nächste sinnvolle Schritte
 
 1. Deutsche Bedeutungen, Verbformen und Merksprüche von einer Lehrkraft gegenlesen lassen.
-2. Vokabelkärtchen zum Ausdrucken.
-3. Übungen zu Partizipien und AcI.
+2. Übungen zu Partizipien und AcI.
+3. Kärtchen einmal wirklich beidseitig drucken (Passgenauigkeit hängt vom Drucker ab).
 4. Auf echter Tafel und echtem iPad ausprobieren (bisher nur automatisiert in Edge getestet).

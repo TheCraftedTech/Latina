@@ -2,8 +2,9 @@
 import { h, clear } from '../ui/dom.js';
 import { pageHead } from '../ui/page.js';
 import { icon } from '../ui/icons.js';
+import { cardsView } from '../print/cards.js';
 import { lessonCoverage } from '../core/data.js';
-import { parseList, listText, lessonHref, lessonFromQuery, resolveList } from '../core/lesson.js';
+import { parseList, listText, lessonHref, lessonFromQuery, resolveList, lessonCards } from '../core/lesson.js';
 
 const EXAMPLE = 'porta\namare\nrex\nvia = der Weg';
 
@@ -148,6 +149,18 @@ function lessonPage(ctx, lesson) {
   const body = h('div');
   const status = h('div', { role: 'status' });
 
+  // Kärtchen ersetzen die Liste, damit nur sie gedruckt werden.
+  function showCards(words) {
+    const { cards, unknown, untranslated } = lessonCards(words);
+    const missing = [...unknown, ...untranslated];
+    clear(
+      body,
+      h('h2', {}, lesson.name),
+      missing.length ? h('p', { class: 'hint no-print' }, `Ohne Bedeutung und deshalb ohne Kärtchen: ${missing.join(', ')}`) : null,
+      cardsView(cards, { onBack: () => clear(body, h('h2', {}, lesson.name), resolved(data, lesson.items, view)) })
+    );
+  }
+
   function view(words) {
     const practise = () => {
       const trainer = store.settings.trainer ?? {};
@@ -188,6 +201,9 @@ function lessonPage(ctx, lesson) {
           ? null
           : h('button', { type: 'button', class: 'button', id: 'lesson-save', onclick: save }, 'Speichern'),
         h('button', { type: 'button', class: 'button', onclick: () => window.print() }, icon('worksheet'), 'Liste drucken'),
+        lessonCards(words).cards.length
+          ? h('button', { type: 'button', class: 'button', id: 'lesson-print-cards', onclick: () => showCards(words) }, 'Kärtchen')
+          : null,
         h('button', { type: 'button', class: 'button quiet', id: 'lesson-edit', onclick: () => clear(body, builder(ctx, lesson)) }, 'Bearbeiten')
       ),
       status,
