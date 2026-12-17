@@ -93,7 +93,8 @@ export function buildLexicon(data, dictionary = null) {
   for (const source of dictionary?.entries ?? []) {
     // Pronomen mit eigenen Tabellen (ego, is, hic …) stehen schon da.
     if (source.pron) continue;
-    const key = headOf(source.la);
+    // Die erste Stammform, nicht die Anzeige: bei Verben steht dort der Infinitiv vorn.
+    const key = source.pp ? source.pp[0].toLowerCase() : headOf(source.la);
     const lexeme = source.pp ? source : null;
     const known = byKey.get(`${source.k}|${key}`);
     if (known) {

@@ -1,3 +1,4 @@
+import { fullHeadword } from '../../js/grammar/headword.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -42,4 +43,14 @@ test('Stammformen mit Komma', () => {
   assert.equal(parseStemForms('acer, acris, acre').type, 'adjective');
   assert.equal(parseStemForms('fortis, forte').type, 'adjective');
   assert.equal(parseStemForms('nur ein Satz'), null);
+});
+
+test('Grundformen ausgeschrieben, Verben mit Infinitiv zuerst', () => {
+  const full = (k, la, pp) => fullHeadword({ k, la, pp });
+  assert.equal(full('Verb', 'abeo -ire -ii -itum', ['abeo', 'abire', 'abii', 'abitum']), 'abire, abeo, abii, abitum');
+  assert.equal(full('Nomen', 'porta -ae f.', ['porta', 'portae']), 'porta, portae f.');
+  assert.equal(full('Adjektiv', 'altus -a -um', ['altus', 'alta', 'altum']), 'altus, alta, altum');
+  // Zusätze, die nicht in den Stammformen stehen, gehen nicht verloren.
+  assert.equal(full('Nomen', 'deus -i m.; dea -ae f.', ['deus', 'dei']), 'deus -i m.; dea -ae f.');
+  assert.equal(full('Nomen', 'porta, portae f.', ['porta', 'portae']), 'porta, portae f.');
 });

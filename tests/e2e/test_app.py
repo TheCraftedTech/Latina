@@ -198,7 +198,7 @@ class AppTest(unittest.TestCase):
 
     def test_full_tables(self):
         page = self.open("#/woerter/fero")
-        expect(page.locator("h1")).to_contain_text("fero ferre tuli latum")
+        expect(page.locator("h1")).to_contain_text("ferre, fero, tuli, latum")
         forms = page.locator(".forms")
         expect(forms).to_contain_text("tulero")
         expect(forms).not_to_contain_text("ferrentur")

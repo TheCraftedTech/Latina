@@ -1,6 +1,7 @@
 // Das große Formenverzeichnis: über 40 000 Wörter, je Zeile eines.
 // Zeile: Art \t Stammformen(,) \t Genus \t Merkmale \t Deutsch \t Ausnahmen(JSON)
 
+import { headwordOf } from './headword.js';
 import { entryForms } from './lexicon.js';
 
 const KIND_CODES = { Verb: 'V', Nomen: 'N', Adjektiv: 'A' };
@@ -62,18 +63,13 @@ const searchKey = (part) => {
   return word.slice(0, Math.max(1, word.length - 3));
 };
 
-function headline(entry) {
-  const parts = entry.pp.filter(Boolean).join(', ');
-  return entry.gender && entry.k === 'Nomen' ? `${parts} ${entry.gender}` : parts;
-}
-
 export function buildIndex(text) {
   const entries = [];
   const keys = new Map();
   for (const line of text.split('\n')) {
     if (!line) continue;
     const lexeme = unpackEntry(line);
-    const entry = { id: `g${entries.length}`, kind: lexeme.k, la: headline(lexeme), de: lexeme.de ?? '', big: true, lexeme };
+    const entry = { id: `g${entries.length}`, kind: lexeme.k, la: headwordOf(lexeme.k, lexeme.pp, lexeme.gender), de: lexeme.de ?? '', big: true, lexeme };
     entries.push(entry);
     for (const key of new Set(lexeme.pp.filter(Boolean).map(searchKey))) {
       let list = keys.get(key);

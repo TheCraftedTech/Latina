@@ -2,6 +2,8 @@
 
 ## 1.3.0 – 17.12.2026
 
+- Grundformen überall ausgeschrieben („porta, portae f.“ statt „porta -ae f.“), Verben immer mit
+  dem Infinitiv zuerst
 - Vokabeltest zum Ausdrucken: Gruppe A und B, drei Richtungen, Lösungsblätter
 - Lektionspakete: eigene Wörterliste zusammenstellen, als Link weitergeben, auf dem Gerät
   speichern, drucken; im Vokabeltrainer und in Übungen, Spielen und Arbeitsblättern verwenden

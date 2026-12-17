@@ -2,7 +2,7 @@
 // Die Liste zwischen den Markierungen schreibt tools/build_precache.py – nach jeder Änderung ausführen.
 
 /* precache:start */
-const VERSION = '7fdcace739a5';
+const VERSION = '34c9ad3b5a8b';
 const FILES = [
   "index.html",
   "offline.html",
@@ -53,6 +53,7 @@ const FILES = [
   "js/grammar/big-lexicon.js",
   "js/grammar/dictionary.js",
   "js/grammar/guess.js",
+  "js/grammar/headword.js",
   "js/grammar/lexicon.js",
   "js/grammar/morph/index.js",
   "js/grammar/morph/nominal.js",
