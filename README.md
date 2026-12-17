@@ -17,7 +17,7 @@ Datenbank. Auf Wunsch wird sie auf dem Gerät gespeichert und läuft dann ohne I
 | **Stammformen selbst eingeben** | Stammformen aus dem Lehrbuch eintippen, alle Tabellen bekommen. |
 | **Vokabeltrainer** | Karteikasten mit fünf Fächern; häufigste Wörter, eine Wortart oder eine eigene Lektionsliste. |
 | **Lektionen** | Vokabeln einer Lektion zusammenstellen und als Link an die Klasse geben; damit üben, spielen, Arbeitsblätter erstellen. |
-| **Lernspiele** | Tauziehen, Paare finden, Formenwürfel. |
+| **Lernspiele** | Tauziehen, Paare finden, Formenwürfel – auch mit den Vokabeln einer Lektion. |
 | **Arbeitsblätter** | Übungsblätter, Tabellen und Übersichten drucken oder als PDF speichern, auf Wunsch mit Lösungsblatt. |
 | **Fortschritt** | Bleibt im Speicher des Browsers und lässt sich löschen. |
 
@@ -34,8 +34,9 @@ Präsens Indikativ Aktiv.
 
 Unter **Wörter → Lektionen** tippt die Lehrkraft je Zeile ein Wort ein (`porta`, oder mit der
 Bedeutung aus dem Buch: `porta = die Tür`). Der Link der fertigen Lektion enthält die ganze Liste:
-Wer ihn öffnet, kann die Wörter im Vokabeltrainer üben oder „In Übungen verwenden“ wählen. Es wird
-nichts hochgeladen.
+Wer ihn öffnet, kann die Wörter im Vokabeltrainer üben oder „In Übungen verwenden“ wählen. Dann
+fragt das Thema **Vokabeln** (Unterricht, Übungen, Tauziehen, Paare finden, Arbeitsblätter) genau
+diese Wörter mit euren Bedeutungen ab. Es wird nichts hochgeladen.
 
 ### Vokabelkärtchen
 

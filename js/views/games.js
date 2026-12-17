@@ -38,7 +38,8 @@ function frame(title, ...content) {
 // ---------- Tauziehen ----------
 
 function tug({ data, store }) {
-  let topic = 'personalendungen';
+  // Bei einer aktiven Lektion geht es zuerst um ihre Vokabeln.
+  let topic = store.settings.lesson ? 'vokabeln' : 'personalendungen';
   let state;
   let queue = [];
   const stage = h('div');
@@ -139,7 +140,7 @@ function tug({ data, store }) {
 // ---------- Paare finden ----------
 
 function memory({ data, store }) {
-  let kind = 'verben';
+  let kind = store.settings.lesson ? 'vokabeln' : 'verben';
   let players = '2';
   let timer = null;
   const stage = h('div');

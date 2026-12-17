@@ -4,6 +4,7 @@ import { conjugate, germanForm, infinitive, isIrregular } from '../grammar/verbs
 import { decline, CASE_IDS, NUMBER_IDS } from '../grammar/nouns.js';
 import { uniqueBy } from '../exercises/helpers.js';
 import { DECLENSION_TYPES } from '../exercises/generators/nominal.js';
+import { vocabularyCards, sameMeaning } from '../exercises/generators/vocabulary.js';
 
 /** Nomen der gewählten Deklinationen; bei einer Lektion deren Nomen. */
 function nounPool(data, types) {
@@ -13,6 +14,7 @@ function nounPool(data, types) {
 }
 
 export const PAIR_KINDS = [
+  { value: 'vokabeln', label: 'Vokabeln' },
   { value: 'verben', label: 'Verbformen' },
   { value: 'pronomen', label: 'Pronomen' },
   { value: 'praepositionen', label: 'Präpositionen' }
@@ -31,6 +33,16 @@ const PREPOSITION_IDS = ['ad', 'per', 'post', 'contra', 'propter', 'cum', 'sine'
 export function memoryPairs(kind, all, settings, rng, count = 6) {
   const data = practiceData(all, settings);
   let pairs;
+  if (kind === 'vokabeln') {
+    const chosen = [];
+    for (const card of rng.shuffle(vocabularyCards(data, settings))) {
+      if (chosen.length >= count) break;
+      if (!chosen.some((other) => other.latin === card.la || sameMeaning(other.german, card.de))) {
+        chosen.push({ latin: card.la, german: card.de });
+      }
+    }
+    return chosen;
+  }
   if (kind === 'pronomen') {
     pairs = PRONOUN_PAIRS.map(([latin, german]) => ({ latin, german }));
   } else if (kind === 'praepositionen') {

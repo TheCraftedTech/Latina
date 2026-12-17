@@ -170,13 +170,14 @@ function lessonPage(ctx, lesson) {
     };
     const use = () => {
       const heads = words.map((w) => w.head);
-      store.updateSettings({ lesson: { name: lesson.name, words: heads } });
+      const { cards } = lessonCards(words);
+      store.updateSettings({ lesson: { name: lesson.name, words: heads, cards: cards.map(({ la, de }) => ({ la, de })) } });
       clear(
         status,
         h(
           'p',
           { class: 'notice' },
-          `Eingestellt: ${lessonCoverage(data, heads)} von ${heads.length} Wörtern kommen in den Übungen vor. `,
+          `Eingestellt. Das Thema „Vokabeln“ fragt ${cards.length} Wörter ab; in den Formenübungen kommen ${lessonCoverage(data, heads)} von ${heads.length} vor. `,
           h('a', { href: '#/uebungen' }, 'Zu den Übungen'),
           ' · ',
           h('a', { href: '#/unterricht' }, 'Unterricht'),

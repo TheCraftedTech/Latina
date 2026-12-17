@@ -12,7 +12,7 @@ export function lessonNotice(data, store, onChange = () => {}) {
       'p',
       {},
       h('strong', {}, `Lektion „${lesson.name}“ ist aktiv. `),
-      `${lessonCoverage(data, lesson.words)} von ${lesson.words.length} Wörtern kommen in den Übungen vor; wo es für eine Wortart zu wenige sind, helfen die üblichen aus.`
+      `Das Thema „Vokabeln“ fragt ihre Wörter ab. In den Formenübungen kommen ${lessonCoverage(data, lesson.words)} von ${lesson.words.length} vor; wo es für eine Wortart zu wenige sind, helfen die üblichen aus.`
     ),
     h(
       'button',

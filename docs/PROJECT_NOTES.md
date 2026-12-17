@@ -7,6 +7,7 @@ Stand: 17.12.2026
 - Sieben Übungsarten (A–G) für die Themen Personalendungen, Konjugationen, esse/posse,
   Deklinationen, Kasus, Pronomen, hic, Adjektive, Präpositionen, Wortarten, Satzglieder,
   Partizipien, AcI. Die beiden letzten sind späterer Stoff und fehlen in „Alles gemischt“.
+- Thema „Vokabeln“: Karten der aktiven Lektion (ab 4 mit Bedeutung), sonst der Übungswortschatz.
 - Partizipien: Formen aus der Formen-Maschine; Passivpartizip nur bei Verben mit Passiv.
   AcI: 20 Sätze in `data/exercises/aci.json` mit falschen Antworten zu jedem Satz.
   Nicht jedes Thema bietet jede Art an; „Gemischt“ geht immer.

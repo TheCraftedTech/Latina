@@ -4,6 +4,7 @@ import * as nominal from './generators/nominal.js';
 import * as syntax from './generators/syntax.js';
 import * as participles from './generators/participles.js';
 import * as infinitives from './generators/aci.js';
+import * as words from './generators/vocabulary.js';
 import { TOPICS, MIXED, topicById } from './catalog.js';
 import { practiceData } from '../core/data.js';
 
@@ -20,7 +21,8 @@ export const GENERATORS = {
   wortarten: syntax.wortarten,
   satzglieder: syntax.satzglieder,
   partizipien: participles.partizipien,
-  aci: infinitives.aci
+  aci: infinitives.aci,
+  vokabeln: words.vocabulary
 };
 
 const TABLE_TYPES = new Set(['table', 'errors', 'build']);
@@ -123,7 +125,7 @@ function mixedPlan(available, count, rng) {
 }
 
 export function resolveSelection(topicId, type) {
-  const topic = topicById(topicId) ?? TOPICS[0];
+  const topic = topicById(topicId) ?? topicById('personalendungen');
   const chosen = type === MIXED.id || topic.types.includes(type) ? type : MIXED.id;
   return { topic, type: chosen };
 }

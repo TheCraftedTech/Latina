@@ -15,6 +15,7 @@ export const MIXED = { id: 'mixed', name: 'Gemischt', count: 10, hint: 'Abwechsl
 export const COUNTS = [3, 5, 10, 15, 20];
 
 export const TOPICS = [
+  { id: 'vokabeln', title: 'Vokabeln', types: ['mc', 'assign', 'connect'] },
   { id: 'personalendungen', title: 'Personalendungen', types: ['mc', 'assign', 'connect', 'cloze'] },
   { id: 'konjugationen', title: 'Konjugationen', types: ['mc', 'connect', 'cloze', 'table', 'errors', 'build'] },
   { id: 'esse', title: 'esse und posse', types: ['mc', 'connect', 'cloze', 'table', 'errors', 'build'] },

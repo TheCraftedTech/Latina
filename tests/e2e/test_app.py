@@ -35,7 +35,7 @@ SESSIONS = [
     ("personalendungen", "cloze"), ("konjugationen", "table"), ("deklinationen", "errors"),
     ("esse", "build"), ("kasus", "mixed"), ("pronomen", "mixed"), ("hic", "mixed"), ("adjektive", "mixed"),
     ("praepositionen", "mixed"), ("wortarten", "mixed"), ("satzglieder", "mixed"), ("alles", "mixed"),
-    ("partizipien", "mixed"), ("partizipien", "table"), ("aci", "mixed"), ("aci", "assign"),
+    ("vokabeln", "mixed"), ("partizipien", "mixed"), ("partizipien", "table"), ("aci", "mixed"), ("aci", "assign"),
 ]
 
 BUILD_QUESTIONS = """async ({ topic, type, count, seed }) => {
@@ -262,7 +262,7 @@ class AppTest(unittest.TestCase):
         url = page.url
         page.click("#lesson-save")
         page.click("#lesson-use")
-        expect(page.locator(".notice")).to_contain_text("5 von 6 Wörtern")
+        expect(page.locator(".notice")).to_contain_text("„Vokabeln“ fragt 5 Wörter ab; in den Formenübungen kommen 5 von 6 vor")
         self.goto(page, "#/uebungen")
         expect(page.locator(".lesson-notice")).to_contain_text("Lektion „Lektion 3“ ist aktiv")
         # In den Aufgaben kommen nur die Lektionswörter vor.
@@ -270,6 +270,13 @@ class AppTest(unittest.TestCase):
         self.assertTrue(asked)
         text = str(asked)
         self.assertTrue("am" in text and "audi" not in text, text[:600])
+        vocab = str(page.evaluate(BUILD_QUESTIONS, {"topic": "vokabeln", "type": "mc", "count": 6, "seed": 2}))
+        self.assertIn("der Weg", vocab)
+        self.assertNotIn("Krieg", vocab)
+        self.goto(page, "#/spiele/paare")
+        page.get_by_role("button", name="Spiel starten").click()
+        expect(page.locator(".memory-card")).to_have_count(10)
+        self.goto(page, "#/uebungen")
         page.get_by_role("button", name="Lektion aufheben").click()
         expect(page.locator(".lesson-notice")).to_have_count(0)
         # Der Link allein genügt auf einem anderen Gerät.

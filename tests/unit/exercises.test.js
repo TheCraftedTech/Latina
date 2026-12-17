@@ -4,6 +4,7 @@ import { loadTestData } from './helpers.js';
 import { TOPICS, TYPES } from '../../js/exercises/catalog.js';
 import { buildSession, resolveSelection, solutionText, spreadSolutions, GENERATORS } from '../../js/exercises/session.js';
 import { createRandom } from '../../js/core/random.js';
+import { vocabularyCards, sameMeaning } from '../../js/exercises/generators/vocabulary.js';
 import { participlesOf, participleMeaning } from '../../js/exercises/generators/participles.js';
 import { createStore, STORAGE_KEY } from '../../js/core/storage.js';
 import { analyzeNounForm } from '../../js/grammar/nouns.js';
@@ -215,4 +216,31 @@ test('„Alles gemischt“ bleibt ohne Partizipien und AcI', () => {
     const questions = buildSession({ topic: 'alles', type: 'mixed', count: 20 }, data, SETTINGS[1], createRandom(seed));
     assert.ok(questions.every((q) => q.topic !== 'partizipien' && q.topic !== 'aci'));
   }
+});
+
+test('Vokabeln: Wörter der Lektion mit eigenen Bedeutungen, sonst Übungswortschatz', () => {
+  const cards = [
+    { la: 'porta, portae f.', de: 'die Tür' },
+    { la: 'ianua, ianuae f.', de: 'die Tür, das Tor' },
+    { la: 'rex, regis m.', de: 'der König' },
+    { la: 'via, viae f.', de: 'der Weg' },
+    { la: 'bellum, belli n.', de: 'der Krieg' }
+  ];
+  const settings = { ...SETTINGS[0], lesson: { name: 'x', words: [], cards } };
+  const own = new Set(cards.flatMap((c) => [c.la, c.de]));
+  for (let seed = 1; seed <= 60; seed += 1) {
+    for (const q of buildSession({ topic: 'vokabeln', type: 'mc', count: 8 }, data, settings, createRandom(seed))) {
+      for (const option of q.options) assert.ok(own.has(option), option);
+      // porta und ianua bedeuten beide „die Tür“: Keine falsche Antwort darf auch richtig sein.
+      const meaning = (option) => cards.find((c) => c.la === option)?.de ?? option;
+      const right = q.options[q.answer];
+      for (const option of q.options.filter((o) => o !== right)) {
+        assert.ok(!sameMeaning(meaning(option), meaning(right)), q.options.join(' / '));
+      }
+    }
+  }
+  assert.ok(sameMeaning('der Herr', 'Herr, Besitzer'));
+  assert.ok(!sameMeaning('der König', 'der Krieg'));
+  const few = vocabularyCards(data, { lesson: { cards: cards.slice(0, 3) } });
+  assert.ok(few.length > 50);
 });
