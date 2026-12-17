@@ -78,7 +78,8 @@ test('1. Person Präsens und Perfekt aller Verben', () => {
     regere: 'rego rexi', mittere: 'mitto misi', ducere: 'duco duxi', dicere: 'dico dixi',
     currere: 'curro cucurri', legere: 'lego legi', scribere: 'scribo scripsi',
     audire: 'audio audivi', venire: 'venio veni', dormire: 'dormio dormivi', sentire: 'sentio sensi',
-    capere: 'capio cepi', facere: 'facio feci', esse: 'sum fui', posse: 'possum potui'
+    capere: 'capio cepi', facere: 'facio feci', esse: 'sum fui', posse: 'possum potui',
+    ire: 'eo ii', ferre: 'fero tuli', velle: 'volo volui', nolle: 'nolo nolui', malle: 'malo malui'
   };
   assert.deepEqual(data.verbs.map((v) => v.id).sort(), Object.keys(expected).sort());
   for (const v of data.verbs) {
@@ -86,6 +87,34 @@ test('1. Person Präsens und Perfekt aller Verben', () => {
     assert.equal(forms, expected[v.id], v.id);
     assert.equal(infinitive(v, data.paradigms), v.id);
   }
+});
+
+test('ire, ferre, velle, nolle, malle: Übungsformen stimmen mit der Formen-Maschine überein', () => {
+  for (const id of ['ire', 'ferre', 'velle', 'nolle', 'malle']) {
+    const v = verb(id);
+    const first = (tense) => conjugate(v, data.paradigms, tense)[0].text;
+    const full = conjugateVerb({ p1: first('praesens'), inf: id, perf: first('perfekt'), sup: v.sup });
+    for (const tense of ['praesens', 'imperfekt', 'perfekt']) {
+      conjugate(v, data.paradigms, tense).forEach((form, i) => {
+        assert.equal(full.forms[`ind.act.${tense}`][i].join(''), form.text, `${id} ${tense} ${i + 1}`);
+      });
+    }
+  }
+  assert.equal(conjugate(verb('ire'), data.paradigms, 'perfekt')[1].text, 'isti');
+});
+
+test('Deponentien: passive Formen, aktive Bedeutung', () => {
+  const forms = (id, tense, options) => conjugate(byId(data.deponents, id), data.paradigms, tense, options)?.map((f) => f.text);
+  assert.deepEqual(forms('hortari', 'praesens'), ['hortor', 'hortaris', 'hortatur', 'hortamur', 'hortamini', 'hortantur']);
+  assert.deepEqual(forms('sequi', 'praesens'), ['sequor', 'sequeris', 'sequitur', 'sequimur', 'sequimini', 'sequuntur']);
+  assert.deepEqual(forms('pati', 'futur1').slice(0, 3), ['patiar', 'patieris', 'patietur']);
+  assert.equal(forms('mori', 'perfekt')[0], 'mortuus sum');
+  assert.equal(conjugate(byId(data.deponents, 'hortari'), data.paradigms, 'praesens', { voice: 'pass' }), null);
+  for (const v of data.deponents) {
+    assert.equal(conjugate(v, data.paradigms, 'praesens')[0].text, v.p1, v.id);
+    assert.equal(conjugate(v, data.paradigms, 'perfekt')[0].text, v.perf, v.id);
+  }
+  assert.equal(germanForm(byId(data.deponents, 'hortari'), 'praesens', 2), 'er/sie/es ermahnt');
 });
 
 test('unregelmäßige Imperative', () => {

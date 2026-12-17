@@ -8,7 +8,8 @@ Regeln in `js/grammar/`.
 | Datei | Inhalt |
 | --- | --- |
 | `verbs/paradigms.json` | Personen, Zeiten, Endungen, Bindevokale je Konjugation |
-| `verbs/verbs.json` | Verben mit Stamm, Perfektstamm, deutschen Formen |
+| `verbs/verbs.json` | Verben mit Stamm, Perfektstamm, deutschen Formen; dazu esse, posse, ire, ferre, velle, nolle, malle |
+| `verbs/deponents.json` | Deponentien (`p1`, `perf`, Imperativ, deutsche Formen); alle Formen bildet die Formen-Maschine |
 | `nouns/declensions.json` | Endungen je Deklination, Fälle mit Fragen und Beispielen |
 | `nouns/nouns.json` | Nomen mit Stamm, Typ, Genus, Bedeutung |
 | `adjectives/adjectives.json` | Adjektive auf -us/-er, -a, -um |

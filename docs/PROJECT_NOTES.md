@@ -6,8 +6,9 @@ Stand: 17.12.2026
 
 - Sieben Übungsarten (A–G) für die Themen Personalendungen, Konjugationen, esse/posse,
   Deklinationen, Kasus, Pronomen, hic, Adjektive, Präpositionen, Wortarten, Satzglieder,
-  Partizipien, AcI, Relativsätze, ille/iste/ipse/idem, Vokabeln. Partizipien, AcI, Relativsätze
-  und die Demonstrativpronomen fehlen als späterer Stoff in „Alles gemischt“.
+  Partizipien, AcI, Relativsätze, ille/iste/ipse/idem, Vokabeln, ire/ferre/velle/nolle/malle,
+  Deponentien. Unregelmäßige Verben, Deponentien, Partizipien, AcI, Relativsätze und die
+  Demonstrativpronomen fehlen als späterer Stoff in „Alles gemischt“.
 - Thema „Vokabeln“: Karten der aktiven Lektion (ab 4 mit Bedeutung), sonst der Übungswortschatz.
 - Partizipien: Formen aus der Formen-Maschine; Passivpartizip nur bei Verben mit Passiv.
   AcI: 20 Sätze in `data/exercises/aci.json` mit falschen Antworten zu jedem Satz.

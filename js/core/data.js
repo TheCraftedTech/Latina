@@ -3,6 +3,7 @@
 export const DATA_FILES = {
   paradigms: 'data/verbs/paradigms.json',
   verbs: 'data/verbs/verbs.json',
+  deponents: 'data/verbs/deponents.json',
   declensions: 'data/nouns/declensions.json',
   nouns: 'data/nouns/nouns.json',
   adjectives: 'data/adjectives/adjectives.json',

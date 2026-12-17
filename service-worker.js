@@ -2,7 +2,7 @@
 // Die Liste zwischen den Markierungen schreibt tools/build_precache.py – nach jeder Änderung ausführen.
 
 /* precache:start */
-const VERSION = 'e5324c2683fc';
+const VERSION = '7b1479154517';
 const FILES = [
   "index.html",
   "offline.html",
@@ -106,6 +106,7 @@ const FILES = [
   "data/nouns/nouns-extra.json",
   "data/nouns/nouns.json",
   "data/pronouns/pronouns.json",
+  "data/verbs/deponents.json",
   "data/verbs/paradigms.json",
   "data/verbs/verbs-extra.json",
   "data/verbs/verbs.json",

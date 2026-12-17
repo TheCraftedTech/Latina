@@ -3,6 +3,7 @@
 ## 1.4.0 – 17.12.2026
 
 - Vier neue Tafelaktionen: Quizwand, Satz-Detektiv, Sortierkisten und „Wer ist dran?“
+- Übungen zu ire, ferre, velle, nolle, malle und zu Deponentien
 
 ## 1.3.0 – 17.12.2026
 

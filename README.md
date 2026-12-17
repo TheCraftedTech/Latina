@@ -21,7 +21,8 @@ Datenbank. Auf Wunsch wird sie auf dem Gerät gespeichert und läuft dann ohne I
 | **Arbeitsblätter** | Übungsblätter, Tabellen und Übersichten drucken oder als PDF speichern, auf Wunsch mit Lösungsblatt. |
 | **Fortschritt** | Bleibt im Speicher des Browsers und lässt sich löschen. |
 
-Dazu kommen eigene Übungen zu **Partizipien** (PPA, PPP, PFA: erkennen, übersetzen, KNG,
+Dazu kommen eigene Übungen zu **ire, ferre, velle, nolle, malle**, zu **Deponentien** (aktiv oder
+passiv übersetzen?), zu **Partizipien** (PPA, PPP, PFA: erkennen, übersetzen, KNG,
 Tabellen) und zum **AcI** (20 feste Sätze: Satzteile bestimmen, ergänzen, übersetzen,
 Zeitverhältnis). Außerdem **Relativsätze** (21 feste Sätze: Form wählen, Kasus und Bezugswort
 bestimmen) und **ille, iste, ipse, idem**. Dieser spätere Stoff gehört nicht zu „Alles gemischt“.

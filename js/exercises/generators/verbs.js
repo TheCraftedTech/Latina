@@ -1,10 +1,12 @@
-// Aufgaben zu Personalendungen, Konjugationen und esse/posse.
+// Aufgaben zu Personalendungen, Konjugationen, unregelmäßigen Verben und Deponentien.
 import { byId } from '../../core/data.js';
 import { conjugate, germanForm, imperative, infinitive, isIrregular, analyzeVerbForm, BASIC_TENSES, SUBJUNCTIVE_TENSES } from '../../grammar/verbs.js';
 import { choice, fixedChoice, assignment, connection, cloze, endingOf, withoutEnding, uniqueBy } from '../helpers.js';
 
 const regularVerbs = (ctx) => ctx.data.focus?.verbs ?? ctx.data.verbs.filter((v) => !isIrregular(v));
 const esseVerbs = (ctx) => ['esse', 'posse'].map((id) => byId(ctx.data.verbs, id));
+const irregularVerbs = (ctx) => ['ire', 'ferre', 'velle', 'nolle', 'malle'].map((id) => byId(ctx.data.verbs, id));
+const deponentVerbs = (ctx) => ctx.data.deponents;
 
 const tenseName = (ctx, id) => ctx.data.paradigms.tenses.find((t) => t.id === id).name;
 const person = (ctx, i) => ctx.data.paradigms.persons[i];
@@ -63,9 +65,12 @@ function askPerson(ctx, verbs) {
   const options = ctx.data.paradigms.persons.map((p) => p.name);
   const meaning = indicative(slot) ? ` („${germanForm(verb, slot.tense, index, slot.voice)}“)` : '';
   // Zusammengesetzte Formen (amatus sum): die Person steht in der Form von esse.
-  const clue = form.text.includes(' ')
+  const ending = endingOf(form);
+  const clue = form.text.includes(' ') && !form.text.startsWith('non ')
     ? `In „${form.text}“ zeigt „${form.text.split(' ')[1]}“ die Person`
-    : `${form.text} endet auf -${endingOf(form)}`;
+    : ending
+      ? `${form.text} endet auf -${ending}`
+      : `${form.text} gehört zu ${lemma(ctx, verb)}`;
   return fixedChoice({
     prompt: 'Welche Person steckt in der Verbform?',
     latin: form.text,
@@ -154,8 +159,8 @@ function askConjugationClass(ctx) {
   });
 }
 
-function askImperative(ctx) {
-  const verb = ctx.rng.pick(regularVerbs(ctx));
+function askImperative(ctx, verbs) {
+  const verb = ctx.rng.pick(verbs.filter((v) => imperative(v, ctx.data.paradigms)));
   const [singular, plural] = imperative(verb, ctx.data.paradigms);
   const wantPlural = ctx.rng.next() < 0.5;
   const present = forms(ctx, verb, BASIC);
@@ -185,6 +190,57 @@ function askTense(ctx, verbs) {
   });
 }
 
+/** Bei unregelmäßigen Verben das Wichtigste: zu welchem Verb gehört „vis“? */
+function askVerb(ctx, verbs) {
+  const { verb, slot, index, form } = pickForm(ctx, verbs);
+  const names = verbs.map((v) => infinitive(v, ctx.data.paradigms));
+  return fixedChoice({
+    prompt: 'Zu welchem Verb gehört diese Form?',
+    latin: form.text,
+    options: names,
+    correct: infinitive(verb, ctx.data.paradigms),
+    explanation: `${form.text}: ${parseName(ctx, slot, index)} von ${lemma(ctx, verb)}.`
+  });
+}
+
+/** Die typische Falle: ein Deponens wird trotz passiver Endung aktiv übersetzt. */
+function askDeponentMeaning(ctx, verbs) {
+  const verb = ctx.rng.pick(verbs.filter((v) => v.transitive));
+  const tense = ctx.rng.pick(ctx.settings.tenses);
+  const index = ctx.rng.int(6);
+  const form = conjugate(verb, ctx.data.paradigms, tense)[index];
+  const active = germanForm(verb, tense, index);
+  const passive = germanForm(verb, tense, index, 'pass');
+  const other = (index + 3) % 6;
+  const options = ctx.rng.shuffle([active, passive, germanForm(verb, tense, other), germanForm(verb, tense, other, 'pass')]);
+  return {
+    type: 'mc',
+    prompt: 'Was bedeutet diese Form?',
+    latin: form.text,
+    options,
+    answer: options.indexOf(active),
+    explanation: `${infinitive(verb, ctx.data.paradigms)} ist ein Deponens: Die Form sieht passiv aus, heißt aber „${active}“.`
+  };
+}
+
+function askActiveOrPassive(ctx, verbs) {
+  const tense = ctx.rng.pick(ctx.settings.tenses);
+  const index = ctx.rng.int(6);
+  const deponent = ctx.rng.next() < 0.5;
+  const verb = ctx.rng.pick(deponent ? verbs : regularVerbs(ctx).filter((v) => v.passive));
+  const form = conjugate(verb, ctx.data.paradigms, tense, { voice: deponent ? 'act' : 'pass' })[index];
+  const names = ['aktiv (Deponens)', 'passiv'];
+  return fixedChoice({
+    prompt: 'Wird diese Form aktiv oder passiv übersetzt?',
+    latin: form.text,
+    options: names,
+    correct: names[deponent ? 0 : 1],
+    explanation: deponent
+      ? `${form.text} kommt von ${lemma(ctx, verb)}, einem Deponens: passive Form, aktive Bedeutung.`
+      : `${form.text} kommt von ${lemma(ctx, verb)}. Das ist kein Deponens: Es gibt auch die aktiven Formen.`
+  });
+}
+
 function connectForms(ctx, verbs) {
   const chosen = ctx.rng.sample(verbs, 2);
   const slot = ctx.rng.pick(slots(ctx, ...chosen));
@@ -203,8 +259,7 @@ function connectForms(ctx, verbs) {
   });
 }
 
-function tableOf(ctx, ids) {
-  const verbs = ids.map((id) => byId(ctx.data.verbs, id));
+function tableOf(ctx, verbs) {
   const slot = ctx.rng.pick(slots(ctx, ...verbs));
   const columns = verbs.map((v) => forms(ctx, v, slot));
   return {
@@ -311,7 +366,10 @@ function verbTopic(verbsFor, extraMc) {
       if (variant === 'form') return askFormForGerman(ctx, verbs);
       if (variant === 'person') return askPerson(ctx, verbs);
       if (variant === 'class') return askConjugationClass(ctx);
-      if (variant === 'imperative') return askImperative(ctx);
+      if (variant === 'imperative') return askImperative(ctx, verbs);
+      if (variant === 'verb') return askVerb(ctx, verbs);
+      if (variant === 'trap') return askDeponentMeaning(ctx, verbs);
+      if (variant === 'activity') return askActiveOrPassive(ctx, verbs);
       if (variant === 'parse') return askParse(ctx, verbs);
       if (variant === 'name') return askFormForName(ctx, verbs);
       if (variant === 'mood') return askKind(ctx, verbs, 'mood', 'Indikativ oder Konjunktiv?', { ind: 'Indikativ', sub: 'Konjunktiv' });
@@ -322,29 +380,32 @@ function verbTopic(verbsFor, extraMc) {
   };
 }
 
+/** Die ganze Form eintragen bzw. wählen. */
+const formCloze = (verbsFor) => (ctx) => {
+  const { verb, slot, index, form } = pickForm(ctx, verbsFor(ctx));
+  const inf = infinitive(verb, ctx.data.paradigms);
+  return cloze(ctx, {
+    prompt: indicative(slot)
+      ? `Wie heißt „${germanForm(verb, slot.tense, index, slot.voice)}“? (${inf}, ${slotName(ctx, slot)})`
+      : `Wie heißt die ${parseName(ctx, slot, index)} von „${inf}“?`,
+    before: '',
+    after: '',
+    answer: form.text,
+    distractors: allForms(ctx, verb).map((f) => f.la),
+    explanation: `${form.text}: ${parseName(ctx, slot, index)}.`
+  });
+};
+
 export const konjugationen = {
   ...verbTopic(regularVerbs, ['class', 'imperative']),
-  cloze(ctx) {
-    const { verb, slot, index, form } = pickForm(ctx, regularVerbs(ctx));
-    const inf = infinitive(verb, ctx.data.paradigms);
-    return cloze(ctx, {
-      prompt: indicative(slot)
-        ? `Wie heißt „${germanForm(verb, slot.tense, index, slot.voice)}“? (${inf}, ${slotName(ctx, slot)})`
-        : `Wie heißt die ${parseName(ctx, slot, index)} von „${inf}“?`,
-      before: '',
-      after: '',
-      answer: form.text,
-      distractors: allForms(ctx, verb).map((f) => f.la),
-      explanation: `${form.text}: ${parseName(ctx, slot, index)}.`
-    });
-  },
+  cloze: formCloze(regularVerbs),
   table(ctx) {
     // Je ein Verb aus zwei verschiedenen Konjugationen; beim Passiv nur Verben, die eines haben.
     const { voices = ['act'] } = ctx.settings;
     const passive = regularVerbs(ctx).filter((v) => v.passive);
     const pool = voices.includes('pass') && passive.length ? passive : regularVerbs(ctx);
     const byClass = uniqueBy(ctx.rng.shuffle(pool), (v) => v.conjugation);
-    return tableOf(ctx, byClass.slice(0, 2).map((v) => v.id));
+    return tableOf(ctx, byClass.slice(0, 2));
   }
 };
 
@@ -369,5 +430,22 @@ export const esse = {
       explanation: `${SUBJECTS[index]} → ${person(ctx, index).name}: ${all[index].text}.`
     });
   },
-  table: (ctx) => tableOf(ctx, ['esse', 'posse'])
+  table: (ctx) => tableOf(ctx, esseVerbs(ctx))
 };
+
+export const unregelmaessig = {
+  ...verbTopic(irregularVerbs, ['verb', 'verb', 'imperative']),
+  cloze: formCloze(irregularVerbs),
+  table: (ctx) => tableOf(ctx, ctx.rng.sample(irregularVerbs(ctx), 2))
+};
+
+// Deponentien haben nur diese eine Reihe: passive Formen, aktive Bedeutung.
+const activeOnly = (make) => (ctx) => make({ ...ctx, settings: { ...ctx.settings, voices: ['act'] } });
+
+const deponentTasks = {
+  ...verbTopic(deponentVerbs, ['trap', 'trap', 'activity', 'activity']),
+  cloze: formCloze(deponentVerbs),
+  table: (ctx) => tableOf(ctx, uniqueBy(ctx.rng.shuffle(deponentVerbs(ctx)), (v) => v.p1.slice(-3)).slice(0, 2))
+};
+
+export const deponentien = Object.fromEntries(Object.entries(deponentTasks).map(([type, make]) => [type, activeOnly(make)]));

@@ -13,6 +13,8 @@ export const GENERATORS = {
   personalendungen: verbs.personalendungen,
   konjugationen: verbs.konjugationen,
   esse: verbs.esse,
+  unregelmaessig: verbs.unregelmaessig,
+  deponentien: verbs.deponentien,
   deklinationen: nominal.deklinationen,
   kasus: syntax.kasus,
   pronomen: nominal.pronomen,

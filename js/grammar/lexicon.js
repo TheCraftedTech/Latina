@@ -1,5 +1,5 @@
 // Wörterverzeichnis mit allen Formen, damit man auch „amavit“ oder „civium“ nachschlagen kann.
-import { conjugate, infinitive, principalParts } from './verbs.js';
+import { conjugate, infinitive, isIrregular, principalParts } from './verbs.js';
 import { decline, declineAdjective } from './nouns.js';
 import { lexemeForms, declineAdjectiveForms } from './morph/index.js';
 import { participleParts, participleForms, TENSE_NAMES } from './morph/tables.js';
@@ -26,10 +26,11 @@ function curatedEntries(data) {
     return {
       id: verb.id,
       kind: 'Verb',
-      la: principalParts(verb, data.paradigms),
+      // Bei „ferre“ und „ire“ gehört das Supinum (latum, itum) zum Merken dazu.
+      la: [principalParts(verb, data.paradigms), isIrregular(verb) ? verb.sup : ''].filter(Boolean).join(', '),
       de: verb.de.inf,
       key: first('praesens'),
-      lexeme: { type: 'verb', pp: [first('praesens'), infinitive(verb, data.paradigms), first('perfekt'), ''] }
+      lexeme: { type: 'verb', pp: [first('praesens'), infinitive(verb, data.paradigms), first('perfekt'), isIrregular(verb) ? verb.sup ?? '' : ''] }
     };
   });
   const nouns = data.nouns.map((noun) => {
