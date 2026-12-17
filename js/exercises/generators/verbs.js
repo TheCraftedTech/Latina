@@ -3,7 +3,7 @@ import { byId } from '../../core/data.js';
 import { conjugate, germanForm, imperative, infinitive, isIrregular, analyzeVerbForm, BASIC_TENSES, SUBJUNCTIVE_TENSES } from '../../grammar/verbs.js';
 import { choice, fixedChoice, assignment, connection, cloze, endingOf, withoutEnding, uniqueBy } from '../helpers.js';
 
-const regularVerbs = (ctx) => ctx.data.verbs.filter((v) => !isIrregular(v));
+const regularVerbs = (ctx) => ctx.data.focus?.verbs ?? ctx.data.verbs.filter((v) => !isIrregular(v));
 const esseVerbs = (ctx) => ['esse', 'posse'].map((id) => byId(ctx.data.verbs, id));
 
 const tenseName = (ctx, id) => ctx.data.paradigms.tenses.find((t) => t.id === id).name;
@@ -341,7 +341,8 @@ export const konjugationen = {
   table(ctx) {
     // Je ein Verb aus zwei verschiedenen Konjugationen; beim Passiv nur Verben, die eines haben.
     const { voices = ['act'] } = ctx.settings;
-    const pool = voices.includes('pass') ? regularVerbs(ctx).filter((v) => v.passive) : regularVerbs(ctx);
+    const passive = regularVerbs(ctx).filter((v) => v.passive);
+    const pool = voices.includes('pass') && passive.length ? passive : regularVerbs(ctx);
     const byClass = uniqueBy(ctx.rng.shuffle(pool), (v) => v.conjugation);
     return tableOf(ctx, byClass.slice(0, 2).map((v) => v.id));
   }

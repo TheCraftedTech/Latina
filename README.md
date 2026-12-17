@@ -16,6 +16,7 @@ Datenbank. Auf Wunsch wird sie auf dem Gerät gespeichert und läuft dann ohne I
 | **Wörter** | Irgendeine Form eines lateinischen Wortes eintippen („tulerunt“, „corporibus“) und sofort alle Tabellen sehen. Über 41 000 Wörter; unbekannte werden nach den Regeln gebeugt und als Vermutung gekennzeichnet. |
 | **Stammformen selbst eingeben** | Stammformen aus dem Lehrbuch eintippen, alle Tabellen bekommen. |
 | **Vokabeltrainer** | Karteikasten mit fünf Fächern; häufigste Wörter, eine Wortart oder eine eigene Lektionsliste. |
+| **Lektionen** | Vokabeln einer Lektion zusammenstellen und als Link an die Klasse geben; damit üben, spielen, Arbeitsblätter erstellen. |
 | **Lernspiele** | Tauziehen, Paare finden, Formenwürfel. |
 | **Arbeitsblätter** | Übungsblätter, Tabellen und Übersichten drucken oder als PDF speichern, auf Wunsch mit Lösungsblatt. |
 | **Fortschritt** | Bleibt im Speicher des Browsers und lässt sich löschen. |
@@ -24,6 +25,13 @@ Datenbank. Auf Wunsch wird sie auf dem Gerät gespeichert und läuft dann ohne I
 (rund 900 Verben, Nomen und Adjektive). Für die Verbaufgaben stellt die Lehrkraft ein, was die
 Klasse kennt: sechs Zeiten, Aktiv und Passiv, Indikativ und Konjunktiv. Voreingestellt ist das
 Präsens Indikativ Aktiv.
+
+### Lektionen weitergeben
+
+Unter **Wörter → Lektionen** tippt die Lehrkraft je Zeile ein Wort ein (`porta`, oder mit der
+Bedeutung aus dem Buch: `porta = die Tür`). Der Link der fertigen Lektion enthält die ganze Liste:
+Wer ihn öffnet, kann die Wörter im Vokabeltrainer üben oder „In Übungen verwenden“ wählen. Es wird
+nichts hochgeladen.
 
 ### Formenbildung
 

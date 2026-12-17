@@ -11,13 +11,15 @@ import { lexemeForms } from '../grammar/morph/index.js';
 import { formSections, classification } from '../grammar/morph/tables.js';
 import { pronounTables } from '../grammar/tables.js';
 import * as trainer from './trainer.js';
+import * as lesson from './lesson.js';
 
 const PAGE_SIZE = 40;
 
 const TABS = [
   ['', 'Wort beugen'],
   ['formen', 'Stammformen selbst eingeben'],
-  ['trainer', 'Vokabeltrainer']
+  ['trainer', 'Vokabeltrainer'],
+  ['lektion', 'Lektionen']
 ];
 
 function tabs(active) {
@@ -540,6 +542,7 @@ export function render(ctx, { args, query }) {
   const [id] = args;
   const page = (active, title, lead, ...content) => h('div', {}, pageHead(title, lead), tabs(active), content);
   if (id === 'trainer') return trainer.render(ctx, { tabs: tabs('trainer') });
+  if (id === 'lektion') return lesson.render(ctx, { query, tabs: tabs('lektion') });
   if (id === 'formen') return page('formen', 'Wörter', 'Stammformen eingeben, alle Formen bekommen.', ownWord());
   if (id) return wordPage(ctx.data, id);
   return page(

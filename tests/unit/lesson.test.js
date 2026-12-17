@@ -1,0 +1,56 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { parseList, listText, lessonHref, lessonFromQuery, resolveWords, lessonCards, MAX_WORDS } from '../../js/core/lesson.js';
+import { loadData, practiceData, lessonCoverage } from '../../js/core/data.js';
+import { buildLexicon } from '../../js/grammar/lexicon.js';
+import { buildIndex } from '../../js/grammar/big-lexicon.js';
+
+const read = (path) => readFile(new URL(`../../${path}`, import.meta.url), 'utf8');
+const data = await loadData(async (path) => JSON.parse(await read(path)));
+const dictionary = JSON.parse(await read('data/dictionary/words.json'));
+const lexicon = buildLexicon(data, dictionary);
+
+test('Wörterliste lesen: Zeilen, Kommas, eigene Bedeutungen, keine Doppelten', () => {
+  const items = parseList('porta, rex\nVia = der Weg, die Straße\n amāre;porta\n\n');
+  assert.deepEqual(items.map((i) => i.word), ['porta', 'rex', 'via', 'amare']);
+  assert.equal(items[2].de, 'der Weg, die Straße');
+  assert.deepEqual(parseList(listText(items)), items);
+  assert.equal(parseList(Array.from({ length: 300 }, (_, i) => `wort${i}`).join('\n')).length, MAX_WORDS);
+});
+
+test('Lektion steckt vollständig in der Adresse', () => {
+  const lesson = { name: 'Lektion 3 & 4', items: parseList('porta\nvia = der Weg, die Straße; breit\nrex') };
+  const href = lessonHref(lesson);
+  assert.ok(href.startsWith('#/woerter/lektion?'));
+  const back = lessonFromQuery(new URLSearchParams(href.split('?')[1]));
+  assert.equal(back.name, lesson.name);
+  assert.deepEqual(back.items.map((i) => i.word), ['porta', 'via', 'rex']);
+  assert.match(back.items[1].de, /der Weg, die Straße/);
+  assert.equal(lessonFromQuery(new URLSearchParams('n=leer')), null);
+});
+
+test('Wörter nachschlagen, auch im großen Verzeichnis', async () => {
+  const items = parseList('porta\namare\nabominor\nquatschwort\nsilva = der große Wald');
+  const big = buildIndex(await read('data/lexicon/lexicon.txt'));
+  const [porta, amare, abominor, unknown, silva] = resolveWords(items, lexicon, big.entries);
+  assert.match(porta.la, /^porta/);
+  assert.equal(amare.head, 'amare');
+  assert.ok(abominor.entry?.big);
+  assert.equal(abominor.id, 'w:abominor');
+  assert.equal(unknown.entry, null);
+  assert.equal(silva.de, 'der große Wald');
+  const { cards, unknown: missing } = lessonCards([porta, unknown]);
+  assert.equal(cards.length, 1);
+  assert.deepEqual(missing, ['quatschwort']);
+});
+
+test('eine aktive Lektion bestimmt die Übungswörter', () => {
+  const words = resolveWords(parseList('porta\namica\nvia\namare\nmonere'), lexicon).map((w) => w.head);
+  const result = practiceData(data, { lesson: { name: 'x', words } });
+  assert.deepEqual(result.focus.verbs.map((v) => v.id).sort(), ['amare', 'monere']);
+  assert.equal(result.focus.nouns.length, 3);
+  assert.equal(result.focus.adjectives, null);
+  assert.equal(lessonCoverage(data, words), 5);
+  assert.equal(practiceData(data, { lesson: null }).focus, null);
+});

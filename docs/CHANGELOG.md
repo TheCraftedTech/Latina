@@ -1,5 +1,12 @@
 # Änderungen
 
+## 1.3.0 – 17.12.2026
+
+- Lektionspakete: eigene Wörterliste zusammenstellen, als Link weitergeben, auf dem Gerät
+  speichern, drucken; im Vokabeltrainer und in Übungen, Spielen und Arbeitsblättern verwenden
+- Eigene Liste im Vokabeltrainer: eigene Bedeutungen mit „=“, auch Wörter aus dem großen
+  Verzeichnis
+
 ## 1.2.0 – 17.12.2026
 
 - Jedes Wort beugen: ein Feld für irgendeine Form, Tabellen sofort darunter

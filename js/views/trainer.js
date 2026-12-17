@@ -3,7 +3,7 @@ import { h, clear, chipGroup } from '../ui/dom.js';
 import { pageHead } from '../ui/page.js';
 import { loadDictionary } from '../grammar/dictionary.js';
 import { pickCards, rate, boxCounts, BOXES } from '../games/leitner.js';
-import { plainText } from '../grammar/lexicon.js';
+import { parseList, resolveList, lessonCards } from '../core/lesson.js';
 
 const PACK = 50;
 const ROUND = 15;
@@ -16,21 +16,7 @@ const SETS = [
 ];
 const KINDS = ['Verb', 'Nomen', 'Adjektiv', 'Adverb', 'Konjunktion / Subjunktion', 'Präposition', 'Pronomen'];
 
-/** Zeilen einer eigenen Liste im Wörterbuch wiederfinden. */
-export function matchList(entries, text) {
-  const found = [];
-  const unknown = [];
-  for (const line of text.split(/[\n,;]+/).map(plainText).filter(Boolean)) {
-    const head = line.split(/[\s(]+/)[0];
-    const matches = entries.filter((e) => plainText(e.la.split(/[\s,;:(]+/)[0]) === head);
-    if (matches.length) found.push(...matches.filter((m) => !found.includes(m)));
-    else unknown.push(head);
-  }
-  return { found, unknown };
-}
-
 function cardsFor(entries, state) {
-  if (state.set === 'own') return matchList(entries, state.list).found;
   const ranked = entries.filter((e) => e.r).sort((a, b) => a.r - b.r);
   if (state.set === 'kind') return ranked.filter((e) => e.k === state.kind).concat(entries.filter((e) => !e.r && e.k === state.kind));
   return ranked.slice(state.pack * PACK, state.pack * PACK + PACK);
@@ -45,11 +31,20 @@ function trainer(data, store, entries) {
 
   const remember = () => store.updateSettings({ trainer: { ...state } });
 
+  // Die eigene Liste wird erst nachgeschlagen; nur die neueste Antwort zählt.
+  let request = 0;
+
   function overview() {
     keyHandler = null;
-    const cards = cardsFor(entries, state);
+    const current = (request += 1);
+    if (state.set !== 'own') return show({ cards: cardsFor(entries, state), unknown: [], untranslated: [] });
+    return resolveList(data, parseList(state.list)).then((words) => {
+      if (current === request) show(lessonCards(words));
+    });
+  }
+
+  function show({ cards, unknown, untranslated }) {
     const counts = boxCounts(cards.map((c) => c.id), store.cards);
-    const unknown = state.set === 'own' ? matchList(entries, state.list).unknown : [];
     clear(
       stage,
       cards.length
@@ -67,8 +62,9 @@ function trainer(data, store, entries) {
               h('button', { type: 'button', class: 'button primary big', id: 'trainer-start', onclick: () => round(cards) }, `${Math.min(ROUND, cards.length)} Karten üben`)
             )
           ]
-        : h('p', { class: 'hint' }, state.set === 'own' ? 'Trage oben die Vokabeln ein, je Zeile ein Wort (Grundform, z. B. „porta“).' : 'Keine Wörter in dieser Auswahl.'),
-      unknown.length ? h('p', { class: 'hint' }, `Nicht im Wörterbuch: ${unknown.join(', ')}`) : null
+        : h('p', { class: 'hint' }, state.set === 'own' ? 'Trage oben die Vokabeln ein, je Zeile ein Wort (Grundform, z. B. „porta“). Eigene Bedeutung: „porta = die Tür“.' : 'Keine Wörter in dieser Auswahl.'),
+      unknown.length ? h('p', { class: 'hint' }, `Nicht im Wörterbuch: ${unknown.join(', ')}`) : null,
+      untranslated.length ? h('p', { class: 'hint' }, `Ohne deutsche Bedeutung (mit „= …“ ergänzen): ${untranslated.join(', ')}`) : null
     );
   }
 
@@ -143,6 +139,8 @@ function trainer(data, store, entries) {
     next();
   }
 
+  let typing = null;
+
   function buildOptions() {
     const ranked = entries.filter((e) => e.r).length;
     const packs = Math.ceil(ranked / PACK);
@@ -163,7 +161,12 @@ function trainer(data, store, entries) {
       rows: '5',
       placeholder: 'porta\namare\nrex',
       spellcheck: 'false',
-      oninput: () => { state.list = list.value; remember(); overview(); }
+      oninput: () => {
+        state.list = list.value;
+        remember();
+        clearTimeout(typing);
+        typing = setTimeout(overview, 250);
+      }
     });
     list.value = state.list;
 

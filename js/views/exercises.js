@@ -2,6 +2,7 @@
 import { h } from '../ui/dom.js';
 import { pageHead } from '../ui/page.js';
 import { TYPES, TOPICS, MIXED } from '../exercises/catalog.js';
+import { lessonNotice } from '../ui/lesson-notice.js';
 import { tenseSetting, declensionSetting, wordsetSetting } from './settings.js';
 
 export function render({ data, store }) {
@@ -9,6 +10,7 @@ export function render({ data, store }) {
     'div',
     {},
     pageHead('Übungen', 'Übungsart antippen, Thema wählen – die Runde startet sofort.'),
+    lessonNotice(data, store),
     h(
       'details',
       { class: 'advanced' },

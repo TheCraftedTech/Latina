@@ -5,6 +5,13 @@ import { decline, CASE_IDS, NUMBER_IDS } from '../grammar/nouns.js';
 import { uniqueBy } from '../exercises/helpers.js';
 import { DECLENSION_TYPES } from '../exercises/generators/nominal.js';
 
+/** Nomen der gewählten Deklinationen; bei einer Lektion deren Nomen. */
+function nounPool(data, types) {
+  const pool = data.focus?.nouns ?? data.nouns;
+  const nouns = pool.filter((n) => types.includes(n.type));
+  return nouns.length ? nouns : pool;
+}
+
 export const PAIR_KINDS = [
   { value: 'verben', label: 'Verbformen' },
   { value: 'pronomen', label: 'Pronomen' },
@@ -31,7 +38,7 @@ export function memoryPairs(kind, all, settings, rng, count = 6) {
       .filter((p) => PREPOSITION_IDS.includes(p.la))
       .map((p) => ({ latin: p.la, german: p.la === 'sub' ? 'unter' : p.de }));
   } else {
-    pairs = rng.shuffle(data.verbs.filter((v) => !isIrregular(v))).map((verb) => {
+    pairs = rng.shuffle((data.focus?.verbs ?? data.verbs.filter((v) => !isIrregular(v)))).map((verb) => {
       const tense = rng.pick(settings.tenses);
       const index = rng.int(6);
       return { latin: conjugate(verb, data.paradigms, tense)[index].text, german: germanForm(verb, tense, index) };
@@ -45,7 +52,7 @@ export function rollForm(mode, all, settings, rng) {
   const data = practiceData(all, settings);
   if (mode === 'nomen') {
     const types = settings.declensions.flatMap((id) => DECLENSION_TYPES[id] ?? []);
-    const noun = rng.pick(data.nouns.filter((n) => types.includes(n.type)));
+    const noun = rng.pick(nounPool(data, types));
     const caseIndex = rng.int(5);
     const number = rng.pick(NUMBER_IDS);
     const forms = decline(noun, data.declensions);
@@ -57,7 +64,7 @@ export function rollForm(mode, all, settings, rng) {
       german: null
     };
   }
-  const verb = rng.pick([...data.verbs.filter((v) => !isIrregular(v)), byId(data.verbs, 'esse')]);
+  const verb = rng.pick([...(data.focus?.verbs ?? data.verbs.filter((v) => !isIrregular(v))), byId(data.verbs, 'esse')]);
   const tense = rng.pick(settings.tenses);
   const index = rng.int(6);
   return {

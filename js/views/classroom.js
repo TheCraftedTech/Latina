@@ -4,6 +4,7 @@ import { pageHead } from '../ui/page.js';
 import { icon } from '../ui/icons.js';
 import { TOPICS, TYPES, MIXED, COUNTS, defaultCount, typeName, topicName } from '../exercises/catalog.js';
 import { resolveSelection } from '../exercises/session.js';
+import { lessonNotice } from '../ui/lesson-notice.js';
 import { tenseSetting, declensionSetting, wordsetSetting, displaySettings } from './settings.js';
 
 export function render({ data, store, navigate }, { query }) {
@@ -77,6 +78,7 @@ export function render({ data, store, navigate }, { query }) {
     'div',
     {},
     pageHead('Unterricht', 'Gemeinsam an der Tafel üben – in drei Schritten.'),
+    lessonNotice(data, store),
     step('1. Thema', topicField),
     step('2. Übungsart', typeField),
     step('3. Anzahl der Fragen', countField),

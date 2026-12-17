@@ -365,3 +365,15 @@ a.word-row:hover { background: var(--surface); }
 .offline-facts dd { margin: 0; }
 
 .verb-options { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin-top: var(--space-2); }
+
+/* Lektionspakete */
+.lesson-builder { max-width: 44rem; }
+.lesson-builder textarea, .lesson-builder input { width: 100%; }
+.lesson-list { list-style: none; padding: 0; max-width: 44rem; }
+.lesson-list li { display: flex; gap: var(--space-3); align-items: center; border-bottom: 1px solid var(--line); }
+.lesson-list a { flex: 1; display: flex; gap: var(--space-3); align-items: baseline; min-height: var(--touch); align-content: center; }
+.lesson-table .missing { color: var(--ink-soft); font-style: italic; }
+.lesson-notice { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: space-between; margin-bottom: var(--space-4); }
+.lesson-notice p { margin: 0; flex: 1 1 24rem; }
+.lesson-builder + .section, .button-row + [role="status"] > .notice { margin-top: var(--space-4); }
+[role="status"] > .notice { margin-bottom: var(--space-4); }

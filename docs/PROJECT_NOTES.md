@@ -19,6 +19,8 @@ Stand: 17.12.2026
 - Großes Formenverzeichnis mit 41 050 Wörtern (`data/lexicon/lexicon.txt`, 1,5 MB, erst beim
   Suchen geladen). Unbekannte Wörter: Vermutung nach Endungsmustern, als solche gekennzeichnet.
 - „Stammformen selbst eingeben“, Vokabeltrainer mit Karteikasten.
+- Lektionspakete (`#/woerter/lektion`): Name und Wörter stehen in der Adresse (höchstens 200);
+  eine aktive Lektion lenkt die Wortauswahl der Übungen, mit Hinweis und „Lektion aufheben“.
 - Spiele: Tauziehen, Paare finden, Formenwürfel.
 - Arbeitsblätter mit Lösungsblatt, sieben fertige PDFs, Druckvermerk „© TheCraftedTech“.
 - Fortschritt, Einstellungen und Karteikasten in `localStorage`.
@@ -31,6 +33,9 @@ Stand: 17.12.2026
 - Die Übungen nutzen für den großen Wortschatz nur Wörter, deren Formen die einfachen
   Übungsregeln exakt bilden: keine i-Stämme, Deponentien oder unregelmäßigen Wörter.
 - ille, iste, ipse, idem, qui und quis haben Tabellen, aber keine Übungen.
+- Eine Lektion wirkt in Übungen nur mit Verben, Nomen und Adjektiven der Übungsdaten; eigene
+  Bedeutungen und übrige Wörter erscheinen nur in der Liste und im Vokabeltrainer. Unter 2 Verben,
+  3 Nomen oder 2 Adjektiven kommen für diese Wortart die üblichen Wörter.
 - Keine Längenzeichen (Makrons).
 - Kein Impressum und keine eigene Datenschutzseite. Für eine öffentlich angebotene Seite in
   Deutschland sollte das der Betreiber prüfen und selbst ergänzen.
@@ -71,7 +76,6 @@ Stand: 17.12.2026
 ## Nächste sinnvolle Schritte
 
 1. Deutsche Bedeutungen, Verbformen und Merksprüche von einer Lehrkraft gegenlesen lassen.
-2. Lektionspakete der Lehrkraft, als Link an die Klasse weitergeben (ohne Server, in der Adresse).
+2. Vokabelkärtchen zum Ausdrucken.
 3. Übungen zu Partizipien und AcI.
-4. Vokabelkärtchen zum Ausdrucken.
-5. Auf echter Tafel und echtem iPad ausprobieren (bisher nur automatisiert in Edge getestet).
+4. Auf echter Tafel und echtem iPad ausprobieren (bisher nur automatisiert in Edge getestet).

@@ -1,6 +1,7 @@
 // Arbeitsblätter zusammenstellen, Vorschau ansehen, drucken oder als PDF speichern.
 import { h, clear, chipGroup } from '../ui/dom.js';
 import { pageHead } from '../ui/page.js';
+import { lessonNotice } from '../ui/lesson-notice.js';
 import { icon } from '../ui/icons.js';
 import { byId } from '../core/data.js';
 import { TOPICS, TYPES, topicById, topicName } from '../exercises/catalog.js';
@@ -171,7 +172,7 @@ export function render({ data, store }, { query }) {
   return h(
     'div',
     {},
-    h('div', { class: 'no-print' }, pageHead('Arbeitsblätter', 'Zusammenstellen, Vorschau prüfen, drucken oder im Druckdialog „Als PDF speichern“.')),
+    h('div', { class: 'no-print' }, pageHead('Arbeitsblätter', 'Zusammenstellen, Vorschau prüfen, drucken oder im Druckdialog „Als PDF speichern“.'), lessonNotice(data, store, drawSheet)),
     h(
       'div',
       { class: 'sheet-layout' },

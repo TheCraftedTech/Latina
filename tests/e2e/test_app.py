@@ -22,7 +22,7 @@ ROUTES = [
     "#/", "#/grammatik", "#/grammatik/konjugationen", "#/grammatik/kasus", "#/grammatik/tabellen",
     "#/grammatik/woerter", "#/grammatik/wort/fero", "#/grammatik/merksaetze",
     "#/woerter", "#/woerter/fero", "#/woerter/acer", "#/woerter/civis", "#/woerter/pronomen-ille",
-    "#/woerter/formen", "#/woerter/trainer", "#/hilfe/offline",
+    "#/woerter/formen", "#/woerter/trainer", "#/woerter/lektion", "#/hilfe/offline",
     "#/uebungen", "#/unterricht", "#/spiele", "#/spiele/tauziehen", "#/spiele/paare", "#/spiele/wuerfel",
     "#/arbeitsblaetter", "#/fortschritt", "#/hilfe",
     "#/uebung?thema=konjugationen&art=table&n=3",
@@ -246,6 +246,39 @@ class AppTest(unittest.TestCase):
         page.wait_for_selector(".leitner-box")
         boxes = page.locator(".leitner-box strong").all_inner_texts()
         self.assertEqual(boxes[:2], ["0", "1"])
+        self.assertEqual(self.errors, [])
+
+    def test_lesson_package(self):
+        page = self.open("#/woerter/lektion")
+        page.locator("#lesson-name").fill("Lektion 3")
+        page.locator("#lesson-words").fill("porta\nvia = der Weg\namica\namare\nmonere\nquatschwort")
+        expect(page.locator(".lesson-table")).to_contain_text("nicht gefunden")
+        page.click("#lesson-open")
+        expect(page.locator("main h2").first).to_have_text("Lektion 3")
+        expect(page.locator(".lesson-table tbody tr")).to_have_count(6)
+        expect(page.locator(".lesson-table")).to_contain_text("der Weg")
+        url = page.url
+        page.click("#lesson-save")
+        page.click("#lesson-use")
+        expect(page.locator(".notice")).to_contain_text("5 von 6 Wörtern")
+        self.goto(page, "#/uebungen")
+        expect(page.locator(".lesson-notice")).to_contain_text("Lektion „Lektion 3“ ist aktiv")
+        # In den Aufgaben kommen nur die Lektionswörter vor.
+        asked = page.evaluate(BUILD_QUESTIONS, {"topic": "konjugationen", "type": "table", "count": 4, "seed": 1})
+        self.assertTrue(asked)
+        text = str(asked)
+        self.assertTrue("am" in text and "audi" not in text, text[:600])
+        page.get_by_role("button", name="Lektion aufheben").click()
+        expect(page.locator(".lesson-notice")).to_have_count(0)
+        # Der Link allein genügt auf einem anderen Gerät.
+        other = self.open(url.split("/", 3)[3][url.split("/", 3)[3].index("#"):])
+        expect(other.locator(".lesson-table")).to_contain_text("der Weg")
+        other.click("#lesson-cards")
+        expect(other.locator("#trainer-start")).to_have_text("5 Karten üben")
+        self.goto(other, "#/woerter/lektion")
+        expect(other.locator(".lesson-list")).to_have_count(0)
+        self.goto(page, "#/woerter/lektion")
+        expect(page.locator(".lesson-list")).to_contain_text("Lektion 3")
         self.assertEqual(self.errors, [])
 
     def test_offline_switch(self):

@@ -21,7 +21,8 @@ const emptyState = () => ({
   topics: {},
   read: [],
   history: [],
-  cards: {}
+  cards: {},
+  lessons: []
 });
 
 function parseState(raw) {
@@ -37,7 +38,8 @@ function parseState(raw) {
       topics: saved.topics ?? {},
       read: Array.isArray(saved.read) ? saved.read : [],
       history: Array.isArray(saved.history) ? saved.history : [],
-      cards: saved.cards ?? {}
+      cards: saved.cards ?? {},
+      lessons: Array.isArray(saved.lessons) ? saved.lessons : []
     };
   } catch {
     return state;
@@ -64,6 +66,18 @@ export function createStore(storage) {
   const topicStats = (topic) => (state.topics[topic] ??= { answered: 0, correct: 0, sessions: 0, last: null });
 
   return {
+    get lessons() {
+      return state.lessons;
+    },
+    /** Gleicher Name ersetzt die alte Fassung. */
+    saveLesson({ name, items }) {
+      state.lessons = [{ name, items }, ...state.lessons.filter((l) => l.name !== name)];
+      save();
+    },
+    removeLesson(name) {
+      state.lessons = state.lessons.filter((l) => l.name !== name);
+      save();
+    },
     get settings() {
       return state.settings;
     },

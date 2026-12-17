@@ -21,8 +21,10 @@ const groupOf = (noun) => Object.values(DECLENSION_GROUPS).find((g) => g.types.i
 
 function enabledNouns(ctx) {
   const types = ctx.settings.declensions.flatMap((id) => DECLENSION_GROUPS[id]?.types ?? []);
-  const nouns = ctx.data.nouns.filter((n) => types.includes(n.type));
-  return nouns.length ? nouns : ctx.data.nouns;
+  // Bei einer Lektion zählen ihre Nomen, auch wenn die Deklination nicht angehakt ist.
+  const pool = ctx.data.focus?.nouns ?? ctx.data.nouns;
+  const nouns = pool.filter((n) => types.includes(n.type));
+  return nouns.length ? nouns : pool;
 }
 
 const caseName = (ctx, id) => ctx.data.declensions.cases.find((c) => c.id === id).name;
@@ -195,7 +197,7 @@ const hicFor = (entries, noun, caseId, number) =>
 
 // Adjektive nur zu den ausgewählten Nomen, damit die Bedeutungen zusammenpassen.
 const agreementNouns = (ctx) =>
-  enabledNouns({ ...ctx, data: { ...ctx.data, nouns: ctx.data.baseNouns ?? ctx.data.nouns } }).filter((n) => n.id !== 'clamor');
+  enabledNouns({ ...ctx, data: { ...ctx.data, focus: null, nouns: ctx.data.baseNouns ?? ctx.data.nouns } }).filter((n) => n.id !== 'clamor');
 
 export const hic = {
   mc(ctx) {
@@ -244,7 +246,7 @@ export const hic = {
 // ---------- Adjektive ----------
 
 function adjectiveMatch(ctx) {
-  const adjective = ctx.rng.pick(ctx.data.adjectives);
+  const adjective = ctx.rng.pick(ctx.data.focus?.adjectives ?? ctx.data.adjectives);
   const picked = pickNounForm(ctx, ctx.rng.pick(agreementNouns(ctx)));
   const forms = declineAdjective(adjective, ctx.data.declensions);
   const match = forms[picked.noun.gender][picked.number][picked.caseIndex];

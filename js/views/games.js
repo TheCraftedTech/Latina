@@ -1,6 +1,7 @@
 // Lernspiele für die ganze Klasse.
 import { h, clear, chipGroup, latin } from '../ui/dom.js';
 import { pageHead } from '../ui/page.js';
+import { lessonNotice } from '../ui/lesson-notice.js';
 import { icon } from '../ui/icons.js';
 import { createRandom } from '../core/random.js';
 import { TOPICS } from '../exercises/catalog.js';
@@ -312,6 +313,7 @@ export function render(ctx, { args }) {
     'div',
     {},
     pageHead('Lernspiele', 'Kurze Spiele, die an der Tafel funktionieren.'),
+    lessonNotice(ctx.data, ctx.store),
     h(
       'ul',
       { class: 'overview' },
