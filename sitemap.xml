@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Nur die Startseite: Die übrigen Ansichten liegen hinter „#“, und das wertet Google nicht als eigene Seite. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://thecraftedtech.github.io/Latina/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://thecraftedtech.github.io/Latina/assets/social.png</image:loc></image:image>
+    <image:image><image:loc>https://thecraftedtech.github.io/Latina/assets/screenshots/start.png</image:loc></image:image>
+    <image:image><image:loc>https://thecraftedtech.github.io/Latina/assets/screenshots/tafel.png</image:loc></image:image>
+    <image:image><image:loc>https://thecraftedtech.github.io/Latina/assets/screenshots/woerter.png</image:loc></image:image>
+    <image:image><image:loc>https://thecraftedtech.github.io/Latina/assets/screenshots/unregelmaessig.png</image:loc></image:image>
+  </url>
+</urlset>

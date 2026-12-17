@@ -5,6 +5,7 @@
 - Datenschutzseite, verlinkt in der Fußzeile und unter „Hilfe“
 - Lizenz festgelegt: MIT für den Code, CC BY-SA 4.0 für Daten und Texte
 - README für die GitHub-Seite neu aufgebaut, neue Screenshots
+- Für Suchmaschinen: Sitemap, strukturierte Daten, bessere Beschreibung und Starttext
 - Korrigiert: „Fortschritt löschen“ löschte auch die gespeicherten Lektionen
 - Korrigiert: Auf der Seite „Lernspiele“ standen Aufzählungspunkte neben den Karten statt eines
   Kartenrasters

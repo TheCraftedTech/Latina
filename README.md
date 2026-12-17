@@ -106,6 +106,11 @@ Namen oder einer eigenen Domain dort anpassen, ebenso in dieser README. Die Date
 (`js/views/privacy.js`) nennt GitHub Pages und TheCraftedTech; wer die Website selbst betreibt,
 ersetzt diese Angaben durch die eigenen.
 
+**Bei Google anmelden:** In der [Search Console](https://search.google.com/search-console) die
+Property `https://thecraftedtech.github.io/Latina/` („URL-Präfix“) anlegen, bestätigen und unter
+„Sitemaps“ `sitemap.xml` einreichen. Google führt nur die Startseite, weil alle anderen Ansichten
+hinter `#` liegen.
+
 </details>
 
 <details>

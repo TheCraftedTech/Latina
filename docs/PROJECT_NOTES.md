@@ -72,6 +72,10 @@ Stand: 17.12.2026
 
 ## Bekannte Einschränkungen
 
+- Suchmaschinen kennen nur die Startseite, weil alle Ansichten hinter „#“ liegen. Eigene
+  Suchtreffer je Thema bräuchten fest erzeugte HTML-Seiten.
+- `robots.txt` und das Symbol in den Google-Treffern gelten je Domain, kommen also vom Projekt
+  `thecraftedtech.github.io`, nicht von Latina.
 - Der Druckvermerk steht im Seitenrand. Wer im Druckdialog die Ränder auf „keine“ stellt,
   bekommt ihn nicht.
 - Die deutschen Bedeutungen und die deutschen Verbformen (`tools/vocab/`) sind eigene
