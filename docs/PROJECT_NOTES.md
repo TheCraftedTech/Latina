@@ -20,6 +20,8 @@ Stand: 17.12.2026
   nicht übersetzt.
 - Wortschatz wählbar: Grundwortschatz (78 Wörter) oder groß (913 Verben, Nomen, Adjektive).
 - Grammatik: sechzehn Themen, Merksprüche.
+- Unregelmäßige Wörter (`#/grammatik/unregelmaessig`, `?wort=<id>`): feste Tabellen aus
+  `data/grammar/irregular.json`. Neue Einträge dort ergänzen; mit `check` prüft der Test sie mit.
 - Wörter: ein Eingabefeld für irgendeine Form; vollständige Tabellen sofort darunter. Gesuchte
   Form markiert, Adresse enthält die Suche (teilbar).
 - Großes Formenverzeichnis mit 41 050 Wörtern (`data/lexicon/lexicon.txt`, 1,5 MB, erst beim

@@ -21,7 +21,7 @@ FIXED_CLOCK = f"Date.now = () => {SEED};"
 
 ROUTES = [
     "#/", "#/grammatik", "#/grammatik/konjugationen", "#/grammatik/partizipien", "#/grammatik/aci", "#/grammatik/relativ", "#/grammatik/kasus", "#/grammatik/tabellen",
-    "#/grammatik/woerter", "#/grammatik/wort/fero", "#/grammatik/merksaetze",
+    "#/grammatik/woerter", "#/grammatik/unregelmaessig", "#/grammatik/unregelmaessig?wort=ille", "#/grammatik/wort/fero", "#/grammatik/merksaetze",
     "#/woerter", "#/woerter/fero", "#/woerter/acer", "#/woerter/civis", "#/woerter/pronomen-ille",
     "#/woerter/formen", "#/woerter/trainer", "#/woerter/lektion", "#/hilfe/offline",
     "#/uebungen", "#/unterricht", "#/spiele", "#/spiele/tauziehen", "#/spiele/paare", "#/spiele/wuerfel",
@@ -391,6 +391,26 @@ class AppTest(unittest.TestCase):
         expect(page.locator(".start-bar p")).to_contain_text("PC und Abl. abs.")
         self.goto(page, "#/unterricht?thema=deponentien")
         expect(page.get_by_role("button", name="Deponentien")).to_be_visible()
+        self.assertEqual(self.errors, [])
+
+    def test_irregular_words(self):
+        page = self.open("#/grammatik")
+        page.click(".irregular-link")
+        expect(page.locator("h1")).to_have_text("Unregelmäßige Wörter")
+        expect(page.locator(".overview-tables table")).to_have_count(6)
+        page.get_by_role("button", name="Verben", exact=True).click()
+        page.get_by_role("button", name="velle", exact=True).click()
+        expect(page.locator(".irregular-word h2")).to_have_text("velle, volo, volui")
+        expect(page.locator(".irregular-word")).to_contain_text("vultis")
+        self.assertIn("wort=velle", page.url)
+        page.get_by_role("button", name="Pronomen", exact=True).click()
+        page.get_by_role("button", name="ille", exact=True).click()
+        expect(page.locator(".irregular-word")).to_contain_text("illius")
+        page.get_by_role("button", name="Stammformen").click()
+        expect(page.locator(".irregular-word")).to_contain_text("sustuli")
+        page.get_by_role("button", name="Alles zum Drucken").click()
+        self.assertGreater(page.locator(".irregular-word").count(), 40)
+        self.assertEqual(page.evaluate("document.documentElement.scrollWidth - window.innerWidth"), 0)
         self.assertEqual(self.errors, [])
 
     def test_macrons_switch(self):

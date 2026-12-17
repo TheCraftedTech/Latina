@@ -6,6 +6,8 @@ import { byId } from '../core/data.js';
 import { buildTables, staticTable, verbTable, nounTable, adjectiveTables, pronounTables } from '../grammar/tables.js';
 import { conjugate, principalParts } from '../grammar/verbs.js';
 import * as words from './words.js';
+import * as irregular from './irregular.js';
+import { shown } from '../core/macrons.js';
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI'];
 const PROSE_KINDS = new Set(['cases', 'prepositions', 'roles']);
@@ -36,6 +38,15 @@ export function renderBlock(data, block) {
   }
 }
 
+function irregularLink() {
+  return h(
+    'a',
+    { class: 'irregular-link', href: '#/grammatik/unregelmaessig' },
+    h('strong', {}, 'Unregelmäßige Wörter'),
+    h('span', {}, shown('esse, posse, īre, ferre, velle, nōlle, ille, hic, vīs … – alle Formen ausgeschrieben'))
+  );
+}
+
 function printButton() {
   return h('button', { type: 'button', class: 'button', onclick: () => window.print() }, icon('worksheet'), 'Drucken / PDF');
 }
@@ -60,6 +71,7 @@ function index(data) {
     'div',
     {},
     pageHead('Grammatik', 'Nachschlagen, zeigen, erklären – für den Anfangsunterricht.'),
+    irregularLink(),
     h(
       'div',
       { class: 'directory section' },
@@ -161,6 +173,7 @@ export function render(ctx, { args, query }) {
   // Alte Adressen der Wörterliste und des Tabellengenerators.
   if (id === 'woerter' || id === 'tabellen') return words.render(ctx, { args: [], query });
   if (id === 'wort') return words.render(ctx, { args: [args[1]], query });
+  if (id === 'unregelmaessig') return irregular.render(ctx, { query });
   const topic = byId(data.topics, id);
   if (!topic) return index(data);
   store.markRead(topic.id);

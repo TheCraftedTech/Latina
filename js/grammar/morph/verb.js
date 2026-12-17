@@ -215,7 +215,7 @@ function volitional(present, subjunctiveStem, infinitive, stem, imperatives) {
     inf: word(infinitive),
     infPass: null,
     participle: f(stem, '', '', 'ēns'),
-    gerundStem: `${stem}end`
+    gerundStem: null
   };
 }
 
@@ -227,7 +227,7 @@ const NOLO = () =>
   });
 const MALO = () => {
   const system = volitional('mālō māvīs māvult mālumus māvultis mālunt', 'māl', 'mālle', 'māl', {});
-  return { ...system, participle: word('mālēns'), gerundStem: null };
+  return { ...system, participle: word('mālēns') };
 };
 
 /** aio („sage“) hat nur wenige Formen. */

@@ -1,5 +1,12 @@
 # Änderungen
 
+## 1.6.0 – 17.12.2026
+
+- Neue Seite „Unregelmäßige Wörter“ (Grammatik): Verben, Pronomen, Nomen, Adjektive und Zahlen mit
+  allen Formen fest ausgeschrieben, Überblick nebeneinander, wichtige Stammformen, Druckfassung
+- Korrigiert: „velle“ und „nōlle“ haben kein Gerundium (die App zeigte „volendī“ und „nōlendī“)
+- Überschrift der Konjunktivtabellen ohne doppeltes „Konjunktiv“
+
 ## 1.5.0 – 17.12.2026
 
 - Längenzeichen (ā, ē, ī, ō, ū) zuschaltbar: Wörter, Formentabellen, Aufgaben, Spiele und

@@ -40,7 +40,9 @@ function moodSection(forms, mood, id, title, groups, deponent) {
   const tables = [];
   for (const [voice, voiceName] of [['act', 'Aktiv'], ['pass', 'Passiv']]) {
     for (const [tenses, groupName] of groups) {
-      const name = deponent ? `${groupName} (Deponens: passive Form, aktive Bedeutung)` : `${voiceName} · ${groupName}`;
+      const name = deponent
+        ? `${groupName || 'Alle Zeiten'} (Deponens: passive Form, aktive Bedeutung)`
+        : [voiceName, groupName].filter(Boolean).join(' · ');
       const table = tenseTable(forms, `${mood}.${voice}`, tenses, name);
       if (table) tables.push({ ...table, voice });
     }
@@ -173,7 +175,7 @@ function verbSections(result) {
       [['perfekt', 'plusquamperfekt', 'futur2'], 'Perfektstamm']
     ], deponent),
     moodSection(forms, 'sub', 'konjunktiv', 'Konjunktiv', [
-      [['praesens', 'imperfekt', 'perfekt', 'plusquamperfekt'], 'Konjunktiv']
+      [['praesens', 'imperfekt', 'perfekt', 'plusquamperfekt'], '']
     ], deponent),
     imperativeSection(forms),
     nonFiniteSection(forms),

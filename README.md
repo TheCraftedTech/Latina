@@ -13,6 +13,7 @@ Datenbank. Auf Wunsch wird sie auf dem Gerät gespeichert und läuft dann ohne I
 | **Unterricht** | Thema wählen, „Übung starten“. Nummerierte Fortschrittsleiste, sofortige Rückmeldung mit Erklärung, Ergebnisübersicht. |
 | **Übungen** | Multiple Choice, Zuordnen, Verbinden, Lückentext, Tabelle vervollständigen, Fehler finden, Tabelle zusammensetzen. |
 | **Grammatik** | Sechzehn Themen mit Tabellen, darunter eine Seite mit Merksprüchen und Eselsbrücken. |
+| **Unregelmäßige Wörter** | *esse, posse, īre, ferre, velle, nōlle, ille, hic, vīs* und viele mehr: alle Formen fest ausgeschrieben, nebeneinander im Überblick, mit Stammformen zum Lernen, druckbar. |
 | **Wörter** | Irgendeine Form eines lateinischen Wortes eintippen („tulerunt“, „corporibus“) und sofort alle Tabellen sehen. Über 41 000 Wörter; unbekannte werden nach den Regeln gebeugt und als Vermutung gekennzeichnet. |
 | **Stammformen selbst eingeben** | Stammformen aus dem Lehrbuch eintippen, alle Tabellen bekommen. |
 | **Vokabeltrainer** | Karteikasten mit fünf Fächern; häufigste Wörter, eine Wortart oder eine eigene Lektionsliste. |
@@ -61,9 +62,17 @@ An derselben Stelle: ein Test zum Ausdrucken mit Namenszeile, Punkten und Note, 
 Deutsch → Latein oder gemischt, für eine oder zwei Gruppen. Gruppe A und B bekommen dieselben
 Wörter in anderer Reihenfolge; Lösungsblätter sind auf Wunsch dabei.
 
+### Unregelmäßige Wörter
+
+Unter **Grammatik → Unregelmäßige Wörter**. Die Formen stehen ausgeschrieben in
+`data/grammar/irregular.json` (Pronomen in `data/pronouns/pronouns.json`), sie entstehen nicht erst
+beim Anzeigen. Verglichen wurden sie mit dem Wiktionary (Stand 17.12.2026); wo dieses abweicht oder
+nichts führt, gilt die Grammatik von Allen & Greenough. Einzelheiten:
+[docs/GRAMMAR_DATA.md](docs/GRAMMAR_DATA.md).
+
 ### Formenbildung
 
-Gespeichert sind nur die Stammformen (z. B. `mitto, mittere, misi, missum`). Alle Formen bildet
+Für alle anderen Wörter sind nur die Stammformen gespeichert (z. B. `mitto, mittere, misi, missum`). Alle Formen bildet
 die App selbst nach den Regeln:
 
 - **Verben:** alle Konjugationen; Indikativ und Konjunktiv in allen Zeiten, Aktiv und Passiv,

@@ -10,6 +10,27 @@ beim Laden, solange „Längenzeichen anzeigen“ aus ist. `id`-Felder bleiben o
 stehen `pp` (ohne) und `mpp`/`mx`/`mfs` (mit) nebeneinander. Sätze und Erklärtexte werden nicht
 verändert.
 
+## Unregelmäßige Wörter
+
+`data/grammar/irregular.json` ist die feste, ausgeschriebene Fassung für die Seite
+„Unregelmäßige Wörter“. Je Eintrag: `id`, `group` (`verben`, `pronomen`, `nomen`, `adjektive`,
+`stammformen`), `label`, `head`, `de`, `note` und entweder `tables` (`title`, `corner`, `columns`,
+`rows` mit Zeilenbeschriftung und Zellen) oder `pronoun` (Verweis auf die Tabelle in
+`data/pronouns/pronouns.json`). Ein `|` in einer Zelle markiert den Beginn der hervorgehobenen Endung. `check`
+nennt die Stammformen, mit denen ein Test jede Zelle gegen die Formenbildung vergleicht; Einträge
+ohne `check` (z. B. *aliquis, quisque, inquit, duo, trēs, nēmō*) prüft kein Test auf die Formen.
+
+Abgleich am 17.12.2026 mit dem Wiktionary (Kaikki-Auszug), rund 2000 Formen. Übrig bleiben:
+
+| Stelle | hier | Wiktionary | Grund |
+| --- | --- | --- | --- |
+| Imperativ II von *nōlle* | nōlītō, nōlītōte | nōlitō | Allen & Greenough § 199 |
+| *āiō* | āiō, āiēbam … | aiō … | Allen & Greenough § 206 schreibt das a lang |
+| *mihi, tibi, sibi* | kurzes End-i | kurz oder lang | Schulschreibung |
+| *māior, māius* | ā | a | Schulschreibung |
+| zusammengesetzte Zeiten (*lātī sumus*) | ausgeschrieben | nicht einzeln geführt | aus Partizip und *esse* |
+| *nihil, quid*: Gen., Dat., Abl. | nūllīus reī, cuius reī … | nicht geführt | Ersatzformen mit *rēs* |
+
 ## Grundwortschatz (Übungen, Spiele, Arbeitsblätter)
 
 | Datei | Inhalt |

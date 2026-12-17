@@ -1,0 +1,1017 @@
+[
+  {"id":"esse","group":"verben","label":"esse","head":"esse, sum, fuī","de":"sein","note":"Zwei Stämme im Präsens: su- (sum, sumus, sunt) und es- (es, est, estis). Vor Vokalen wird es- zu er- (eram, erō).","practice":"esse","check":{"type":"verb","pp":["sum","esse","fuī",""]},"tables":[
+    {"title":"Indikativ · Aktiv · Präsensstamm","corner":"Person","columns":["Präsens","Imperfekt","Futur I"],"rows":[
+      ["1. Sg.","sum","eram","erō"],
+      ["2. Sg.","es","erās","eris"],
+      ["3. Sg.","est","erat","erit"],
+      ["1. Pl.","sumus","erāmus","erimus"],
+      ["2. Pl.","estis","erātis","eritis"],
+      ["3. Pl.","sunt","erant","erunt"]
+    ]},
+    {"title":"Indikativ · Aktiv · Perfektstamm","corner":"Person","columns":["Perfekt","Plusquamperfekt","Futur II"],"rows":[
+      ["1. Sg.","fu|ī","fu|eram","fu|erō"],
+      ["2. Sg.","fu|istī","fu|erās","fu|eris"],
+      ["3. Sg.","fu|it","fu|erat","fu|erit"],
+      ["1. Pl.","fu|imus","fu|erāmus","fu|erimus"],
+      ["2. Pl.","fu|istis","fu|erātis","fu|eritis"],
+      ["3. Pl.","fu|ērunt","fu|erant","fu|erint"]
+    ]},
+    {"title":"Konjunktiv · Aktiv","corner":"Person","columns":["Präsens","Imperfekt","Perfekt","Plusquamperfekt"],"rows":[
+      ["1. Sg.","sim","essem","fu|erim","fu|issem"],
+      ["2. Sg.","sīs","essēs","fu|erīs","fu|issēs"],
+      ["3. Sg.","sit","esset","fu|erit","fu|isset"],
+      ["1. Pl.","sīmus","essēmus","fu|erīmus","fu|issēmus"],
+      ["2. Pl.","sītis","essētis","fu|erītis","fu|issētis"],
+      ["3. Pl.","sint","essent","fu|erint","fu|issent"]
+    ]},
+    {"title":"Imperativ · Aktiv","corner":"Imperativ","columns":["Singular","Plural"],"rows":[
+      ["I · 2. Person","es","este"],
+      ["II · 2. Person","estō","estōte"],
+      ["II · 3. Person","estō","suntō"]
+    ]},
+    {"title":"Infinitive","corner":"Zeit","columns":["Aktiv","Passiv"],"rows":[
+      ["Präsens","esse","–"],
+      ["Perfekt","fuisse","–"],
+      ["Futur","futūr|um esse","–"]
+    ]},
+    {"title":"Partizipien","corner":"Partizip","columns":["Form"],"rows":[
+      ["Präsens Aktiv","–"],
+      ["Perfekt Passiv","–"],
+      ["Futur Aktiv","futūr|us"]
+    ]},
+    {"title":"Zusammensetzungen von esse","corner":"Infinitiv","columns":["1. Sg.","2. Sg.","Perfekt","Supinum","Bedeutung"],"rows":[
+      ["abesse","absum","abes","āfuī","–","abwesend sein, fehlen"],
+      ["adesse","adsum","ades","adfuī","–","da sein, helfen"],
+      ["dēesse","dēsum","dēes","dēfuī","–","fehlen"],
+      ["interesse","intersum","interes","interfuī","–","dazwischen sein, teilnehmen"],
+      ["praeesse","praesum","praees","praefuī","–","an der Spitze stehen"],
+      ["prōdesse","prōsum","prōdes","prōfuī","–","nützen"]
+    ]}
+  ]},
+  {"id":"posse","group":"verben","label":"posse","head":"posse, possum, potuī","de":"können","note":"Aus pot- und esse: Vor s wird t zu s (possum, possunt), sonst bleibt es (potes, potest).","practice":"esse","check":{"type":"verb","pp":["possum","posse","potuī",""]},"tables":[
+    {"title":"Indikativ · Aktiv · Präsensstamm","corner":"Person","columns":["Präsens","Imperfekt","Futur I"],"rows":[
+      ["1. Sg.","possum","poteram","poterō"],
+      ["2. Sg.","potes","poterās","poteris"],
+      ["3. Sg.","potest","poterat","poterit"],
+      ["1. Pl.","possumus","poterāmus","poterimus"],
+      ["2. Pl.","potestis","poterātis","poteritis"],
+      ["3. Pl.","possunt","poterant","poterunt"]
+    ]},
+    {"title":"Indikativ · Aktiv · Perfektstamm","corner":"Person","columns":["Perfekt","Plusquamperfekt","Futur II"],"rows":[
+      ["1. Sg.","potu|ī","potu|eram","potu|erō"],
+      ["2. Sg.","potu|istī","potu|erās","potu|eris"],
+      ["3. Sg.","potu|it","potu|erat","potu|erit"],
+      ["1. Pl.","potu|imus","potu|erāmus","potu|erimus"],
+      ["2. Pl.","potu|istis","potu|erātis","potu|eritis"],
+      ["3. Pl.","potu|ērunt","potu|erant","potu|erint"]
+    ]},
+    {"title":"Konjunktiv · Aktiv","corner":"Person","columns":["Präsens","Imperfekt","Perfekt","Plusquamperfekt"],"rows":[
+      ["1. Sg.","possim","possem","potu|erim","potu|issem"],
+      ["2. Sg.","possīs","possēs","potu|erīs","potu|issēs"],
+      ["3. Sg.","possit","posset","potu|erit","potu|isset"],
+      ["1. Pl.","possīmus","possēmus","potu|erīmus","potu|issēmus"],
+      ["2. Pl.","possītis","possētis","potu|erītis","potu|issētis"],
+      ["3. Pl.","possint","possent","potu|erint","potu|issent"]
+    ]},
+    {"title":"Infinitive","corner":"Zeit","columns":["Aktiv","Passiv"],"rows":[
+      ["Präsens","posse","–"],
+      ["Perfekt","potuisse","–"],
+      ["Futur","–","–"]
+    ]},
+    {"title":"Partizipien","corner":"Partizip","columns":["Form"],"rows":[
+      ["Präsens Aktiv","potēns"],
+      ["Perfekt Passiv","–"],
+      ["Futur Aktiv","–"]
+    ]}
+  ]},
+  {"id":"prodesse","group":"verben","label":"prōdesse","head":"prōdesse, prōsum, prōfuī","de":"nützen","note":"Vor Vokalen steht prōd- (prōdes, prōderam), vor Konsonanten prō- (prōsum, prōfuī).","practice":"esse","check":{"type":"verb","pp":["prōsum","prōdesse","prōfuī",""]},"tables":[
+    {"title":"Indikativ · Aktiv · Präsensstamm","corner":"Person","columns":["Präsens","Imperfekt","Futur I"],"rows":[
+      ["1. Sg.","prōsum","prōderam","prōderō"],
+      ["2. Sg.","prōdes","prōderās","prōderis"],
+      ["3. Sg.","prōdest","prōderat","prōderit"],
+      ["1. Pl.","prōsumus","prōderāmus","prōderimus"],
+      ["2. Pl.","prōdestis","prōderātis","prōderitis"],
+      ["3. Pl.","prōsunt","prōderant","prōderunt"]
+    ]},
+    {"title":"Indikativ · Aktiv · Perfektstamm","corner":"Person","columns":["Perfekt","Plusquamperfekt","Futur II"],"rows":[
+      ["1. Sg.","prōfu|ī","prōfu|eram","prōfu|erō"],
+      ["2. Sg.","prōfu|istī","prōfu|erās","prōfu|eris"],
+      ["3. Sg.","prōfu|it","prōfu|erat","prōfu|erit"],
+      ["1. Pl.","prōfu|imus","prōfu|erāmus","prōfu|erimus"],
+      ["2. Pl.","prōfu|istis","prōfu|erātis","prōfu|eritis"],
+      ["3. Pl.","prōfu|ērunt","prōfu|erant","prōfu|erint"]
+    ]},
+    {"title":"Konjunktiv · Aktiv","corner":"Person","columns":["Präsens","Imperfekt","Perfekt","Plusquamperfekt"],"rows":[
+      ["1. Sg.","prōsim","prōdessem","prōfu|erim","prōfu|issem"],
+      ["2. Sg.","prōsīs","prōdessēs","prōfu|erīs","prōfu|issēs"],
+      ["3. Sg.","prōsit","prōdesset","prōfu|erit","prōfu|isset"],
+      ["1. Pl.","prōsīmus","prōdessēmus","prōfu|erīmus","prōfu|issēmus"],
+      ["2. Pl.","prōsītis","prōdessētis","prōfu|erītis","prōfu|issētis"],
+      ["3. Pl.","prōsint","prōdessent","prōfu|erint","prōfu|issent"]
+    ]},
+    {"title":"Imperativ · Aktiv","corner":"Imperativ","columns":["Singular","Plural"],"rows":[
+      ["I · 2. Person","prōdes","prōdeste"],
+      ["II · 2. Person","prōdestō","prōdestōte"],
+      ["II · 3. Person","prōdestō","prōsuntō"]
+    ]},
+    {"title":"Infinitive","corner":"Zeit","columns":["Aktiv","Passiv"],"rows":[
+      ["Präsens","prōdesse","–"],
+      ["Perfekt","prōfuisse","–"],
+      ["Futur","prōfutūr|um esse","–"]
+    ]},
+    {"title":"Partizipien","corner":"Partizip","columns":["Form"],"rows":[
+      ["Präsens Aktiv","–"],
+      ["Perfekt Passiv","–"],
+      ["Futur Aktiv","prōfutūr|us"]
+    ]}
+  ]},
+  {"id":"ire","group":"verben","label":"īre","head":"īre, eō, iī, itum","de":"gehen","note":"Stamm ī-, vor a, o und u wird daraus e- (eō, eunt, eam). Futur I auf -bō, -bis, -bit. Ein Passiv gibt es nur unpersönlich (ītur: man geht).","practice":"unregelmaessig","check":{"type":"verb","pp":["eō","īre","iī","itum"],"np":true},"tables":[
+    {"title":"Indikativ · Aktiv · Präsensstamm","corner":"Person","columns":["Präsens","Imperfekt","Futur I"],"rows":[
+      ["1. Sg.","eō","ībam","ībō"],
+      ["2. Sg.","īs","ībās","ībis"],
+      ["3. Sg.","it","ībat","ībit"],
+      ["1. Pl.","īmus","ībāmus","ībimus"],
+      ["2. Pl.","ītis","ībātis","ībitis"],
+      ["3. Pl.","eunt","ībant","ībunt"]
+    ]},
+    {"title":"Indikativ · Aktiv · Perfektstamm","corner":"Person","columns":["Perfekt","Plusquamperfekt","Futur II"],"rows":[
+      ["1. Sg.","i|ī","i|eram","i|erō"],
+      ["2. Sg.","īstī","i|erās","i|eris"],
+      ["3. Sg.","i|it","i|erat","i|erit"],
+      ["1. Pl.","i|imus","i|erāmus","i|erimus"],
+      ["2. Pl.","īstis","i|erātis","i|eritis"],
+      ["3. Pl.","i|ērunt","i|erant","i|erint"]
+    ]},
+    {"title":"Konjunktiv · Aktiv","corner":"Person","columns":["Präsens","Imperfekt","Perfekt","Plusquamperfekt"],"rows":[
+      ["1. Sg.","eam","īrem","i|erim","īssem"],
+      ["2. Sg.","eās","īrēs","i|erīs","īssēs"],
+      ["3. Sg.","eat","īret","i|erit","īsset"],
+      ["1. Pl.","eāmus","īrēmus","i|erīmus","īssēmus"],
+      ["2. Pl.","eātis","īrētis","i|erītis","īssētis"],
+      ["3. Pl.","eant","īrent","i|erint","īssent"]
+    ]},
+    {"title":"Imperativ · Aktiv","corner":"Imperativ","columns":["Singular","Plural"],"rows":[
+      ["I · 2. Person","ī","īte"],
+      ["II · 2. Person","ītō","ītōte"],
+      ["II · 3. Person","ītō","euntō"]
+    ]},
+    {"title":"Infinitive","corner":"Zeit","columns":["Aktiv","Passiv"],"rows":[
+      ["Präsens","īre","–"],
+      ["Perfekt","īsse","–"],
+      ["Futur","itūr|um esse","–"]
+    ]},
+    {"title":"Partizipien","corner":"Partizip","columns":["Form"],"rows":[
+      ["Präsens Aktiv","iēns"],
+      ["Perfekt Passiv","–"],
+      ["Futur Aktiv","itūr|us"]
+    ]},
+    {"title":"Gerundium und Supinum","corner":"Kasus","columns":["Form"],"rows":[
+      ["Gerundium Gen.","eund|ī"],
+      ["Gerundium Dat.","eund|ō"],
+      ["Gerundium Akk.","eund|um"],
+      ["Gerundium Abl.","eund|ō"],
+      ["Gerundivum","–"],
+      ["Supinum I","itum"],
+      ["Supinum II","itū"]
+    ]},
+    {"title":"Zusammensetzungen von īre","corner":"Infinitiv","columns":["1. Sg.","2. Sg.","Perfekt","Supinum","Bedeutung"],"rows":[
+      ["abīre","abeō","abīs","abiī","abitum","weggehen"],
+      ["adīre","adeō","adīs","adiī","aditum","herangehen, besuchen"],
+      ["exīre","exeō","exīs","exiī","exitum","hinausgehen"],
+      ["inīre","ineō","inīs","iniī","initum","hineingehen, beginnen"],
+      ["perīre","pereō","perīs","periī","peritum","zugrunde gehen"],
+      ["praeterīre","praetereō","praeterīs","praeteriī","praeteritum","vorbeigehen, übergehen"],
+      ["redīre","redeō","redīs","rediī","reditum","zurückgehen"],
+      ["trānsīre","trānseō","trānsīs","trānsiī","trānsitum","hinübergehen, überschreiten"]
+    ]}
+  ]},
+  {"id":"ferre","group":"verben","label":"ferre","head":"ferre, ferō, tulī, lātum","de":"tragen, bringen","note":"Drei Stämme: ferō, tulī, lātum. Ohne Bindevokal: fers, fert, fertis, ferre, ferrem.","practice":"unregelmaessig","check":{"type":"verb","pp":["ferō","ferre","tulī","lātum"]},"tables":[
+    {"title":"Indikativ · Aktiv · Präsensstamm","corner":"Person","columns":["Präsens","Imperfekt","Futur I"],"rows":[
+      ["1. Sg.","ferō","ferēb|am","feram"],
+      ["2. Sg.","fers","ferēb|ās","ferēs"],
+      ["3. Sg.","fert","ferēb|at","feret"],
+      ["1. Pl.","ferimus","ferēb|āmus","ferēmus"],
+      ["2. Pl.","fertis","ferēb|ātis","ferētis"],
+      ["3. Pl.","ferunt","ferēb|ant","ferent"]
+    ]},
+    {"title":"Indikativ · Aktiv · Perfektstamm","corner":"Person","columns":["Perfekt","Plusquamperfekt","Futur II"],"rows":[
+      ["1. Sg.","tul|ī","tul|eram","tul|erō"],
+      ["2. Sg.","tul|istī","tul|erās","tul|eris"],
+      ["3. Sg.","tul|it","tul|erat","tul|erit"],
+      ["1. Pl.","tul|imus","tul|erāmus","tul|erimus"],
+      ["2. Pl.","tul|istis","tul|erātis","tul|eritis"],
+      ["3. Pl.","tul|ērunt","tul|erant","tul|erint"]
+    ]},
+    {"title":"Indikativ · Passiv · Präsensstamm","corner":"Person","columns":["Präsens","Imperfekt","Futur I"],"rows":[
+      ["1. Sg.","feror","ferēb|ar","ferar"],
+      ["2. Sg.","ferris","ferēb|āris","ferēris"],
+      ["3. Sg.","fertur","ferēb|ātur","ferētur"],
+      ["1. Pl.","ferimur","ferēb|āmur","ferēmur"],
+      ["2. Pl.","feriminī","ferēb|āminī","ferēminī"],
+      ["3. Pl.","feruntur","ferēb|antur","ferentur"]
+    ]},
+    {"title":"Indikativ · Passiv · Perfektstamm","corner":"Person","columns":["Perfekt","Plusquamperfekt","Futur II"],"rows":[
+      ["1. Sg.","lāt|us sum","lāt|us eram","lāt|us erō"],
+      ["2. Sg.","lāt|us es","lāt|us erās","lāt|us eris"],
+      ["3. Sg.","lāt|us est","lāt|us erat","lāt|us erit"],
+      ["1. Pl.","lāt|ī sumus","lāt|ī erāmus","lāt|ī erimus"],
+      ["2. Pl.","lāt|ī estis","lāt|ī erātis","lāt|ī eritis"],
+      ["3. Pl.","lāt|ī sunt","lāt|ī erant","lāt|ī erunt"]
+    ]},
+    {"title":"Konjunktiv · Aktiv","corner":"Person","columns":["Präsens","Imperfekt","Perfekt","Plusquamperfekt"],"rows":[
+      ["1. Sg.","feram","ferr|em","tul|erim","tul|issem"],
+      ["2. Sg.","ferās","ferr|ēs","tul|erīs","tul|issēs"],
+      ["3. Sg.","ferat","ferr|et","tul|erit","tul|isset"],
+      ["1. Pl.","ferāmus","ferr|ēmus","tul|erīmus","tul|issēmus"],
+      ["2. Pl.","ferātis","ferr|ētis","tul|erītis","tul|issētis"],
+      ["3. Pl.","ferant","ferr|ent","tul|erint","tul|issent"]
+    ]},
+    {"title":"Konjunktiv · Passiv","corner":"Person","columns":["Präsens","Imperfekt","Perfekt","Plusquamperfekt"],"rows":[
+      ["1. Sg.","ferar","ferr|er","lāt|us sim","lāt|us essem"],
+      ["2. Sg.","ferāris","ferr|ēris","lāt|us sīs","lāt|us essēs"],
+      ["3. Sg.","ferātur","ferr|ētur","lāt|us sit","lāt|us esset"],
+      ["1. Pl.","ferāmur","ferr|ēmur","lāt|ī sīmus","lāt|ī essēmus"],
+      ["2. Pl.","ferāminī","ferr|ēminī","lāt|ī sītis","lāt|ī essētis"],
+      ["3. Pl.","ferantur","ferr|entur","lāt|ī sint","lāt|ī essent"]
+    ]},
+    {"title":"Imperativ · Aktiv","corner":"Imperativ","columns":["Singular","Plural"],"rows":[
+      ["I · 2. Person","fer","ferte"],
+      ["II · 2. Person","fertō","fertōte"],
+      ["II · 3. Person","fertō","feruntō"]
+    ]},
+    {"title":"Imperativ · Passiv","corner":"Imperativ","columns":["Singular","Plural"],"rows":[
+      ["I · 2. Person","ferre","feriminī"],
+      ["II · 2. Person","fertor","–"],
+      ["II · 3. Person","fertor","feruntor"]
+    ]},
+    {"title":"Infinitive","corner":"Zeit","columns":["Aktiv","Passiv"],"rows":[
+      ["Präsens","ferre","ferrī"],
+      ["Perfekt","tulisse","lāt|um esse"],
+      ["Futur","lātūr|um esse","lātum| īrī"]
+    ]},
+    {"title":"Partizipien","corner":"Partizip","columns":["Form"],"rows":[
+      ["Präsens Aktiv","ferēns"],
+      ["Perfekt Passiv","lāt|us"],
+      ["Futur Aktiv","lātūr|us"]
+    ]},
+    {"title":"Gerundium und Supinum","corner":"Kasus","columns":["Form"],"rows":[
+      ["Gerundium Gen.","ferend|ī"],
+      ["Gerundium Dat.","ferend|ō"],
+      ["Gerundium Akk.","ferend|um"],
+      ["Gerundium Abl.","ferend|ō"],
+      ["Gerundivum","ferend|us"],
+      ["Supinum I","lātum"],
+      ["Supinum II","lātū"]
+    ]},
+    {"title":"Zusammensetzungen von ferre","corner":"Infinitiv","columns":["1. Sg.","2. Sg.","Perfekt","Supinum","Bedeutung"],"rows":[
+      ["afferre","afferō","affers","attulī","allātum","herbeibringen"],
+      ["auferre","auferō","aufers","abstulī","ablātum","wegtragen, rauben"],
+      ["cōnferre","cōnferō","cōnfers","contulī","collātum","zusammentragen, vergleichen"],
+      ["differre","differō","differs","distulī","dīlātum","aufschieben; sich unterscheiden"],
+      ["īnferre","īnferō","īnfers","intulī","illātum","hineintragen, zufügen"],
+      ["offerre","offerō","offers","obtulī","oblātum","anbieten"],
+      ["referre","referō","refers","rettulī","relātum","zurückbringen, berichten"]
+    ]}
+  ]},
+  {"id":"velle","group":"verben","label":"velle","head":"velle, volō, voluī","de":"wollen","note":"Merke: vīs, vult, vultis. Konjunktiv Präsens auf -im: velim, velīs, velit.","practice":"unregelmaessig","check":{"type":"verb","pp":["volō","velle","voluī",""]},"tables":[
+    {"title":"Indikativ · Aktiv · Präsensstamm","corner":"Person","columns":["Präsens","Imperfekt","Futur I"],"rows":[
+      ["1. Sg.","volō","volēb|am","vol|am"],
+      ["2. Sg.","vīs","volēb|ās","vol|ēs"],
+      ["3. Sg.","vult","volēb|at","vol|et"],
+      ["1. Pl.","volumus","volēb|āmus","vol|ēmus"],
+      ["2. Pl.","vultis","volēb|ātis","vol|ētis"],
+      ["3. Pl.","volunt","volēb|ant","vol|ent"]
+    ]},
+    {"title":"Indikativ · Aktiv · Perfektstamm","corner":"Person","columns":["Perfekt","Plusquamperfekt","Futur II"],"rows":[
+      ["1. Sg.","volu|ī","volu|eram","volu|erō"],
+      ["2. Sg.","volu|istī","volu|erās","volu|eris"],
+      ["3. Sg.","volu|it","volu|erat","volu|erit"],
+      ["1. Pl.","volu|imus","volu|erāmus","volu|erimus"],
+      ["2. Pl.","volu|istis","volu|erātis","volu|eritis"],
+      ["3. Pl.","volu|ērunt","volu|erant","volu|erint"]
+    ]},
+    {"title":"Konjunktiv · Aktiv","corner":"Person","columns":["Präsens","Imperfekt","Perfekt","Plusquamperfekt"],"rows":[
+      ["1. Sg.","vel|im","vell|em","volu|erim","volu|issem"],
+      ["2. Sg.","vel|īs","vell|ēs","volu|erīs","volu|issēs"],
+      ["3. Sg.","vel|it","vell|et","volu|erit","volu|isset"],
+      ["1. Pl.","vel|īmus","vell|ēmus","volu|erīmus","volu|issēmus"],
+      ["2. Pl.","vel|ītis","vell|ētis","volu|erītis","volu|issētis"],
+      ["3. Pl.","vel|int","vell|ent","volu|erint","volu|issent"]
+    ]},
+    {"title":"Infinitive","corner":"Zeit","columns":["Aktiv","Passiv"],"rows":[
+      ["Präsens","velle","–"],
+      ["Perfekt","voluisse","–"],
+      ["Futur","–","–"]
+    ]},
+    {"title":"Partizipien","corner":"Partizip","columns":["Form"],"rows":[
+      ["Präsens Aktiv","vol|ēns"],
+      ["Perfekt Passiv","–"],
+      ["Futur Aktiv","–"]
+    ]}
+  ]},
+  {"id":"nolle","group":"verben","label":"nōlle","head":"nōlle, nōlō, nōluī","de":"nicht wollen","note":"Aus nōn und velle; getrennt bleiben nōn vīs, nōn vult, nōn vultis. Verbot: nōlī (nōlīte) und Infinitiv.","practice":"unregelmaessig","check":{"type":"verb","pp":["nōlō","nōlle","nōluī",""]},"tables":[
+    {"title":"Indikativ · Aktiv · Präsensstamm","corner":"Person","columns":["Präsens","Imperfekt","Futur I"],"rows":[
+      ["1. Sg.","nōlō","nōlēb|am","nōl|am"],
+      ["2. Sg.","nōn vīs","nōlēb|ās","nōl|ēs"],
+      ["3. Sg.","nōn vult","nōlēb|at","nōl|et"],
+      ["1. Pl.","nōlumus","nōlēb|āmus","nōl|ēmus"],
+      ["2. Pl.","nōn vultis","nōlēb|ātis","nōl|ētis"],
+      ["3. Pl.","nōlunt","nōlēb|ant","nōl|ent"]
+    ]},
+    {"title":"Indikativ · Aktiv · Perfektstamm","corner":"Person","columns":["Perfekt","Plusquamperfekt","Futur II"],"rows":[
+      ["1. Sg.","nōlu|ī","nōlu|eram","nōlu|erō"],
+      ["2. Sg.","nōlu|istī","nōlu|erās","nōlu|eris"],
+      ["3. Sg.","nōlu|it","nōlu|erat","nōlu|erit"],
+      ["1. Pl.","nōlu|imus","nōlu|erāmus","nōlu|erimus"],
+      ["2. Pl.","nōlu|istis","nōlu|erātis","nōlu|eritis"],
+      ["3. Pl.","nōlu|ērunt","nōlu|erant","nōlu|erint"]
+    ]},
+    {"title":"Konjunktiv · Aktiv","corner":"Person","columns":["Präsens","Imperfekt","Perfekt","Plusquamperfekt"],"rows":[
+      ["1. Sg.","nōl|im","nōll|em","nōlu|erim","nōlu|issem"],
+      ["2. Sg.","nōl|īs","nōll|ēs","nōlu|erīs","nōlu|issēs"],
+      ["3. Sg.","nōl|it","nōll|et","nōlu|erit","nōlu|isset"],
+      ["1. Pl.","nōl|īmus","nōll|ēmus","nōlu|erīmus","nōlu|issēmus"],
+      ["2. Pl.","nōl|ītis","nōll|ētis","nōlu|erītis","nōlu|issētis"],
+      ["3. Pl.","nōl|int","nōll|ent","nōlu|erint","nōlu|issent"]
+    ]},
+    {"title":"Imperativ · Aktiv","corner":"Imperativ","columns":["Singular","Plural"],"rows":[
+      ["I · 2. Person","nōlī","nōlīte"],
+      ["II · 2. Person","nōlītō","nōlītōte"],
+      ["II · 3. Person","nōlītō","nōluntō"]
+    ]},
+    {"title":"Infinitive","corner":"Zeit","columns":["Aktiv","Passiv"],"rows":[
+      ["Präsens","nōlle","–"],
+      ["Perfekt","nōluisse","–"],
+      ["Futur","–","–"]
+    ]},
+    {"title":"Partizipien","corner":"Partizip","columns":["Form"],"rows":[
+      ["Präsens Aktiv","nōl|ēns"],
+      ["Perfekt Passiv","–"],
+      ["Futur Aktiv","–"]
+    ]}
+  ]},
+  {"id":"malle","group":"verben","label":"mālle","head":"mālle, mālō, māluī","de":"lieber wollen","note":"Aus magis (mehr) und velle.","practice":"unregelmaessig","check":{"type":"verb","pp":["mālō","mālle","māluī",""]},"tables":[
+    {"title":"Indikativ · Aktiv · Präsensstamm","corner":"Person","columns":["Präsens","Imperfekt","Futur I"],"rows":[
+      ["1. Sg.","mālō","mālēb|am","māl|am"],
+      ["2. Sg.","māvīs","mālēb|ās","māl|ēs"],
+      ["3. Sg.","māvult","mālēb|at","māl|et"],
+      ["1. Pl.","mālumus","mālēb|āmus","māl|ēmus"],
+      ["2. Pl.","māvultis","mālēb|ātis","māl|ētis"],
+      ["3. Pl.","mālunt","mālēb|ant","māl|ent"]
+    ]},
+    {"title":"Indikativ · Aktiv · Perfektstamm","corner":"Person","columns":["Perfekt","Plusquamperfekt","Futur II"],"rows":[
+      ["1. Sg.","mālu|ī","mālu|eram","mālu|erō"],
+      ["2. Sg.","mālu|istī","mālu|erās","mālu|eris"],
+      ["3. Sg.","mālu|it","mālu|erat","mālu|erit"],
+      ["1. Pl.","mālu|imus","mālu|erāmus","mālu|erimus"],
+      ["2. Pl.","mālu|istis","mālu|erātis","mālu|eritis"],
+      ["3. Pl.","mālu|ērunt","mālu|erant","mālu|erint"]
+    ]},
+    {"title":"Konjunktiv · Aktiv","corner":"Person","columns":["Präsens","Imperfekt","Perfekt","Plusquamperfekt"],"rows":[
+      ["1. Sg.","māl|im","māll|em","mālu|erim","mālu|issem"],
+      ["2. Sg.","māl|īs","māll|ēs","mālu|erīs","mālu|issēs"],
+      ["3. Sg.","māl|it","māll|et","mālu|erit","mālu|isset"],
+      ["1. Pl.","māl|īmus","māll|ēmus","mālu|erīmus","mālu|issēmus"],
+      ["2. Pl.","māl|ītis","māll|ētis","mālu|erītis","mālu|issētis"],
+      ["3. Pl.","māl|int","māll|ent","mālu|erint","mālu|issent"]
+    ]},
+    {"title":"Infinitive","corner":"Zeit","columns":["Aktiv","Passiv"],"rows":[
+      ["Präsens","mālle","–"],
+      ["Perfekt","māluisse","–"],
+      ["Futur","–","–"]
+    ]},
+    {"title":"Partizipien","corner":"Partizip","columns":["Form"],"rows":[
+      ["Präsens Aktiv","mālēns"],
+      ["Perfekt Passiv","–"],
+      ["Futur Aktiv","–"]
+    ]}
+  ]},
+  {"id":"fieri","group":"verben","label":"fierī","head":"fierī, fīō, factus sum","de":"werden, geschehen, gemacht werden","note":"Dient als Passiv zu facere. Im Perfektstamm stehen die Formen von facere (factus sum).","check":{"type":"verb","pp":["fīō","fierī","factus sum",""]},"tables":[
+    {"title":"Indikativ · Aktiv · Präsensstamm","corner":"Person","columns":["Präsens","Imperfekt","Futur I"],"rows":[
+      ["1. Sg.","fīō","fīēb|am","fīam"],
+      ["2. Sg.","fīs","fīēb|ās","fīēs"],
+      ["3. Sg.","fit","fīēb|at","fīet"],
+      ["1. Pl.","fīmus","fīēb|āmus","fīēmus"],
+      ["2. Pl.","fītis","fīēb|ātis","fīētis"],
+      ["3. Pl.","fīunt","fīēb|ant","fīent"]
+    ]},
+    {"title":"Indikativ · Aktiv · Perfektstamm","corner":"Person","columns":["Perfekt","Plusquamperfekt","Futur II"],"rows":[
+      ["1. Sg.","fact|us sum","fact|us eram","fact|us erō"],
+      ["2. Sg.","fact|us es","fact|us erās","fact|us eris"],
+      ["3. Sg.","fact|us est","fact|us erat","fact|us erit"],
+      ["1. Pl.","fact|ī sumus","fact|ī erāmus","fact|ī erimus"],
+      ["2. Pl.","fact|ī estis","fact|ī erātis","fact|ī eritis"],
+      ["3. Pl.","fact|ī sunt","fact|ī erant","fact|ī erunt"]
+    ]},
+    {"title":"Konjunktiv · Aktiv","corner":"Person","columns":["Präsens","Imperfekt","Perfekt","Plusquamperfekt"],"rows":[
+      ["1. Sg.","fīam","fier|em","fact|us sim","fact|us essem"],
+      ["2. Sg.","fīās","fier|ēs","fact|us sīs","fact|us essēs"],
+      ["3. Sg.","fīat","fier|et","fact|us sit","fact|us esset"],
+      ["1. Pl.","fīāmus","fier|ēmus","fact|ī sīmus","fact|ī essēmus"],
+      ["2. Pl.","fīātis","fier|ētis","fact|ī sītis","fact|ī essētis"],
+      ["3. Pl.","fīant","fier|ent","fact|ī sint","fact|ī essent"]
+    ]},
+    {"title":"Imperativ · Aktiv","corner":"Imperativ","columns":["Singular","Plural"],"rows":[
+      ["I · 2. Person","fī","fīte"]
+    ]},
+    {"title":"Infinitive","corner":"Zeit","columns":["Aktiv","Passiv"],"rows":[
+      ["Präsens","fierī","–"],
+      ["Perfekt","fact|um esse","–"],
+      ["Futur","factum īrī","–"]
+    ]},
+    {"title":"Partizipien","corner":"Partizip","columns":["Form"],"rows":[
+      ["Präsens Aktiv","fīēns"],
+      ["Perfekt Passiv","fact|us"],
+      ["Futur Aktiv","–"]
+    ]}
+  ]},
+  {"id":"dare","group":"verben","label":"dare","head":"dare, dō, dedī, datum","de":"geben","note":"Fast überall kurzes a (damus, dabam, datur); lang nur in dās und dā.","check":{"type":"verb","pp":["dō","dare","dedī","datum"]},"tables":[
+    {"title":"Indikativ · Aktiv · Präsensstamm","corner":"Person","columns":["Präsens","Imperfekt","Futur I"],"rows":[
+      ["1. Sg.","d|ō","daba|m","da|bō"],
+      ["2. Sg.","dā|s","dabā|s","da|bis"],
+      ["3. Sg.","da|t","daba|t","da|bit"],
+      ["1. Pl.","da|mus","dabā|mus","da|bimus"],
+      ["2. Pl.","da|tis","dabā|tis","da|bitis"],
+      ["3. Pl.","da|nt","daba|nt","da|bunt"]
+    ]},
+    {"title":"Indikativ · Aktiv · Perfektstamm","corner":"Person","columns":["Perfekt","Plusquamperfekt","Futur II"],"rows":[
+      ["1. Sg.","ded|ī","ded|eram","ded|erō"],
+      ["2. Sg.","ded|istī","ded|erās","ded|eris"],
+      ["3. Sg.","ded|it","ded|erat","ded|erit"],
+      ["1. Pl.","ded|imus","ded|erāmus","ded|erimus"],
+      ["2. Pl.","ded|istis","ded|erātis","ded|eritis"],
+      ["3. Pl.","ded|ērunt","ded|erant","ded|erint"]
+    ]},
+    {"title":"Indikativ · Passiv · Präsensstamm","corner":"Person","columns":["Präsens","Imperfekt","Futur I"],"rows":[
+      ["1. Sg.","d|or","daba|r","da|bor"],
+      ["2. Sg.","da|ris","dabā|ris","da|beris"],
+      ["3. Sg.","da|tur","dabā|tur","da|bitur"],
+      ["1. Pl.","da|mur","dabā|mur","da|bimur"],
+      ["2. Pl.","da|minī","dabā|minī","da|biminī"],
+      ["3. Pl.","da|ntur","daba|ntur","da|buntur"]
+    ]},
+    {"title":"Indikativ · Passiv · Perfektstamm","corner":"Person","columns":["Perfekt","Plusquamperfekt","Futur II"],"rows":[
+      ["1. Sg.","dat|us sum","dat|us eram","dat|us erō"],
+      ["2. Sg.","dat|us es","dat|us erās","dat|us eris"],
+      ["3. Sg.","dat|us est","dat|us erat","dat|us erit"],
+      ["1. Pl.","dat|ī sumus","dat|ī erāmus","dat|ī erimus"],
+      ["2. Pl.","dat|ī estis","dat|ī erātis","dat|ī eritis"],
+      ["3. Pl.","dat|ī sunt","dat|ī erant","dat|ī erunt"]
+    ]},
+    {"title":"Konjunktiv · Aktiv","corner":"Person","columns":["Präsens","Imperfekt","Perfekt","Plusquamperfekt"],"rows":[
+      ["1. Sg.","de|m","dare|m","ded|erim","ded|issem"],
+      ["2. Sg.","dē|s","darē|s","ded|erīs","ded|issēs"],
+      ["3. Sg.","de|t","dare|t","ded|erit","ded|isset"],
+      ["1. Pl.","dē|mus","darē|mus","ded|erīmus","ded|issēmus"],
+      ["2. Pl.","dē|tis","darē|tis","ded|erītis","ded|issētis"],
+      ["3. Pl.","de|nt","dare|nt","ded|erint","ded|issent"]
+    ]},
+    {"title":"Konjunktiv · Passiv","corner":"Person","columns":["Präsens","Imperfekt","Perfekt","Plusquamperfekt"],"rows":[
+      ["1. Sg.","de|r","dare|r","dat|us sim","dat|us essem"],
+      ["2. Sg.","dē|ris","darē|ris","dat|us sīs","dat|us essēs"],
+      ["3. Sg.","dē|tur","darē|tur","dat|us sit","dat|us esset"],
+      ["1. Pl.","dē|mur","darē|mur","dat|ī sīmus","dat|ī essēmus"],
+      ["2. Pl.","dē|minī","darē|minī","dat|ī sītis","dat|ī essētis"],
+      ["3. Pl.","de|ntur","dare|ntur","dat|ī sint","dat|ī essent"]
+    ]},
+    {"title":"Imperativ · Aktiv","corner":"Imperativ","columns":["Singular","Plural"],"rows":[
+      ["I · 2. Person","dā","da|te"],
+      ["II · 2. Person","da|tō","da|tōte"],
+      ["II · 3. Person","da|tō","da|ntō"]
+    ]},
+    {"title":"Imperativ · Passiv","corner":"Imperativ","columns":["Singular","Plural"],"rows":[
+      ["I · 2. Person","dare","da|minī"],
+      ["II · 2. Person","da|tor","–"],
+      ["II · 3. Person","da|tor","da|ntor"]
+    ]},
+    {"title":"Infinitive","corner":"Zeit","columns":["Aktiv","Passiv"],"rows":[
+      ["Präsens","dare","d|arī"],
+      ["Perfekt","dedisse","dat|um esse"],
+      ["Futur","datūr|um esse","datum| īrī"]
+    ]},
+    {"title":"Partizipien","corner":"Partizip","columns":["Form"],"rows":[
+      ["Präsens Aktiv","dā|ns"],
+      ["Perfekt Passiv","dat|us"],
+      ["Futur Aktiv","datūr|us"]
+    ]},
+    {"title":"Gerundium und Supinum","corner":"Kasus","columns":["Form"],"rows":[
+      ["Gerundium Gen.","dand|ī"],
+      ["Gerundium Dat.","dand|ō"],
+      ["Gerundium Akk.","dand|um"],
+      ["Gerundium Abl.","dand|ō"],
+      ["Gerundivum","dand|us"],
+      ["Supinum I","datum"],
+      ["Supinum II","datū"]
+    ]}
+  ]},
+  {"id":"meminisse","group":"verben","label":"meminisse","head":"meminisse, meminī","de":"sich erinnern","note":"Nur Perfektstamm, aber Bedeutung der Gegenwart: meminī = ich erinnere mich.","check":{"type":"verb","pp":["meminī","meminisse","",""]},"tables":[
+    {"title":"Indikativ · Aktiv · Perfektstamm","corner":"Person","columns":["Perfekt","Plusquamperfekt","Futur II"],"rows":[
+      ["1. Sg.","memin|ī","memin|eram","memin|erō"],
+      ["2. Sg.","memin|istī","memin|erās","memin|eris"],
+      ["3. Sg.","memin|it","memin|erat","memin|erit"],
+      ["1. Pl.","memin|imus","memin|erāmus","memin|erimus"],
+      ["2. Pl.","memin|istis","memin|erātis","memin|eritis"],
+      ["3. Pl.","memin|ērunt","memin|erant","memin|erint"]
+    ]},
+    {"title":"Konjunktiv · Aktiv","corner":"Person","columns":["Perfekt","Plusquamperfekt"],"rows":[
+      ["1. Sg.","memin|erim","memin|issem"],
+      ["2. Sg.","memin|erīs","memin|issēs"],
+      ["3. Sg.","memin|erit","memin|isset"],
+      ["1. Pl.","memin|erīmus","memin|issēmus"],
+      ["2. Pl.","memin|erītis","memin|issētis"],
+      ["3. Pl.","memin|erint","memin|issent"]
+    ]},
+    {"title":"Imperativ · Aktiv","corner":"Imperativ","columns":["Singular","Plural"],"rows":[
+      ["II · 2. Person","mementō","mementōte"],
+      ["II · 3. Person","mementō","–"]
+    ]},
+    {"title":"Infinitive","corner":"Zeit","columns":["Aktiv","Passiv"],"rows":[
+      ["Präsens","meminisse","–"],
+      ["Perfekt","–","–"],
+      ["Futur","–","–"]
+    ]},
+    {"title":"Partizipien","corner":"Partizip","columns":["Form"],"rows":[
+      ["Präsens Aktiv","meminēns"],
+      ["Perfekt Passiv","–"],
+      ["Futur Aktiv","–"]
+    ]}
+  ]},
+  {"id":"odisse","group":"verben","label":"ōdisse","head":"ōdisse, ōdī","de":"hassen","note":"Nur Perfektstamm, aber Bedeutung der Gegenwart: ōdī = ich hasse.","check":{"type":"verb","pp":["ōdī","ōdisse","ōsus sum",""]},"tables":[
+    {"title":"Indikativ · Aktiv · Perfektstamm","corner":"Person","columns":["Perfekt","Plusquamperfekt","Futur II"],"rows":[
+      ["1. Sg.","ōd|ī","ōd|eram","ōd|erō"],
+      ["2. Sg.","ōd|istī","ōd|erās","ōd|eris"],
+      ["3. Sg.","ōd|it","ōd|erat","ōd|erit"],
+      ["1. Pl.","ōd|imus","ōd|erāmus","ōd|erimus"],
+      ["2. Pl.","ōd|istis","ōd|erātis","ōd|eritis"],
+      ["3. Pl.","ōd|ērunt","ōd|erant","ōd|erint"]
+    ]},
+    {"title":"Konjunktiv · Aktiv","corner":"Person","columns":["Perfekt","Plusquamperfekt"],"rows":[
+      ["1. Sg.","ōd|erim","ōd|issem"],
+      ["2. Sg.","ōd|erīs","ōd|issēs"],
+      ["3. Sg.","ōd|erit","ōd|isset"],
+      ["1. Pl.","ōd|erīmus","ōd|issēmus"],
+      ["2. Pl.","ōd|erītis","ōd|issētis"],
+      ["3. Pl.","ōd|erint","ōd|issent"]
+    ]},
+    {"title":"Infinitive","corner":"Zeit","columns":["Aktiv","Passiv"],"rows":[
+      ["Präsens","ōdisse","–"],
+      ["Perfekt","–","–"],
+      ["Futur","–","–"]
+    ]}
+  ]},
+  {"id":"coepisse","group":"verben","label":"coepisse","head":"coepisse, coepī, coeptum","de":"begonnen haben, anfangen","note":"Ein Präsens fehlt; dafür steht incipere.","check":{"type":"verb","pp":["coepī","coepisse","","coeptum"]},"tables":[
+    {"title":"Indikativ · Aktiv · Perfektstamm","corner":"Person","columns":["Perfekt","Plusquamperfekt","Futur II"],"rows":[
+      ["1. Sg.","coep|ī","coep|eram","coep|erō"],
+      ["2. Sg.","coep|istī","coep|erās","coep|eris"],
+      ["3. Sg.","coep|it","coep|erat","coep|erit"],
+      ["1. Pl.","coep|imus","coep|erāmus","coep|erimus"],
+      ["2. Pl.","coep|istis","coep|erātis","coep|eritis"],
+      ["3. Pl.","coep|ērunt","coep|erant","coep|erint"]
+    ]},
+    {"title":"Konjunktiv · Aktiv","corner":"Person","columns":["Perfekt","Plusquamperfekt"],"rows":[
+      ["1. Sg.","coep|erim","coep|issem"],
+      ["2. Sg.","coep|erīs","coep|issēs"],
+      ["3. Sg.","coep|erit","coep|isset"],
+      ["1. Pl.","coep|erīmus","coep|issēmus"],
+      ["2. Pl.","coep|erītis","coep|issētis"],
+      ["3. Pl.","coep|erint","coep|issent"]
+    ]},
+    {"title":"Infinitive","corner":"Zeit","columns":["Aktiv","Passiv"],"rows":[
+      ["Präsens","–","–"],
+      ["Perfekt","coepisse","–"],
+      ["Futur","coeptūr|um esse","–"]
+    ]},
+    {"title":"Partizipien","corner":"Partizip","columns":["Form"],"rows":[
+      ["Präsens Aktiv","–"],
+      ["Perfekt Passiv","–"],
+      ["Futur Aktiv","coeptūr|us"]
+    ]}
+  ]},
+  {"id":"aio","group":"verben","label":"āiō","head":"āiō","de":"ja sagen, behaupten","note":"Unvollständig: Nur diese Formen kommen vor. Am häufigsten: ait (sagt er).","check":{"type":"verb","pp":["aiō","aiere","ait",""]},"tables":[
+    {"title":"Indikativ · Aktiv · Präsensstamm","corner":"Person","columns":["Präsens","Imperfekt"],"rows":[
+      ["1. Sg.","āiō","āiēb|am"],
+      ["2. Sg.","ais","āiēb|ās"],
+      ["3. Sg.","ait","āiēb|at"],
+      ["1. Pl.","–","āiēb|āmus"],
+      ["2. Pl.","āitis","āiēb|ātis"],
+      ["3. Pl.","āiunt","āiēb|ant"]
+    ]},
+    {"title":"Konjunktiv · Aktiv","corner":"Person","columns":["Präsens"],"rows":[
+      ["1. Sg.","āiam"],
+      ["2. Sg.","āiās"],
+      ["3. Sg.","āiat"],
+      ["1. Pl.","–"],
+      ["2. Pl.","–"],
+      ["3. Pl.","āiant"]
+    ]},
+    {"title":"Partizipien","corner":"Partizip","columns":["Form"],"rows":[
+      ["Präsens Aktiv","āiēns"],
+      ["Perfekt Passiv","–"],
+      ["Futur Aktiv","–"]
+    ]}
+  ]},
+  {"id":"inquit","group":"verben","label":"inquit","head":"inquam, inquit","de":"sagen (in der wörtlichen Rede)","note":"Steht eingeschoben in der wörtlichen Rede: „Venī“, inquit.","tables":[
+    {"title":"Indikativ","corner":"Person","columns":["Präsens","Imperfekt","Futur I","Perfekt"],"rows":[
+      ["1. Sg.","inquam","–","–","inquiī"],
+      ["2. Sg.","inquis","–","inquiēs","inquistī"],
+      ["3. Sg.","inquit","inquiēbat","inquiet","inquit"],
+      ["1. Pl.","inquimus","–","–","–"],
+      ["2. Pl.","inquitis","–","–","–"],
+      ["3. Pl.","inquiunt","–","inquient","–"]
+    ]}
+  ]},
+  {"id":"ego","group":"pronomen","label":"ego, tū","head":"ego, tū, nōs, vōs","de":"ich, du, wir, ihr","note":"Der Nominativ steht nur zur Betonung; sonst steckt die Person schon im Verb.","practice":"pronomen","pronoun":"personal"},
+  {"id":"se","group":"pronomen","label":"sē","head":"sē (suī, sibi)","de":"sich","note":"Bezieht sich auf das Subjekt zurück; hat keinen Nominativ.","practice":"pronomen","pronoun":"se"},
+  {"id":"is-ea-id","group":"pronomen","label":"is, ea, id","head":"is, ea, id","de":"er, sie, es; dieser","note":"Genitiv eius, Dativ eī für alle drei Geschlechter.","practice":"pronomen","pronoun":"is-ea-id"},
+  {"id":"hic","group":"pronomen","label":"hic","head":"hic, haec, hoc","de":"dieser (hier)","note":"Zeigt auf das, was beim Sprecher ist. Genitiv huius, Dativ huic.","practice":"hic","pronoun":"hic"},
+  {"id":"ille","group":"pronomen","label":"ille","head":"ille, illa, illud","de":"jener (dort)","note":"Genitiv -īus und Dativ -ī für alle drei Geschlechter; Neutrum auf -ud.","practice":"demonstrativ","pronoun":"ille"},
+  {"id":"iste","group":"pronomen","label":"iste","head":"iste, ista, istud","de":"dieser da (oft abfällig)","note":"Wird wie ille dekliniert.","practice":"demonstrativ","pronoun":"iste"},
+  {"id":"ipse","group":"pronomen","label":"ipse","head":"ipse, ipsa, ipsum","de":"selbst","note":"Wie ille, aber im Neutrum ipsum.","practice":"demonstrativ","pronoun":"ipse"},
+  {"id":"idem","group":"pronomen","label":"īdem","head":"īdem, eadem, idem","de":"derselbe","note":"Aus is, ea, id und -dem; vor d wird m zu n (eundem, eōrundem).","practice":"demonstrativ","pronoun":"idem"},
+  {"id":"qui","group":"pronomen","label":"quī","head":"quī, quae, quod","de":"der, die, das; welcher","note":"Genus und Numerus vom Bezugswort, der Kasus aus dem Relativsatz.","practice":"relativ","pronoun":"qui"},
+  {"id":"quis","group":"pronomen","label":"quis","head":"quis, quid","de":"wer? was?","note":"Fragt nach Personen (quis) und Sachen (quid).","practice":"fragen","pronoun":"quis"},
+  {"id":"aliquis","group":"pronomen","label":"aliquis","head":"aliquis, aliqua, aliquid","de":"irgendjemand, irgendetwas","note":"Wie quis mit dem Vorsatz ali-. Als Begleiter heißt das Neutrum aliquod.","tables":[
+    {"title":"Singular","corner":"Kasus","columns":["maskulin","feminin","neutrum"],"rows":[
+      ["Nom.","aliquis","aliqua","aliquid"],
+      ["Gen.","alicuius","alicuius","alicuius"],
+      ["Dat.","alicui","alicui","alicui"],
+      ["Akk.","aliquem","aliquam","aliquid"],
+      ["Abl.","aliquō","aliquā","aliquō"]
+    ]},
+    {"title":"Plural","corner":"Kasus","columns":["maskulin","feminin","neutrum"],"rows":[
+      ["Nom.","aliquī","aliquae","aliqua"],
+      ["Gen.","aliquōrum","aliquārum","aliquōrum"],
+      ["Dat.","aliquibus","aliquibus","aliquibus"],
+      ["Akk.","aliquōs","aliquās","aliqua"],
+      ["Abl.","aliquibus","aliquibus","aliquibus"]
+    ]}
+  ]},
+  {"id":"quidam","group":"pronomen","label":"quīdam","head":"quīdam, quaedam, quiddam","de":"ein gewisser","note":"Nur der vordere Teil wird gebeugt; vor d wird m zu n (quendam, quōrundam). Als Begleiter: quoddam.","tables":[
+    {"title":"Singular","corner":"Kasus","columns":["maskulin","feminin","neutrum"],"rows":[
+      ["Nom.","quīdam","quaedam","quiddam"],
+      ["Gen.","cuiusdam","cuiusdam","cuiusdam"],
+      ["Dat.","cuidam","cuidam","cuidam"],
+      ["Akk.","quendam","quandam","quiddam"],
+      ["Abl.","quōdam","quādam","quōdam"]
+    ]},
+    {"title":"Plural","corner":"Kasus","columns":["maskulin","feminin","neutrum"],"rows":[
+      ["Nom.","quīdam","quaedam","quaedam"],
+      ["Gen.","quōrundam","quārundam","quōrundam"],
+      ["Dat.","quibusdam","quibusdam","quibusdam"],
+      ["Akk.","quōsdam","quāsdam","quaedam"],
+      ["Abl.","quibusdam","quibusdam","quibusdam"]
+    ]}
+  ]},
+  {"id":"quisque","group":"pronomen","label":"quisque","head":"quisque, quaeque, quidque","de":"jeder (einzelne)","note":"Nur der vordere Teil wird gebeugt. Als Begleiter: quodque.","tables":[
+    {"title":"Singular","corner":"Kasus","columns":["maskulin","feminin","neutrum"],"rows":[
+      ["Nom.","quisque","quaeque","quidque"],
+      ["Gen.","cuiusque","cuiusque","cuiusque"],
+      ["Dat.","cuique","cuique","cuique"],
+      ["Akk.","quemque","quamque","quidque"],
+      ["Abl.","quōque","quāque","quōque"]
+    ]},
+    {"title":"Plural","corner":"Kasus","columns":["maskulin","feminin","neutrum"],"rows":[
+      ["Nom.","quīque","quaeque","quaeque"],
+      ["Gen.","quōrumque","quārumque","quōrumque"],
+      ["Dat.","quibusque","quibusque","quibusque"],
+      ["Akk.","quōsque","quāsque","quaeque"],
+      ["Abl.","quibusque","quibusque","quibusque"]
+    ]}
+  ]},
+  {"id":"vis","group":"nomen","label":"vīs","head":"vīs, vīs f.","de":"Kraft, Gewalt; Pl. Kräfte","note":"Im Singular nur vīs, vim, vī; der Plural vīrēs heißt „Kräfte“.","check":{"type":"noun","pp":["vīs","vīs"],"gender":"f"},"tables":[
+    {"title":"","corner":"Kasus","columns":["Singular","Plural"],"rows":[
+      ["Nom.","vīs","vīrēs"],
+      ["Gen.","vīs","vīrium"],
+      ["Dat.","vī","vīribus"],
+      ["Akk.","vim","vīrēs"],
+      ["Abl.","vī","vīribus"],
+      ["Vok.","vīs","vīrēs"]
+    ]}
+  ]},
+  {"id":"domus","group":"nomen","label":"domus","head":"domus, domūs f.","de":"Haus","note":"Mischt u- und o-Deklination. domī = zu Hause, domum = nach Hause, domō = von zu Hause.","check":{"type":"noun","pp":["domus","domūs"],"gender":"f"},"tables":[
+    {"title":"","corner":"Kasus","columns":["Singular","Plural"],"rows":[
+      ["Nom.","domus","domūs"],
+      ["Gen.","domūs","domuum"],
+      ["Dat.","domuī","domibus"],
+      ["Akk.","domum","domōs"],
+      ["Abl.","domō","domibus"],
+      ["Vok.","domus","domūs"]
+    ]}
+  ]},
+  {"id":"deus","group":"nomen","label":"deus","head":"deus, deī m.","de":"Gott","note":"Im Plural oft dī und dīs statt deī und deīs.","check":{"type":"noun","pp":["deus","deī"],"gender":"m"},"tables":[
+    {"title":"","corner":"Kasus","columns":["Singular","Plural"],"rows":[
+      ["Nom.","deus","dī"],
+      ["Gen.","deī","deōrum"],
+      ["Dat.","deō","dīs"],
+      ["Akk.","deum","deōs"],
+      ["Abl.","deō","dīs"],
+      ["Vok.","deus","dī"]
+    ]}
+  ]},
+  {"id":"iuppiter","group":"nomen","label":"Iuppiter","head":"Iuppiter, Iovis m.","de":"Jupiter","note":"Der Nominativ hat einen anderen Stamm als die übrigen Fälle (Iov-).","check":{"type":"noun","pp":["Iuppiter","Iovis"],"gender":"m"},"tables":[
+    {"title":"","corner":"Kasus","columns":["Singular"],"rows":[
+      ["Nom.","Iuppiter"],
+      ["Gen.","Iovis"],
+      ["Dat.","Iovī"],
+      ["Akk.","Iovem"],
+      ["Abl.","Iove"],
+      ["Vok.","Iuppiter"]
+    ]}
+  ]},
+  {"id":"bos","group":"nomen","label":"bōs","head":"bōs, bovis m.","de":"Rind","note":"Dativ und Ablativ Plural: bōbus oder būbus.","check":{"type":"noun","pp":["bōs","bovis"],"gender":"m"},"tables":[
+    {"title":"","corner":"Kasus","columns":["Singular","Plural"],"rows":[
+      ["Nom.","bōs","bovēs"],
+      ["Gen.","bovis","boum"],
+      ["Dat.","bovī","būbus"],
+      ["Akk.","bovem","bovēs"],
+      ["Abl.","bove","būbus"],
+      ["Vok.","bōs","bovēs"]
+    ]}
+  ]},
+  {"id":"nemo","group":"nomen","label":"nēmō","head":"nēmō","de":"niemand","note":"Genitiv und Ablativ werden meist von nūllus genommen.","tables":[
+    {"title":"","corner":"Kasus","columns":["Singular"],"rows":[
+      ["Nom.","nēmō"],
+      ["Gen.","nūllīus"],
+      ["Dat.","nēminī"],
+      ["Akk.","nēminem"],
+      ["Abl.","nūllō"]
+    ]}
+  ]},
+  {"id":"nihil","group":"nomen","label":"nihil","head":"nihil","de":"nichts","note":"Außer Nominativ und Akkusativ steht nūlla rēs.","tables":[
+    {"title":"","corner":"Kasus","columns":["Singular"],"rows":[
+      ["Nom.","nihil"],
+      ["Gen.","nūllīus reī"],
+      ["Dat.","nūllī reī"],
+      ["Akk.","nihil"],
+      ["Abl.","nūllā rē"]
+    ]}
+  ]},
+  {"id":"respublica","group":"nomen","label":"rēs pūblica","head":"rēs pūblica, reī pūblicae f.","de":"Staat, Gemeinwesen","note":"Beide Teile werden gebeugt: rēs wie die e-Deklination, pūblica wie ein Adjektiv.","tables":[
+    {"title":"","corner":"Kasus","columns":["Singular","Plural"],"rows":[
+      ["Nom.","rēs pūblica","rēs pūblicae"],
+      ["Gen.","reī pūblicae","rērum pūblicārum"],
+      ["Dat.","reī pūblicae","rēbus pūblicīs"],
+      ["Akk.","rem pūblicam","rēs pūblicās"],
+      ["Abl.","rē pūblicā","rēbus pūblicīs"]
+    ]}
+  ]},
+  {"id":"iusiurandum","group":"nomen","label":"iūsiūrandum","head":"iūsiūrandum, iūrisiūrandī n.","de":"Eid, Schwur","note":"Beide Teile werden gebeugt: iūs und iūrandum.","tables":[
+    {"title":"","corner":"Kasus","columns":["Singular"],"rows":[
+      ["Nom.","iūsiūrandum"],
+      ["Gen.","iūrisiūrandī"],
+      ["Dat.","iūrīiūrandō"],
+      ["Akk.","iūsiūrandum"],
+      ["Abl.","iūreiūrandō"]
+    ]}
+  ]},
+  {"id":"steigerung","group":"adjektive","label":"Steigerung","head":"bonus, melior, optimus","de":"unregelmäßige Steigerung","note":"Diese Steigerungsformen muss man auswendig wissen.","tables":[
+    {"title":"","corner":"Grundstufe","columns":["Komparativ","Superlativ","Adverb","Bedeutung"],"rows":[
+      ["bonus, -a, -um","melior, melius","optimus, -a, -um","bene","gut"],
+      ["malus, -a, -um","peior, peius","pessimus, -a, -um","male","schlecht"],
+      ["magnus, -a, -um","māior, māius","maximus, -a, -um","magnopere","groß"],
+      ["parvus, -a, -um","minor, minus","minimus, -a, -um","parum","klein"],
+      ["multus, -a, -um","plūs","plūrimus, -a, -um","multum","viel"]
+    ]}
+  ]},
+  {"id":"unus","group":"adjektive","label":"ūnus","head":"ūnus, ūna, ūnum","de":"ein, einzig","note":"Genitiv -īus und Dativ -ī für alle drei Geschlechter.","check":{"type":"adjective","pp":["ūnus","ūna","ūnum"]},"tables":[
+    {"title":"Singular","corner":"Kasus","columns":["maskulin","feminin","neutrum"],"rows":[
+      ["Nom.","ūnus","ūna","ūnum"],
+      ["Gen.","ūn|īus","ūn|īus","ūn|īus"],
+      ["Dat.","ūn|ī","ūn|ī","ūn|ī"],
+      ["Akk.","ūn|um","ūn|am","ūnum"],
+      ["Abl.","ūn|ō","ūn|ā","ūn|ō"]
+    ]},
+    {"title":"Plural","corner":"Kasus","columns":["maskulin","feminin","neutrum"],"rows":[
+      ["Nom.","ūn|ī","ūn|ae","ūn|a"],
+      ["Gen.","ūn|ōrum","ūn|ārum","ūn|ōrum"],
+      ["Dat.","ūn|īs","ūn|īs","ūn|īs"],
+      ["Akk.","ūn|ōs","ūn|ās","ūn|a"],
+      ["Abl.","ūn|īs","ūn|īs","ūn|īs"]
+    ]}
+  ]},
+  {"id":"duo","group":"adjektive","label":"duo","head":"duo, duae, duo","de":"zwei","note":"Nur Plural.","tables":[
+    {"title":"Plural","corner":"Kasus","columns":["maskulin","feminin","neutrum"],"rows":[
+      ["Nom.","duo","duae","duo"],
+      ["Gen.","duōrum","duārum","duōrum"],
+      ["Dat.","duōbus","duābus","duōbus"],
+      ["Akk.","duōs","duās","duo"],
+      ["Abl.","duōbus","duābus","duōbus"]
+    ]}
+  ]},
+  {"id":"tres","group":"adjektive","label":"trēs","head":"trēs, tria","de":"drei","note":"Nur Plural; m. und f. gleich.","tables":[
+    {"title":"Plural","corner":"Kasus","columns":["maskulin","feminin","neutrum"],"rows":[
+      ["Nom.","trēs","trēs","tria"],
+      ["Gen.","trium","trium","trium"],
+      ["Dat.","tribus","tribus","tribus"],
+      ["Akk.","trēs","trēs","tria"],
+      ["Abl.","tribus","tribus","tribus"]
+    ]}
+  ]},
+  {"id":"milia","group":"adjektive","label":"mīlia","head":"mīlle; duo mīlia","de":"tausend; Tausende","note":"mīlle wird nicht gebeugt, der Plural mīlia schon – mit Genitiv: duo mīlia passuum.","tables":[
+    {"title":"Plural","corner":"Kasus","columns":["neutrum"],"rows":[
+      ["Nom.","mīlia"],
+      ["Gen.","mīlium"],
+      ["Dat.","mīlibus"],
+      ["Akk.","mīlia"],
+      ["Abl.","mīlibus"]
+    ]}
+  ]},
+  {"id":"nullus","group":"adjektive","label":"nūllus","head":"nūllus, nūlla, nūllum","de":"kein","note":"Genitiv -īus und Dativ -ī für alle drei Geschlechter.","check":{"type":"adjective","pp":["nūllus","nūlla","nūllum"]},"tables":[
+    {"title":"Singular","corner":"Kasus","columns":["maskulin","feminin","neutrum"],"rows":[
+      ["Nom.","nūllus","nūlla","nūllum"],
+      ["Gen.","nūll|īus","nūll|īus","nūll|īus"],
+      ["Dat.","nūll|ī","nūll|ī","nūll|ī"],
+      ["Akk.","nūll|um","nūll|am","nūllum"],
+      ["Abl.","nūll|ō","nūll|ā","nūll|ō"]
+    ]},
+    {"title":"Plural","corner":"Kasus","columns":["maskulin","feminin","neutrum"],"rows":[
+      ["Nom.","nūll|ī","nūll|ae","nūll|a"],
+      ["Gen.","nūll|ōrum","nūll|ārum","nūll|ōrum"],
+      ["Dat.","nūll|īs","nūll|īs","nūll|īs"],
+      ["Akk.","nūll|ōs","nūll|ās","nūll|a"],
+      ["Abl.","nūll|īs","nūll|īs","nūll|īs"]
+    ]}
+  ]},
+  {"id":"ullus","group":"adjektive","label":"ūllus","head":"ūllus, ūlla, ūllum","de":"irgendein","note":"Genitiv -īus und Dativ -ī für alle drei Geschlechter.","check":{"type":"adjective","pp":["ūllus","ūlla","ūllum"]},"tables":[
+    {"title":"Singular","corner":"Kasus","columns":["maskulin","feminin","neutrum"],"rows":[
+      ["Nom.","ūllus","ūlla","ūllum"],
+      ["Gen.","ūll|īus","ūll|īus","ūll|īus"],
+      ["Dat.","ūll|ī","ūll|ī","ūll|ī"],
+      ["Akk.","ūll|um","ūll|am","ūllum"],
+      ["Abl.","ūll|ō","ūll|ā","ūll|ō"]
+    ]},
+    {"title":"Plural","corner":"Kasus","columns":["maskulin","feminin","neutrum"],"rows":[
+      ["Nom.","ūll|ī","ūll|ae","ūll|a"],
+      ["Gen.","ūll|ōrum","ūll|ārum","ūll|ōrum"],
+      ["Dat.","ūll|īs","ūll|īs","ūll|īs"],
+      ["Akk.","ūll|ōs","ūll|ās","ūll|a"],
+      ["Abl.","ūll|īs","ūll|īs","ūll|īs"]
+    ]}
+  ]},
+  {"id":"solus","group":"adjektive","label":"sōlus","head":"sōlus, sōla, sōlum","de":"allein","note":"Genitiv -īus und Dativ -ī für alle drei Geschlechter.","check":{"type":"adjective","pp":["sōlus","sōla","sōlum"]},"tables":[
+    {"title":"Singular","corner":"Kasus","columns":["maskulin","feminin","neutrum"],"rows":[
+      ["Nom.","sōlus","sōla","sōlum"],
+      ["Gen.","sōl|īus","sōl|īus","sōl|īus"],
+      ["Dat.","sōl|ī","sōl|ī","sōl|ī"],
+      ["Akk.","sōl|um","sōl|am","sōlum"],
+      ["Abl.","sōl|ō","sōl|ā","sōl|ō"]
+    ]},
+    {"title":"Plural","corner":"Kasus","columns":["maskulin","feminin","neutrum"],"rows":[
+      ["Nom.","sōl|ī","sōl|ae","sōl|a"],
+      ["Gen.","sōl|ōrum","sōl|ārum","sōl|ōrum"],
+      ["Dat.","sōl|īs","sōl|īs","sōl|īs"],
+      ["Akk.","sōl|ōs","sōl|ās","sōl|a"],
+      ["Abl.","sōl|īs","sōl|īs","sōl|īs"]
+    ]}
+  ]},
+  {"id":"totus","group":"adjektive","label":"tōtus","head":"tōtus, tōta, tōtum","de":"ganz","note":"Genitiv -īus und Dativ -ī für alle drei Geschlechter.","check":{"type":"adjective","pp":["tōtus","tōta","tōtum"]},"tables":[
+    {"title":"Singular","corner":"Kasus","columns":["maskulin","feminin","neutrum"],"rows":[
+      ["Nom.","tōtus","tōta","tōtum"],
+      ["Gen.","tōt|īus","tōt|īus","tōt|īus"],
+      ["Dat.","tōt|ī","tōt|ī","tōt|ī"],
+      ["Akk.","tōt|um","tōt|am","tōtum"],
+      ["Abl.","tōt|ō","tōt|ā","tōt|ō"]
+    ]},
+    {"title":"Plural","corner":"Kasus","columns":["maskulin","feminin","neutrum"],"rows":[
+      ["Nom.","tōt|ī","tōt|ae","tōt|a"],
+      ["Gen.","tōt|ōrum","tōt|ārum","tōt|ōrum"],
+      ["Dat.","tōt|īs","tōt|īs","tōt|īs"],
+      ["Akk.","tōt|ōs","tōt|ās","tōt|a"],
+      ["Abl.","tōt|īs","tōt|īs","tōt|īs"]
+    ]}
+  ]},
+  {"id":"alter","group":"adjektive","label":"alter","head":"alter, altera, alterum","de":"der andere (von zweien)","note":"Genitiv -īus und Dativ -ī für alle drei Geschlechter.","check":{"type":"adjective","pp":["alter","altera","alterum"]},"tables":[
+    {"title":"Singular","corner":"Kasus","columns":["maskulin","feminin","neutrum"],"rows":[
+      ["Nom.","alter","altera","alterum"],
+      ["Gen.","alter|īus","alter|īus","alter|īus"],
+      ["Dat.","alter|ī","alter|ī","alter|ī"],
+      ["Akk.","alter|um","alter|am","alterum"],
+      ["Abl.","alter|ō","alter|ā","alter|ō"]
+    ]},
+    {"title":"Plural","corner":"Kasus","columns":["maskulin","feminin","neutrum"],"rows":[
+      ["Nom.","alter|ī","alter|ae","alter|a"],
+      ["Gen.","alter|ōrum","alter|ārum","alter|ōrum"],
+      ["Dat.","alter|īs","alter|īs","alter|īs"],
+      ["Akk.","alter|ōs","alter|ās","alter|a"],
+      ["Abl.","alter|īs","alter|īs","alter|īs"]
+    ]}
+  ]},
+  {"id":"uter","group":"adjektive","label":"uter","head":"uter, utra, utrum","de":"welcher (von zweien)?","note":"Genitiv -īus und Dativ -ī für alle drei Geschlechter.","check":{"type":"adjective","pp":["uter","utra","utrum"]},"tables":[
+    {"title":"Singular","corner":"Kasus","columns":["maskulin","feminin","neutrum"],"rows":[
+      ["Nom.","uter","utra","utrum"],
+      ["Gen.","utr|īus","utr|īus","utr|īus"],
+      ["Dat.","utr|ī","utr|ī","utr|ī"],
+      ["Akk.","utr|um","utr|am","utrum"],
+      ["Abl.","utr|ō","utr|ā","utr|ō"]
+    ]},
+    {"title":"Plural","corner":"Kasus","columns":["maskulin","feminin","neutrum"],"rows":[
+      ["Nom.","utr|ī","utr|ae","utr|a"],
+      ["Gen.","utr|ōrum","utr|ārum","utr|ōrum"],
+      ["Dat.","utr|īs","utr|īs","utr|īs"],
+      ["Akk.","utr|ōs","utr|ās","utr|a"],
+      ["Abl.","utr|īs","utr|īs","utr|īs"]
+    ]}
+  ]},
+  {"id":"neuter","group":"adjektive","label":"neuter","head":"neuter, neutra, neutrum","de":"keiner (von zweien)","note":"Genitiv -īus und Dativ -ī für alle drei Geschlechter.","check":{"type":"adjective","pp":["neuter","neutra","neutrum"]},"tables":[
+    {"title":"Singular","corner":"Kasus","columns":["maskulin","feminin","neutrum"],"rows":[
+      ["Nom.","neuter","neutra","neutrum"],
+      ["Gen.","neutr|īus","neutr|īus","neutr|īus"],
+      ["Dat.","neutr|ī","neutr|ī","neutr|ī"],
+      ["Akk.","neutr|um","neutr|am","neutrum"],
+      ["Abl.","neutr|ō","neutr|ā","neutr|ō"]
+    ]},
+    {"title":"Plural","corner":"Kasus","columns":["maskulin","feminin","neutrum"],"rows":[
+      ["Nom.","neutr|ī","neutr|ae","neutr|a"],
+      ["Gen.","neutr|ōrum","neutr|ārum","neutr|ōrum"],
+      ["Dat.","neutr|īs","neutr|īs","neutr|īs"],
+      ["Akk.","neutr|ōs","neutr|ās","neutr|a"],
+      ["Abl.","neutr|īs","neutr|īs","neutr|īs"]
+    ]}
+  ]},
+  {"id":"alius","group":"adjektive","label":"alius","head":"alius, alia, aliud","de":"ein anderer","note":"Neutrum aliud; im Genitiv steht meist alterīus.","tables":[
+    {"title":"Singular","corner":"Kasus","columns":["maskulin","feminin","neutrum"],"rows":[
+      ["Nom.","alius","alia","aliud"],
+      ["Gen.","alīus","alīus","alīus"],
+      ["Dat.","aliī","aliī","aliī"],
+      ["Akk.","alium","aliam","aliud"],
+      ["Abl.","aliō","aliā","aliō"]
+    ]},
+    {"title":"Plural","corner":"Kasus","columns":["maskulin","feminin","neutrum"],"rows":[
+      ["Nom.","aliī","aliae","alia"],
+      ["Gen.","aliōrum","aliārum","aliōrum"],
+      ["Dat.","aliīs","aliīs","aliīs"],
+      ["Akk.","aliōs","aliās","alia"],
+      ["Abl.","aliīs","aliīs","aliīs"]
+    ]}
+  ]},
+  {"id":"stammformen","group":"stammformen","label":"Stammformen","head":"Wichtige Stammformen","de":"Verben, deren Perfekt man lernen muss","note":"Die Endungen sind regelmäßig – nur den Perfektstamm und das Supinum muss man kennen.","tables":[
+    {"title":"a-Konjugation","corner":"Infinitiv","columns":["1. Sg.","Perfekt","Supinum","Bedeutung"],"rows":[
+      ["dare","dō","dedī","datum","geben"],
+      ["stāre","stō","stetī","statum","stehen"],
+      ["iuvāre","iuvō","iūvī","iūtum","unterstützen"],
+      ["lavāre","lavō","lāvī","lavātum","waschen"],
+      ["vetāre","vetō","vetuī","vetitum","verbieten"]
+    ]},
+    {"title":"e-Konjugation","corner":"Infinitiv","columns":["1. Sg.","Perfekt","Supinum","Bedeutung"],"rows":[
+      ["vidēre","videō","vīdī","vīsum","sehen"],
+      ["sedēre","sedeō","sēdī","sessum","sitzen"],
+      ["movēre","moveō","mōvī","mōtum","bewegen"],
+      ["manēre","maneō","mānsī","mānsum","bleiben"],
+      ["iubēre","iubeō","iussī","iussum","befehlen"],
+      ["augēre","augeō","auxī","auctum","vermehren"],
+      ["rīdēre","rīdeō","rīsī","rīsum","lachen"],
+      ["respondēre","respondeō","respondī","respōnsum","antworten"]
+    ]},
+    {"title":"konsonantische Konjugation","corner":"Infinitiv","columns":["1. Sg.","Perfekt","Supinum","Bedeutung"],"rows":[
+      ["mittere","mittō","mīsī","missum","schicken"],
+      ["dīcere","dīcō","dīxī","dictum","sagen"],
+      ["dūcere","dūcō","dūxī","ductum","führen"],
+      ["scrībere","scrībō","scrīpsī","scrīptum","schreiben"],
+      ["vincere","vincō","vīcī","victum","siegen"],
+      ["vīvere","vīvō","vīxī","vīctum","leben"],
+      ["agere","agō","ēgī","āctum","treiben"],
+      ["cadere","cadō","cecidī","cāsum","fallen"],
+      ["caedere","caedō","cecīdī","caesum","fällen"],
+      ["currere","currō","cucurrī","cursum","laufen"],
+      ["petere","petō","petīvī","petītum","aufsuchen"],
+      ["quaerere","quaerō","quaesīvī","quaesītum","suchen"],
+      ["pōnere","pōnō","posuī","positum","setzen"],
+      ["gerere","gerō","gessī","gestum","tragen"],
+      ["legere","legō","lēgī","lēctum","lesen"],
+      ["emere","emō","ēmī","ēmptum","kaufen"],
+      ["tollere","tollō","sustulī","sublātum","aufheben"],
+      ["tangere","tangō","tetigī","tāctum","berühren"],
+      ["pellere","pellō","pepulī","pulsum","stoßen"],
+      ["parcere","parcō","pepercī","parsum","schonen"],
+      ["crēdere","crēdō","crēdidī","crēditum","glauben"],
+      ["reddere","reddō","reddidī","redditum","zurückgeben"],
+      ["trādere","trādō","trādidī","trāditum","übergeben"],
+      ["relinquere","relinquō","relīquī","relictum","zurücklassen"],
+      ["frangere","frangō","frēgī","frāctum","brechen"],
+      ["fundere","fundō","fūdī","fūsum","gießen"],
+      ["cōgere","cōgō","coēgī","coāctum","zusammentreiben"],
+      ["cognōscere","cognōscō","cognōvī","cognitum","kennenlernen"],
+      ["crēscere","crēscō","crēvī","crētum","wachsen"],
+      ["discere","discō","didicī","–","lernen"],
+      ["poscere","poscō","poposcī","–","fordern"],
+      ["regere","regō","rēxī","rēctum","lenken"],
+      ["surgere","surgō","surrēxī","surrēctum","sich erheben"],
+      ["trahere","trahō","trāxī","tractum","ziehen"],
+      ["claudere","claudō","clausī","clausum","schließen"],
+      ["cēdere","cēdō","cessī","cessum","gehen"]
+    ]},
+    {"title":"gemischte Konjugation","corner":"Infinitiv","columns":["1. Sg.","Perfekt","Supinum","Bedeutung"],"rows":[
+      ["capere","capiō","cēpī","captum","fassen"],
+      ["facere","faciō","fēcī","factum","machen"],
+      ["iacere","iaciō","iēcī","iactum","werfen"],
+      ["fugere","fugiō","fūgī","fugitum","fliehen"],
+      ["cupere","cupiō","cupīvī","cupītum","wünschen"],
+      ["rapere","rapiō","rapuī","raptum","rauben"]
+    ]},
+    {"title":"i-Konjugation","corner":"Infinitiv","columns":["1. Sg.","Perfekt","Supinum","Bedeutung"],"rows":[
+      ["venīre","veniō","vēnī","ventum","kommen"],
+      ["aperīre","aperiō","aperuī","apertum","öffnen"],
+      ["sentīre","sentiō","sēnsī","sēnsum","fühlen"]
+    ]}
+  ]}
+]

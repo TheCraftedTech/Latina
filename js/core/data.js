@@ -16,6 +16,7 @@ export const DATA_FILES = {
   participial: 'data/exercises/participial.json',
   questions: 'data/exercises/questions.json',
   topics: 'data/grammar/topics.json',
+  irregular: 'data/grammar/irregular.json',
   pdfs: 'data/exercises/pdfs.json',
   // Zusätzliche Übungswörter, erzeugt von tools/derive_practice_words.mjs.
   nounsExtra: 'data/nouns/nouns-extra.json',
@@ -26,7 +27,7 @@ export const DATA_FILES = {
 // Diese Wortdaten stehen mit Längenzeichen da; ist die Anzeige aus, werden sie beim Laden entfernt.
 // Sätze und Erklärtexte bleiben, wie sie geschrieben sind.
 const WORD_DATA = new Set([
-  'paradigms', 'verbs', 'deponents', 'declensions', 'nouns', 'adjectives', 'pronouns', 'vocabulary', 'questions',
+  'paradigms', 'verbs', 'deponents', 'declensions', 'nouns', 'adjectives', 'pronouns', 'vocabulary', 'questions', 'irregular',
   'nounsExtra', 'verbsExtra', 'adjectivesExtra'
 ]);
 
