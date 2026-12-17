@@ -2,6 +2,7 @@
 import { h, clear, chipGroup } from '../ui/dom.js';
 import { pageHead } from '../ui/page.js';
 import { cardsView } from '../print/cards.js';
+import { testView } from '../print/vocab-test.js';
 import { loadDictionary } from '../grammar/dictionary.js';
 import { pickCards, rate, boxCounts, BOXES } from '../games/leitner.js';
 import { parseList, resolveList, lessonCards, MAX_WORDS } from '../core/lesson.js';
@@ -61,7 +62,8 @@ function trainer(data, store, entries) {
               'div',
               { class: 'button-row' },
               h('button', { type: 'button', class: 'button primary big', id: 'trainer-start', onclick: () => round(cards) }, `${Math.min(ROUND, cards.length)} Karten üben`),
-              h('button', { type: 'button', class: 'button big', id: 'trainer-print', onclick: () => printable(cards) }, 'Kärtchen drucken')
+              h('button', { type: 'button', class: 'button big', id: 'trainer-print', onclick: () => printable(cards, cardsView) }, 'Kärtchen drucken'),
+              h('button', { type: 'button', class: 'button big', id: 'trainer-test', onclick: () => printable(cards, testView) }, 'Vokabeltest')
             )
           ]
         : h('p', { class: 'hint' }, state.set === 'own' ? 'Trage oben die Vokabeln ein, je Zeile ein Wort (Grundform, z. B. „porta“). Eigene Bedeutung: „porta = die Tür“.' : 'Keine Wörter in dieser Auswahl.'),
@@ -70,7 +72,7 @@ function trainer(data, store, entries) {
     );
   }
 
-  function printable(cards) {
+  function printable(cards, printView) {
     keyHandler = null;
     // Eine ganze Wortart wäre ein Stapel Papier: höchstens so viele wie eine Lektion.
     const chosen = cards.slice(0, MAX_WORDS);
@@ -78,7 +80,8 @@ function trainer(data, store, entries) {
     clear(
       stage,
       cards.length > chosen.length ? h('p', { class: 'hint no-print' }, `Die ersten ${MAX_WORDS} von ${cards.length} Wörtern.`) : null,
-      cardsView(chosen, {
+      printView(chosen, {
+        title: state.set === 'own' ? 'Eigene Liste' : state.set === 'kind' ? state.kind : `Häufigste Wörter, Paket ${state.pack + 1}`,
         onBack: () => {
           options.hidden = false;
           overview();

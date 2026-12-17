@@ -42,6 +42,12 @@ nichts hochgeladen.
 Aus einer Lektion („Kärtchen“) oder aus dem Vokabeltrainer („Kärtchen drucken“): 8 oder 16 je
 A4-Blatt, beidseitig (an der langen Kante wenden) oder als Streifen zum Falten.
 
+### Vokabeltest
+
+An derselben Stelle: ein Test zum Ausdrucken mit Namenszeile, Punkten und Note, Latein → Deutsch,
+Deutsch → Latein oder gemischt, für eine oder zwei Gruppen. Gruppe A und B bekommen dieselben
+Wörter in anderer Reihenfolge; Lösungsblätter sind auf Wunsch dabei.
+
 ### Formenbildung
 
 Gespeichert sind nur die Stammformen (z. B. `mitto, mittere, misi, missum`). Alle Formen bildet

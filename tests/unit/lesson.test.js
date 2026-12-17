@@ -6,6 +6,7 @@ import { loadData, practiceData, lessonCoverage } from '../../js/core/data.js';
 import { buildLexicon } from '../../js/grammar/lexicon.js';
 import { buildIndex } from '../../js/grammar/big-lexicon.js';
 import { cardPages } from '../../js/print/cards.js';
+import { vocabTests } from '../../js/print/vocab-test.js';
 
 const read = (path) => readFile(new URL(`../../${path}`, import.meta.url), 'utf8');
 const data = await loadData(async (path) => JSON.parse(await read(path)));
@@ -72,4 +73,21 @@ test('Kärtchen zum Falten: Wort und Bedeutung nebeneinander', () => {
   const pages = cardPages(cards, { size: 'klein', mode: 'falten' });
   assert.deepEqual(pages.map((page) => page.length), [16, 4]);
   assert.deepEqual(pages[0].slice(0, 2).map((f) => [f.side, f.card.la]), [['la', 'l0'], ['de', 'l0']]);
+});
+
+test('Vokabeltest: beide Gruppen mit denselben Wörtern in anderer Reihenfolge', () => {
+  const cards = Array.from({ length: 30 }, (_, i) => ({ la: `l${i}`, de: `d${i}` }));
+  for (let seed = 1; seed <= 20; seed += 1) {
+    const [a, b] = vocabTests(cards, { direction: 'mix', count: 15, groups: 2, seed });
+    assert.deepEqual([a.group, b.group], ['A', 'B']);
+    assert.equal(a.items.length, 15);
+    const key = (test) => test.items.map((i) => `${i.question}=${i.answer}`);
+    assert.deepEqual(key(a).sort(), key(b).sort());
+    assert.notDeepEqual(key(a), key(b));
+    assert.equal(a.items.filter((i) => i.from === 'de').length, 7);
+    for (const item of a.items) assert.match(item.question, item.from === 'la' ? /^l/ : /^d/);
+  }
+  const [only] = vocabTests(cards.slice(0, 4), { direction: 'de', count: 0, groups: 1 });
+  assert.equal(only.group, '');
+  assert.equal(only.items.length, 4);
 });

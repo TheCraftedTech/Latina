@@ -56,7 +56,7 @@ export function render(ctx, { args } = {}) {
         '„Wörter“ → „Lektionen“: Name eintragen, je Zeile ein Wort. Mit „porta = die Tür“ gilt die Bedeutung aus eurem Buch.',
         '„Lektion öffnen“, dann den Link über das Symbol neben der Überschrift kopieren. Die Wörter stehen im Link selbst.',
         '„In Übungen verwenden“ lenkt Übungen, Spiele und Arbeitsblätter auf diese Wörter; „Lektion aufheben“ stellt es zurück.',
-        '„Kärtchen“ druckt Vokabelkärtchen zum Ausschneiden.'
+        '„Kärtchen“ druckt Vokabelkärtchen zum Ausschneiden, „Vokabeltest“ einen Test für Gruppe A und B mit Lösungen.'
       ]),
       h('p', {}, h('a', { class: 'button', href: '#/woerter/lektion' }, 'Zu den Lektionen'))
     ),

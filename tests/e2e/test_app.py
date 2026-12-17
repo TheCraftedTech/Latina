@@ -301,6 +301,25 @@ class AppTest(unittest.TestCase):
         expect(page.locator(".vcard.la")).to_have_count(50)
         self.assertEqual(self.errors, [])
 
+    def test_vocabulary_test_sheet(self):
+        words = "porta%3Brex%3Bamare%3Bvia%3Bbellum%3Bservus%3Bdonum%3Bmonere%3Bamica"
+        page = self.open(f"#/woerter/lektion?n=Lektion+3&w={words}")
+        page.click("#lesson-print-test")
+        expect(page.locator(".vtest")).to_have_count(4)
+        expect(page.locator(".vtest h2").first).to_have_text("Vokabeltest · Lektion 3 · Gruppe A")
+        expect(page.locator(".vtest.solved tbody tr")).to_have_count(18)
+        pdf = page.pdf(format="A4", prefer_css_page_size=True)
+        self.assertEqual(len(re.findall(rb"/Type\s*/Page\b", pdf)), 4)
+        page.get_by_role("button", name="Eine", exact=True).click()
+        page.get_by_role("button", name="Nein").click()
+        page.get_by_role("button", name="Deutsch → Latein").click()
+        expect(page.locator(".vtest")).to_have_count(1)
+        expect(page.locator(".vtest tbody")).to_contain_text("das Tor")
+        self.assertNotIn("porta", page.locator(".vtest tbody").inner_text())
+        page.get_by_role("button", name="Zurück").click()
+        expect(page.locator(".lesson-table tbody tr")).to_have_count(9)
+        self.assertEqual(self.errors, [])
+
     def test_offline_switch(self):
         page = self.open("#/hilfe/offline", workers="allow", clock=False)
         state = page.locator("#offline-state")

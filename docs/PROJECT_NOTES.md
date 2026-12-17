@@ -25,6 +25,7 @@ Stand: 17.12.2026
 - Lektionspakete (`#/woerter/lektion`): Name und Wörter stehen in der Adresse (höchstens 200);
   eine aktive Lektion lenkt die Wortauswahl der Übungen, mit Hinweis und „Lektion aufheben“.
 - Vokabelkärtchen (`js/print/cards.js`) aus Lektion und Vokabeltrainer, höchstens 200 auf einmal.
+- Vokabeltest (`js/print/vocab-test.js`) aus Lektion und Vokabeltrainer.
 - Spiele: Tauziehen, Paare finden, Formenwürfel.
 - Arbeitsblätter mit Lösungsblatt, sieben fertige PDFs, Druckvermerk „© TheCraftedTech“.
 - Fortschritt, Einstellungen und Karteikasten in `localStorage`.

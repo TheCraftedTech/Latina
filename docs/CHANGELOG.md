@@ -2,6 +2,7 @@
 
 ## 1.3.0 – 17.12.2026
 
+- Vokabeltest zum Ausdrucken: Gruppe A und B, drei Richtungen, Lösungsblätter
 - Lektionspakete: eigene Wörterliste zusammenstellen, als Link weitergeben, auf dem Gerät
   speichern, drucken; im Vokabeltrainer und in Übungen, Spielen und Arbeitsblättern verwenden
 - Eigene Liste im Vokabeltrainer: eigene Bedeutungen mit „=“, auch Wörter aus dem großen

@@ -387,3 +387,13 @@ a.word-row:hover { background: var(--surface); }
 .vcard .latin, .vcard.de p { font-size: var(--step-1); }
 .klein .vcard .latin, .klein .vcard.de p { font-size: var(--step-0); }
 .vcard-kind { font-size: var(--step--1); color: var(--ink-soft); }
+
+/* Vokabeltest */
+.sheet.vtest { margin-bottom: var(--space-4); }
+.vtest-table { width: 100%; border-collapse: collapse; }
+.vtest-table td, .vtest-table th { text-align: left; font-weight: 400; padding: var(--space-1) var(--space-2); height: 2.2rem; vertical-align: bottom; }
+.vtest-table th { width: 42%; overflow-wrap: anywhere; }
+.vtest-table .vtest-nr { width: 2.5rem; color: #555; }
+.vtest-table td:last-child { border-bottom: 1px solid #555; }
+.vtest.solved td:last-child { border-bottom-color: #bbb; font-weight: 600; }
+.vtest-score { margin-top: var(--space-5); text-align: right; white-space: pre; }
