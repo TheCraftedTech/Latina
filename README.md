@@ -12,7 +12,7 @@ Datenbank. Auf Wunsch wird sie auf dem Gerät gespeichert und läuft dann ohne I
 | --- | --- |
 | **Unterricht** | Thema wählen, „Übung starten“. Nummerierte Fortschrittsleiste, sofortige Rückmeldung mit Erklärung, Ergebnisübersicht. |
 | **Übungen** | Multiple Choice, Zuordnen, Verbinden, Lückentext, Tabelle vervollständigen, Fehler finden, Tabelle zusammensetzen. |
-| **Grammatik** | Vierzehn Themen mit Tabellen, darunter eine Seite mit Merksprüchen und Eselsbrücken. |
+| **Grammatik** | Fünfzehn Themen mit Tabellen, darunter eine Seite mit Merksprüchen und Eselsbrücken. |
 | **Wörter** | Irgendeine Form eines lateinischen Wortes eintippen („tulerunt“, „corporibus“) und sofort alle Tabellen sehen. Über 41 000 Wörter; unbekannte werden nach den Regeln gebeugt und als Vermutung gekennzeichnet. |
 | **Stammformen selbst eingeben** | Stammformen aus dem Lehrbuch eintippen, alle Tabellen bekommen. |
 | **Vokabeltrainer** | Karteikasten mit fünf Fächern; häufigste Wörter, eine Wortart oder eine eigene Lektionsliste. |
@@ -23,7 +23,8 @@ Datenbank. Auf Wunsch wird sie auf dem Gerät gespeichert und läuft dann ohne I
 
 Dazu kommen eigene Übungen zu **Partizipien** (PPA, PPP, PFA: erkennen, übersetzen, KNG,
 Tabellen) und zum **AcI** (20 feste Sätze: Satzteile bestimmen, ergänzen, übersetzen,
-Zeitverhältnis). Beides gehört nicht zu „Alles gemischt“.
+Zeitverhältnis). Außerdem **Relativsätze** (21 feste Sätze: Form wählen, Kasus und Bezugswort
+bestimmen) und **ille, iste, ipse, idem**. Dieser spätere Stoff gehört nicht zu „Alles gemischt“.
 
 Übungen und Spiele laufen wahlweise mit dem Grundwortschatz oder mit dem großen Wortschatz
 (rund 900 Verben, Nomen und Adjektive). Für die Verbaufgaben stellt die Lehrkraft ein, was die

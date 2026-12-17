@@ -4,6 +4,7 @@ import { loadTestData } from './helpers.js';
 import { TOPICS, TYPES } from '../../js/exercises/catalog.js';
 import { buildSession, resolveSelection, solutionText, spreadSolutions, GENERATORS } from '../../js/exercises/session.js';
 import { createRandom } from '../../js/core/random.js';
+import { pronounForms } from '../../js/exercises/generators/pronouns.js';
 import { vocabularyCards, sameMeaning } from '../../js/exercises/generators/vocabulary.js';
 import { participlesOf, participleMeaning } from '../../js/exercises/generators/participles.js';
 import { createStore, STORAGE_KEY } from '../../js/core/storage.js';
@@ -243,4 +244,28 @@ test('Vokabeln: Wörter der Lektion mit eigenen Bedeutungen, sonst Übungswortsc
   assert.ok(!sameMeaning('der König', 'der Krieg'));
   const few = vocabularyCards(data, { lesson: { cards: cards.slice(0, 3) } });
   assert.ok(few.length > 50);
+});
+
+test('Relativsätze: jede Lösung steht genau so in der Tabelle von qui, quae, quod', () => {
+  const forms = pronounForms(data, 'qui');
+  const seen = new Set();
+  for (const s of data.relative.sentences) {
+    const entry = forms.find((e) => e.case === s.case && e.number === s.number && e.gender === s.gender);
+    assert.equal(s.answer, entry.form, `${s.before} ${s.answer} ${s.after}`);
+    assert.ok(s.before.includes(s.noun), s.noun);
+    seen.add(`${s.case} ${s.number}`);
+  }
+  // Jeder Fall kommt in Singular und Plural vor.
+  assert.equal(seen.size, 10);
+});
+
+test('Pronomenbestimmung: falsche Antworten passen nicht zur Form', () => {
+  for (let seed = 1; seed <= 100; seed += 1) {
+    for (const q of buildSession({ topic: 'demonstrativ', type: 'mc', count: 8 }, data, SETTINGS[0], createRandom(seed))) {
+      if (!q.latin) continue;
+      const id = q.context.replace('von ', '').split(',')[0];
+      const possible = pronounForms(data, id).filter((e) => e.form === q.latin).map((e) => e.label);
+      assert.deepEqual(q.options.filter((o) => possible.includes(o)), [q.options[q.answer]], `${q.latin} ${id}`);
+    }
+  }
 });

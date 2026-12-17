@@ -2,6 +2,7 @@
 
 ## 1.3.0 – 17.12.2026
 
+- Übungen zu Relativsätzen (mit Erklärseite) und zu ille, iste, ipse, idem
 - Neues Thema „Vokabeln“: Auswählen, Zuordnen, Verbinden, Tauziehen und Paare finden mit den
   Wörtern der Lektion und euren Bedeutungen
 - Grundformen überall ausgeschrieben („porta, portae f.“ statt „porta -ae f.“), Verben immer mit

@@ -6,7 +6,8 @@ Stand: 17.12.2026
 
 - Sieben Übungsarten (A–G) für die Themen Personalendungen, Konjugationen, esse/posse,
   Deklinationen, Kasus, Pronomen, hic, Adjektive, Präpositionen, Wortarten, Satzglieder,
-  Partizipien, AcI. Die beiden letzten sind späterer Stoff und fehlen in „Alles gemischt“.
+  Partizipien, AcI, Relativsätze, ille/iste/ipse/idem, Vokabeln. Partizipien, AcI, Relativsätze
+  und die Demonstrativpronomen fehlen als späterer Stoff in „Alles gemischt“.
 - Thema „Vokabeln“: Karten der aktiven Lektion (ab 4 mit Bedeutung), sonst der Übungswortschatz.
 - Partizipien: Formen aus der Formen-Maschine; Passivpartizip nur bei Verben mit Passiv.
   AcI: 20 Sätze in `data/exercises/aci.json` mit falschen Antworten zu jedem Satz.
@@ -17,7 +18,7 @@ Stand: 17.12.2026
   Passiv nur bei Verben aus `tools/vocab/passive-verbs.txt`; Konjunktiv wird bestimmt und gebildet,
   nicht übersetzt.
 - Wortschatz wählbar: Grundwortschatz (78 Wörter) oder groß (913 Verben, Nomen, Adjektive).
-- Grammatik: vierzehn Themen, Merksprüche.
+- Grammatik: fünfzehn Themen, Merksprüche.
 - Wörter: ein Eingabefeld für irgendeine Form; vollständige Tabellen sofort darunter. Gesuchte
   Form markiert, Adresse enthält die Suche (teilbar).
 - Großes Formenverzeichnis mit 41 050 Wörtern (`data/lexicon/lexicon.txt`, 1,5 MB, erst beim
@@ -39,7 +40,7 @@ Stand: 17.12.2026
 - Arbeitsblätter „Tabelle“ und Spiele fragen nur den Indikativ Aktiv ab (alle Zeiten).
 - Die Übungen nutzen für den großen Wortschatz nur Wörter, deren Formen die einfachen
   Übungsregeln exakt bilden: keine i-Stämme, Deponentien oder unregelmäßigen Wörter.
-- ille, iste, ipse, idem, qui und quis haben Tabellen, aber keine Übungen.
+- quis, quid (Fragepronomen) hat Tabellen, aber keine Übungen.
 - Eine Lektion wirkt in Übungen nur mit Verben, Nomen und Adjektiven der Übungsdaten; eigene
   Bedeutungen und übrige Wörter erscheinen nur in der Liste und im Vokabeltrainer. Unter 2 Verben,
   3 Nomen oder 2 Adjektiven kommen für diese Wortart die üblichen Wörter.
@@ -55,8 +56,8 @@ Stand: 17.12.2026
 - Die deutschen Bedeutungen und die deutschen Verbformen (`tools/vocab/`) sind eigene
   Formulierungen und noch nicht von einer Lehrkraft geprüft.
 - Die Merksprüche wurden aus dem Gedächtnis formuliert; bitte gegenlesen.
-- Die AcI-Sätze, ihre Übersetzungen und die Erklärseiten zu Partizipien und AcI sind neu
-  geschrieben und noch nicht von einer Lehrkraft geprüft.
+- Die AcI- und Relativsätze, ihre Übersetzungen und die Erklärseiten zu Partizipien, AcI und
+  Relativsätzen sind neu geschrieben und noch nicht von einer Lehrkraft geprüft.
 - Deutsche Bedeutungen im großen Verzeichnis stammen ungeprüft aus dem deutschen Wiktionary und
   fehlen bei den meisten Wörtern (rund 8 000 von 41 000 haben eine).
 - Rund 100 Wörter fehlen, weil sie sich nicht fehlerfrei bilden lassen (z. B. Zusammensetzungen
@@ -84,6 +85,6 @@ Stand: 17.12.2026
 
 ## Nächste sinnvolle Schritte
 
-1. Deutsche Bedeutungen, Verbformen, Merksprüche und AcI-Sätze von einer Lehrkraft gegenlesen lassen.
+1. Deutsche Bedeutungen, Verbformen, Merksprüche, AcI- und Relativsätze von einer Lehrkraft gegenlesen lassen.
 2. Kärtchen einmal wirklich beidseitig drucken (Passgenauigkeit hängt vom Drucker ab).
 3. Auf echter Tafel und echtem iPad ausprobieren (bisher nur automatisiert in Edge getestet).

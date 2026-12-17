@@ -43,7 +43,7 @@ function printButton() {
 const GROUPS = [
   ['Das Verb', ['personen', 'personalendungen', 'konjugationen', 'esse', 'partizipien']],
   ['Nomen und Begleiter', ['deklinationen', 'kasus', 'hic', 'adjektive']],
-  ['Der Satz', ['praepositionen', 'wortarten', 'satzglieder', 'aci', 'merksaetze']]
+  ['Der Satz', ['praepositionen', 'wortarten', 'satzglieder', 'relativ', 'aci', 'merksaetze']]
 ];
 
 /** Kapitel nach Gebieten; Unbekanntes landet in der letzten Gruppe. */

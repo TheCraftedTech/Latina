@@ -146,3 +146,9 @@ Singular -e.
 `praed`, `akk`, `inf`, `obj`, `praedn`, `adv`), `de`, `time` (`gleich` oder `vor`), zwei falsche
 Übersetzungen (`wrong`) und falsche Formen für Akkusativ (`akk`) und Infinitiv (`inf`). Ein neuer
 Satz braucht genau einen Subjektsakkusativ, einen Infinitiv und ein Prädikat; die Tests prüfen das.
+
+## Relativsätze
+
+`data/exercises/relative.json`: je Satz `before`, `answer` (das Pronomen), `after`, `de`, `noun`
+(Bezugswort), `gender`, `number`, `case`. Ein Test prüft, dass `answer` genau die Form aus der
+Tabelle von *qui, quae, quod* ist.

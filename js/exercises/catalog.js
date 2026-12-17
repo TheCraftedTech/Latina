@@ -30,6 +30,8 @@ export const TOPICS = [
   // „advanced“: späterer Stoff, gehört nicht zu „Alles gemischt“.
   { id: 'partizipien', title: 'Partizipien', types: ['mc', 'assign', 'connect', 'cloze', 'table', 'errors', 'build'], advanced: true },
   { id: 'aci', title: 'AcI', types: ['mc', 'assign', 'connect', 'cloze'], advanced: true },
+  { id: 'relativ', title: 'Relativsätze', types: ['mc', 'cloze', 'assign', 'connect', 'table', 'errors', 'build'], advanced: true },
+  { id: 'demonstrativ', title: 'ille, ipse, idem', types: ['mc', 'assign', 'connect', 'table', 'errors', 'build'], advanced: true },
   { id: 'alles', title: 'Alles gemischt', types: ['mc', 'assign', 'connect', 'cloze', 'table', 'errors', 'build'] }
 ];
 

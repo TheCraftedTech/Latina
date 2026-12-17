@@ -1,0 +1,25 @@
+{
+  "sentences": [
+    {"before": "Servus,", "answer": "qui", "after": "laborat, fessus est.", "de": "Der Sklave, der arbeitet, ist müde.", "noun": "Servus", "gender": "m", "number": "sg", "case": "nom"},
+    {"before": "Puella,", "answer": "quae", "after": "cantat, amica mea est.", "de": "Das Mädchen, das singt, ist meine Freundin.", "noun": "Puella", "gender": "f", "number": "sg", "case": "nom"},
+    {"before": "Donum,", "answer": "quod", "after": "in mensa est, pulchrum est.", "de": "Das Geschenk, das auf dem Tisch liegt, ist schön.", "noun": "Donum", "gender": "n", "number": "sg", "case": "nom"},
+    {"before": "Puella,", "answer": "quam", "after": "Marcus videt, ridet.", "de": "Das Mädchen, das Marcus sieht, lacht.", "noun": "Puella", "gender": "f", "number": "sg", "case": "akk"},
+    {"before": "Servus,", "answer": "quem", "after": "dominus vocat, venit.", "de": "Der Sklave, den der Herr ruft, kommt.", "noun": "Servus", "gender": "m", "number": "sg", "case": "akk"},
+    {"before": "Templum,", "answer": "quod", "after": "videmus, magnum est.", "de": "Der Tempel, den wir sehen, ist groß.", "noun": "Templum", "gender": "n", "number": "sg", "case": "akk"},
+    {"before": "Amicus,", "answer": "cuius", "after": "pater senator est, adest.", "de": "Der Freund, dessen Vater Senator ist, ist da.", "noun": "Amicus", "gender": "m", "number": "sg", "case": "gen"},
+    {"before": "Femina,", "answer": "cuius", "after": "filius dormit, tacet.", "de": "Die Frau, deren Sohn schläft, schweigt.", "noun": "Femina", "gender": "f", "number": "sg", "case": "gen"},
+    {"before": "Puer,", "answer": "cui", "after": "pater donum dat, gaudet.", "de": "Der Junge, dem der Vater ein Geschenk gibt, freut sich.", "noun": "Puer", "gender": "m", "number": "sg", "case": "dat"},
+    {"before": "Ancilla,", "answer": "cui", "after": "domina epistulam dat, ad forum currit.", "de": "Die Magd, der die Herrin einen Brief gibt, läuft zum Forum.", "noun": "Ancilla", "gender": "f", "number": "sg", "case": "dat"},
+    {"before": "Gladius,", "answer": "quo", "after": "miles pugnat, novus est.", "de": "Das Schwert, mit dem der Soldat kämpft, ist neu.", "noun": "Gladius", "gender": "m", "number": "sg", "case": "abl"},
+    {"before": "Villa, in", "answer": "qua", "after": "habitamus, magna est.", "de": "Das Landhaus, in dem wir wohnen, ist groß.", "noun": "Villa", "gender": "f", "number": "sg", "case": "abl"},
+    {"before": "Servi,", "answer": "qui", "after": "laborant, fessi sunt.", "de": "Die Sklaven, die arbeiten, sind müde.", "noun": "Servi", "gender": "m", "number": "pl", "case": "nom"},
+    {"before": "Puellae,", "answer": "quae", "after": "cantant, rident.", "de": "Die Mädchen, die singen, lachen.", "noun": "Puellae", "gender": "f", "number": "pl", "case": "nom"},
+    {"before": "Dona,", "answer": "quae", "after": "pater portat, pulchra sunt.", "de": "Die Geschenke, die der Vater trägt, sind schön.", "noun": "Dona", "gender": "n", "number": "pl", "case": "akk"},
+    {"before": "Servi,", "answer": "quos", "after": "dominus vocat, veniunt.", "de": "Die Sklaven, die der Herr ruft, kommen.", "noun": "Servi", "gender": "m", "number": "pl", "case": "akk"},
+    {"before": "Feminae,", "answer": "quas", "after": "videmus, in foro stant.", "de": "Die Frauen, die wir sehen, stehen auf dem Forum.", "noun": "Feminae", "gender": "f", "number": "pl", "case": "akk"},
+    {"before": "Pueri,", "answer": "quorum", "after": "pater abest, tristes sunt.", "de": "Die Jungen, deren Vater nicht da ist, sind traurig.", "noun": "Pueri", "gender": "m", "number": "pl", "case": "gen"},
+    {"before": "Puellae,", "answer": "quarum", "after": "mater cantat, tacent.", "de": "Die Mädchen, deren Mutter singt, schweigen.", "noun": "Puellae", "gender": "f", "number": "pl", "case": "gen"},
+    {"before": "Amici,", "answer": "quibus", "after": "epistulam scribo, Romae sunt.", "de": "Die Freunde, denen ich einen Brief schreibe, sind in Rom.", "noun": "Amici", "gender": "m", "number": "pl", "case": "dat"},
+    {"before": "Verba,", "answer": "quibus", "after": "senator populum movet, bona sunt.", "de": "Die Worte, mit denen der Senator das Volk bewegt, sind gut.", "noun": "Verba", "gender": "n", "number": "pl", "case": "abl"}
+  ]
+}

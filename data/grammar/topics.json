@@ -184,6 +184,20 @@
     ]
   },
   {
+    "id": "relativ",
+    "title": "Relativsätze",
+    "summary": "Das Relativpronomen qui, quae, quod richtig wählen.",
+    "practice": "relativ",
+    "blocks": [
+      {"type": "p", "text": "Ein Relativsatz beschreibt ein Wort des Hauptsatzes näher: das Bezugswort. Er beginnt mit dem Relativpronomen qui, quae, quod (der, die, das)."},
+      {"type": "tip", "text": "Genus und Numerus vom Bezugswort – den Kasus gibt der Relativsatz an."},
+      {"type": "table", "source": {"kind": "pronoun", "id": "qui"}},
+      {"type": "h", "text": "So findest du die richtige Form"},
+      {"type": "list", "ordered": true, "items": ["Suche das Bezugswort: Welches Genus und welchen Numerus hat es?", "Frage im Relativsatz nach dem Kasus: Wer? Wessen? Wem? Wen? Womit?", "Lies die Form in der Tabelle ab."]},
+      {"type": "examples", "items": [{"la": "Puella, quae cantat, ridet.", "de": "Das Mädchen, das singt, lacht. (quae ist Subjekt: Nominativ)"}, {"la": "Puella, quam Marcus videt, ridet.", "de": "Das Mädchen, das Marcus sieht, lacht. (quam ist Objekt: Akkusativ)"}, {"la": "Puer, cui pater donum dat, gaudet.", "de": "Der Junge, dem der Vater ein Geschenk gibt, freut sich. (Dativ)"}, {"la": "Amicus, cuius pater senator est, adest.", "de": "Der Freund, dessen Vater Senator ist, ist da. (Genitiv)"}]}
+    ]
+  },
+  {
     "id": "aci",
     "title": "AcI: Akkusativ mit Infinitiv",
     "summary": "Der Akkusativ mit Infinitiv und sein „dass“-Satz.",

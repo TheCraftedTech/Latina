@@ -20,7 +20,7 @@ SEED = 424242
 FIXED_CLOCK = f"Date.now = () => {SEED};"
 
 ROUTES = [
-    "#/", "#/grammatik", "#/grammatik/konjugationen", "#/grammatik/partizipien", "#/grammatik/aci", "#/grammatik/kasus", "#/grammatik/tabellen",
+    "#/", "#/grammatik", "#/grammatik/konjugationen", "#/grammatik/partizipien", "#/grammatik/aci", "#/grammatik/relativ", "#/grammatik/kasus", "#/grammatik/tabellen",
     "#/grammatik/woerter", "#/grammatik/wort/fero", "#/grammatik/merksaetze",
     "#/woerter", "#/woerter/fero", "#/woerter/acer", "#/woerter/civis", "#/woerter/pronomen-ille",
     "#/woerter/formen", "#/woerter/trainer", "#/woerter/lektion", "#/hilfe/offline",
@@ -35,7 +35,7 @@ SESSIONS = [
     ("personalendungen", "cloze"), ("konjugationen", "table"), ("deklinationen", "errors"),
     ("esse", "build"), ("kasus", "mixed"), ("pronomen", "mixed"), ("hic", "mixed"), ("adjektive", "mixed"),
     ("praepositionen", "mixed"), ("wortarten", "mixed"), ("satzglieder", "mixed"), ("alles", "mixed"),
-    ("vokabeln", "mixed"), ("partizipien", "mixed"), ("partizipien", "table"), ("aci", "mixed"), ("aci", "assign"),
+    ("vokabeln", "mixed"), ("relativ", "mixed"), ("demonstrativ", "table"), ("partizipien", "mixed"), ("partizipien", "table"), ("aci", "mixed"), ("aci", "assign"),
 ]
 
 BUILD_QUESTIONS = """async ({ topic, type, count, seed }) => {
