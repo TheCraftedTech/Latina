@@ -122,7 +122,8 @@ export function createStore(storage) {
       return structuredClone(state);
     },
     reset() {
-      state = { ...emptyState(), settings: state.settings };
+      // Lektionen sind angelegtes Material, kein Fortschritt.
+      state = { ...emptyState(), settings: state.settings, lessons: state.lessons };
       save();
     }
   };

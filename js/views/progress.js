@@ -106,7 +106,7 @@ export function render({ data, store }) {
         h(
           'div',
           { class: 'notice' },
-          h('p', {}, 'Alle Ergebnisse und der Verlauf auf diesem Gerät werden gelöscht. Das lässt sich nicht rückgängig machen.'),
+          h('p', {}, 'Alle Ergebnisse, der Verlauf und die Karteikästen des Vokabeltrainers auf diesem Gerät werden gelöscht. Lektionen und Einstellungen bleiben. Das lässt sich nicht rückgängig machen.'),
           h(
             'div',
             { class: 'button-row' },

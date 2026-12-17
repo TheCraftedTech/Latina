@@ -115,6 +115,7 @@ test('Fortschritt wird gespeichert und wiederhergestellt', () => {
   store.recordSession({ topic: 'kasus', type: 'mc', total: 2, correct: 1 });
   store.updateSettings({ tenses: ['praesens', 'perfekt'] });
   store.markRead('kasus');
+  store.saveLesson({ name: 'Lektion 1', items: [] });
 
   const restored = createStore(storage).snapshot();
   assert.deepEqual(restored.totals, { answered: 2, correct: 1, sessions: 1 });
@@ -127,6 +128,7 @@ test('Fortschritt wird gespeichert und wiederhergestellt', () => {
   const cleared = createStore(storage).snapshot();
   assert.equal(cleared.totals.answered, 0);
   assert.deepEqual(cleared.settings.tenses, ['praesens', 'perfekt'], 'Einstellungen bleiben');
+  assert.equal(cleared.lessons.length, 1, 'Lektionen bleiben');
 });
 
 test('kaputter oder gesperrter Speicher stört nicht', () => {
