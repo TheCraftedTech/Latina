@@ -25,6 +25,7 @@ ROUTES = [
     "#/woerter", "#/woerter/fero", "#/woerter/acer", "#/woerter/civis", "#/woerter/pronomen-ille",
     "#/woerter/formen", "#/woerter/trainer", "#/woerter/lektion", "#/hilfe/offline",
     "#/uebungen", "#/unterricht", "#/spiele", "#/spiele/tauziehen", "#/spiele/paare", "#/spiele/wuerfel",
+    "#/spiele/quizwand", "#/spiele/detektiv", "#/spiele/sortieren", "#/spiele/los",
     "#/arbeitsblaetter", "#/fortschritt", "#/hilfe",
     "#/uebung?thema=konjugationen&art=table&n=3",
 ]
@@ -325,6 +326,60 @@ class AppTest(unittest.TestCase):
         self.assertNotIn("porta", page.locator(".vtest tbody").inner_text())
         page.get_by_role("button", name="Zurück").click()
         expect(page.locator(".lesson-table tbody tr")).to_have_count(9)
+        self.assertEqual(self.errors, [])
+
+    def test_quiz_wall(self):
+        page = self.open("#/spiele/quizwand")
+        page.click("#quiz-start")
+        tiles = page.locator(".quiz-tile")
+        expect(tiles).to_have_count(16)
+        page.locator('[data-tile="0-0"]').click()
+        page.locator('[data-option="1"]').click()
+        page.get_by_role("button", name="Zurück zur Wand").click()
+        expect(page.locator('[data-tile="0-0"]')).to_be_disabled()
+        expect(page.locator(".session-count")).to_contain_text("Team Remus wählt")
+        self.assertEqual(self.errors, [])
+
+    def test_sentence_detective(self):
+        page = self.open("#/spiele/detektiv")
+        parts = page.locator(".detective-part")
+        page.locator('[data-role="praedikat"]').click()
+        for index in range(parts.count()):
+            parts.nth(index).click()
+        page.click("#detective-check")
+        expect(page.locator(".detective-part.is-right")).to_have_count(1)
+        expect(page.locator(".detective-translation")).to_be_visible()
+        page.click("#detective-next")
+        expect(page.locator(".session-count")).to_contain_text("Satz 2 von")
+        self.assertEqual(self.errors, [])
+
+    def test_sorting_boxes(self):
+        page = self.open("#/spiele/sortieren")
+        cards = page.locator(".sort-pool .sort-card")
+        expect(cards).to_have_count(12)
+        # Alles in die erste Kiste: nur deren Karten sind richtig.
+        for _ in range(12):
+            page.locator(".sort-title").first.click()
+        expect(cards).to_have_count(0)
+        page.click("#sort-check")
+        expect(page.locator(".sort-status")).to_contain_text("von 12 richtig")
+        wrong = page.locator(".sort-card.is-wrong").count()
+        self.assertTrue(0 < wrong < 12)
+        page.click("#sort-retry")
+        expect(cards).to_have_count(wrong)
+        self.assertEqual(self.errors, [])
+
+    def test_name_picker(self):
+        page = self.open("#/spiele/los")
+        page.locator("#picker-names").fill("Anna\nBen")
+        seen = set()
+        for _ in range(2):
+            page.click("#picker-draw")
+            seen.add(page.locator(".picker-name").inner_text())
+        self.assertEqual(seen, {"Anna", "Ben"})
+        page.reload()
+        page.wait_for_selector("#picker-names")
+        expect(page.locator("#picker-names")).to_have_value("Anna\nBen")
         self.assertEqual(self.errors, [])
 
     def test_offline_switch(self):

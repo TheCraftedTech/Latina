@@ -20,7 +20,11 @@ const PATHS = {
   rope: 'M2 12h20M6 8l-4 4 4 4M18 8l4 4-4 4M12 8v8',
   download: 'M12 3v12M7 10l5 5 5-5M5 21h14',
   share: 'M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2',
-  copy: 'M9 9h11v11H9zM5 15H4V4h11v1'
+  copy: 'M9 9h11v11H9zM5 15H4V4h11v1',
+  wall: 'M3 4h18v16H3zM3 9h18M3 14h18M9 4v16M15 4v16',
+  search: 'M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM15 15l6 6',
+  boxes: 'M3 13h7v8H3zM14 13h7v8h-7zM8 3h8v6H8z',
+  person: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21a8 8 0 0 1 16 0'
 };
 
 const NS = 'http://www.w3.org/2000/svg';

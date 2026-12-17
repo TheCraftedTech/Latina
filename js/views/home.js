@@ -15,7 +15,7 @@ const DIRECTORY = [
   ['Selbst üben', [
     ['uebungen', 'Übungen', 'Sieben Übungsarten'],
     ['woerter/trainer', 'Vokabeltrainer', 'Karteikasten mit über 1500 Wörtern'],
-    ['spiele', 'Lernspiele', 'Tauziehen, Paare finden, Formenwürfel'],
+    ['spiele', 'Lernspiele', 'Quizwand, Satz-Detektiv, Tauziehen und mehr'],
     ['fortschritt', 'Fortschritt', 'Was auf diesem Gerät schon geübt wurde']
   ]],
   ['Nachschlagen', [

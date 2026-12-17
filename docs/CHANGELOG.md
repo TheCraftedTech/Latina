@@ -1,5 +1,9 @@
 # Änderungen
 
+## 1.4.0 – 17.12.2026
+
+- Vier neue Tafelaktionen: Quizwand, Satz-Detektiv, Sortierkisten und „Wer ist dran?“
+
 ## 1.3.0 – 17.12.2026
 
 - Übungen zu Relativsätzen (mit Erklärseite) und zu ille, iste, ipse, idem

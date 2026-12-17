@@ -29,6 +29,9 @@ Stand: 17.12.2026
 - Vokabelkärtchen (`js/print/cards.js`) aus Lektion und Vokabeltrainer, höchstens 200 auf einmal.
 - Vokabeltest (`js/print/vocab-test.js`) aus Lektion und Vokabeltrainer.
 - Spiele: Tauziehen, Paare finden, Formenwürfel.
+- Tafelaktionen (`js/views/board/`, Logik in `js/games/board.js`): Quizwand (bis 5 Themen, 2–4 Teams),
+  Satz-Detektiv (Satzglieder markieren), Sortierkisten (Deklination, Konjugation, Genus, Zeit,
+  Wortart), „Wer ist dran?“ (Namen nur in `localStorage`).
 - Arbeitsblätter mit Lösungsblatt, sieben fertige PDFs, Druckvermerk „© TheCraftedTech“.
 - Fortschritt, Einstellungen und Karteikasten in `localStorage`.
 - PWA: installierbar; Offline-Speicher auf der Hilfeseite ein- und ausschaltbar.

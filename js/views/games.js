@@ -8,15 +8,24 @@ import { TOPICS } from '../exercises/catalog.js';
 import { buildSession } from '../exercises/session.js';
 import { renderQuestion } from '../exercises/ui/render.js';
 import { memoryPairs, rollForm, tugMove, PAIR_KINDS, TUG_GOAL } from '../games/logic.js';
+import { frame } from './board/frame.js';
+import * as quizwall from './board/quizwall.js';
+import * as detective from './board/detective.js';
+import * as sorting from './board/sorting.js';
+import * as picker from './board/picker.js';
 
 const TEAMS = ['Team Romulus', 'Team Remus'];
 const NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 const MISMATCH_MS = 1500;
 
 const GAMES = [
+  { id: 'quizwand', icon: 'wall', title: 'Quizwand', text: 'Bis zu vier Teams wählen Felder nach Thema und Punkten.' },
+  { id: 'detektiv', icon: 'search', title: 'Satz-Detektiv', text: 'Die Klasse markiert Subjekt, Prädikat und Objekte mit Farben.' },
+  { id: 'sortieren', icon: 'boxes', title: 'Sortierkisten', text: 'Wörter nach Deklination, Konjugation, Genus oder Zeit einsortieren.' },
   { id: 'tauziehen', icon: 'rope', title: 'Tauziehen', text: 'Zwei Teams antworten abwechselnd. Jede richtige Antwort zieht das Seil ein Stück herüber.' },
   { id: 'paare', icon: 'cards', title: 'Paare finden', text: 'Lateinische Karten und ihre Bedeutung aufdecken – allein oder gegeneinander.' },
-  { id: 'wuerfel', icon: 'dice', title: 'Formenwürfel', text: 'Ein Wort, eine Vorgabe: Die Klasse bildet die Form, dann wird aufgedeckt.' }
+  { id: 'wuerfel', icon: 'dice', title: 'Formenwürfel', text: 'Ein Wort, eine Vorgabe: Die Klasse bildet die Form, dann wird aufgedeckt.' },
+  { id: 'los', icon: 'person', title: 'Wer ist dran?', text: 'Namen auslosen, ohne dass jemand zweimal drankommt.' }
 ];
 
 const settingsOf = (store) => ({
@@ -24,16 +33,6 @@ const settingsOf = (store) => ({
   tenses: store.settings.tenses.length ? store.settings.tenses : ['praesens'],
   declensions: store.settings.declensions.length ? store.settings.declensions : ['a', 'o', 'kons']
 });
-
-function frame(title, ...content) {
-  return h(
-    'div',
-    { class: 'game' },
-    h('p', { class: 'game-back' }, h('a', { href: '#/spiele' }, 'Alle Spiele')),
-    pageHead(title),
-    content
-  );
-}
 
 // ---------- Tauziehen ----------
 
@@ -305,7 +304,15 @@ function dice({ data, store }) {
   return frame('Formenwürfel', h('div', { class: 'section game-modes' }, modes), stage);
 }
 
-const RUN = { tauziehen: tug, paare: memory, wuerfel: dice };
+const RUN = {
+  tauziehen: tug,
+  paare: memory,
+  wuerfel: dice,
+  quizwand: quizwall.render,
+  detektiv: detective.render,
+  sortieren: sorting.render,
+  los: picker.render
+};
 
 export function render(ctx, { args }) {
   const run = RUN[args[0]];
@@ -313,7 +320,7 @@ export function render(ctx, { args }) {
   return h(
     'div',
     {},
-    pageHead('Lernspiele', 'Kurze Spiele, die an der Tafel funktionieren.'),
+    pageHead('Lernspiele', 'Spiele und Aktionen für die ganze Klasse an der Tafel.'),
     lessonNotice(ctx.data, ctx.store),
     h(
       'ul',

@@ -31,6 +31,16 @@ export function render(ctx, { args } = {}) {
       ])
     ),
     section(
+      'Spiele und Aktionen für die Klasse',
+      list(false, [
+        'Quizwand: zwei bis vier Teams wählen Felder mit 100 bis 400 Punkten.',
+        'Satz-Detektiv: erst eine Rolle antippen (Subjekt, Prädikat …), dann das Wort im Satz.',
+        'Sortierkisten: Wörter oder Formen in Kisten legen, zum Beispiel nach Deklination oder Zeit.',
+        'Tauziehen, Paare finden, Formenwürfel – und „Wer ist dran?“ lost Namen aus.'
+      ]),
+      h('p', {}, h('a', { class: 'button', href: '#/spiele' }, 'Zu den Lernspielen'))
+    ),
+    section(
       'Tastatur',
       list(false, ['1 bis 6: Antwort wählen', 'Enter: prüfen bzw. weiter', 'Tab: zwischen Feldern wechseln'])
     ),
