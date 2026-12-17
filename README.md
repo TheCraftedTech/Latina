@@ -13,8 +13,8 @@ Datenbank. Auf Wunsch wird sie auf dem Gerät gespeichert und läuft dann ohne I
 | **Unterricht** | Thema wählen, „Übung starten“. Nummerierte Fortschrittsleiste, sofortige Rückmeldung mit Erklärung, Ergebnisübersicht. |
 | **Übungen** | Multiple Choice, Zuordnen, Verbinden, Lückentext, Tabelle vervollständigen, Fehler finden, Tabelle zusammensetzen. |
 | **Grammatik** | Zwölf Themen mit Tabellen, darunter eine Seite mit Merksprüchen und Eselsbrücken. |
-| **Wörter** | Rund 1500 Wörter nachschlagen, auch über gebeugte Formen („tulerunt“) und deutsche Bedeutungen. Zu jedem Wort die vollständigen Formentabellen. |
-| **Eigenes Wort beugen** | Stammformen aus dem Lehrbuch eintippen, alle Tabellen bekommen. |
+| **Wörter** | Irgendeine Form eines lateinischen Wortes eintippen („tulerunt“, „corporibus“) und sofort alle Tabellen sehen. Über 41 000 Wörter; unbekannte werden nach den Regeln gebeugt und als Vermutung gekennzeichnet. |
+| **Stammformen selbst eingeben** | Stammformen aus dem Lehrbuch eintippen, alle Tabellen bekommen. |
 | **Vokabeltrainer** | Karteikasten mit fünf Fächern; häufigste Wörter, eine Wortart oder eine eigene Lektionsliste. |
 | **Lernspiele** | Tauziehen, Paare finden, Formenwürfel. |
 | **Arbeitsblätter** | Übungsblätter, Tabellen und Übersichten drucken oder als PDF speichern, auf Wunsch mit Lösungsblatt. |
@@ -37,8 +37,10 @@ die App selbst nach den Regeln:
 - **Adjektive:** drei Formenklassen, Steigerung (auch unregelmäßig) und Adverbien; Zahlwörter.
 - **Pronomen:** ausgeschriebene Tabellen.
 
-Geprüft wurden über 59 000 gebildete Formen gegen die Tabellen des Wiktionary. Abweichungen gibt
-es nur bei fünf seltenen Formen, die Latina weglässt.
+Geprüft ist jedes Wort des großen Verzeichnisses gegen die Tabellen des Wiktionary, zusammen über
+1,2 Millionen Formen. 99,6 % der Wörter entstehen allein nach Regeln; bei den übrigen sind die
+abweichenden Formen als Ausnahme zum Wort gespeichert. Wörter, die sich auch so nicht fehlerfrei
+bilden lassen (rund 100), fehlen im Verzeichnis.
 
 ### Offline
 
@@ -102,6 +104,7 @@ Unter macOS und Linux heißt der Pfad `.venv/bin/python`. Ohne Edge zusätzlich
 | `tools/make_assets.py [icons] [screens] [pdfs]` | Icons, Vorschaubild, Screenshots, fertige PDFs neu erzeugen |
 | `tools/import_vocabulary.py <core.csv> <ordner>` | Wörterbuch neu bauen |
 | `tools/derive_practice_words.mjs` | Zusatzwörter für Übungen und Spiele ableiten |
+| `tools/extract_lexicon.py`, `tools/build_lexicon.mjs` | großes Formenverzeichnis neu bauen und prüfen |
 | `tools/verify_morphology.mjs <ordner>` | gebildete Formen mit der Quelle vergleichen |
 | `tools/check_meanings.mjs <datei>` | deutsche Bedeutungen mit dem deutschen Wiktionary vergleichen |
 
@@ -127,7 +130,9 @@ tests/, tools/, docs/
   (CC BY-SA).
 - **Zusätzlicher Schulwortschatz:** eigene Auswahl für dieses Projekt.
 - **Stammformen:** englisches Wiktionary (CC BY-SA 4.0) über kaikki.org.
-- **Deutsche Bedeutungen:** für dieses Projekt formuliert. Sie sind noch **nicht von einer
+- **Großes Formenverzeichnis** (`data/lexicon/`): englisches Wiktionary, deutsche Bedeutungen aus
+  dem deutschen Wiktionary (beide CC BY-SA 4.0).
+- **Deutsche Bedeutungen im Grundwortschatz:** für dieses Projekt formuliert. Sie sind noch **nicht von einer
   Lehrkraft geprüft**; eine maschinelle Gegenprobe mit dem deutschen Wiktionary bestätigte 1167
   von 1580 Einträgen, 64 wichen im Wortlaut ab, 349 führt es nicht.
 

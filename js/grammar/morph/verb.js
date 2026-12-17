@@ -219,25 +219,23 @@ const AIO = {
   gerundStem: null
 };
 
-const FIO = {
-  forms: {
-    'ind.act.praesens': list('fio fis fit fimus fitis fiunt'),
-    'ind.act.imperfekt': withEndings('fieba', ACT),
-    'ind.act.futur1': list('fiam fies fiet fiemus fietis fient'),
-    'sub.act.praesens': list('fiam fias fiat fiamus fiatis fiant'),
-    'sub.act.imperfekt': withEndings('fiere', ACT),
-    'imp1.act': list('fi fite')
-  },
-  inf: word('fieri'),
-  infPass: null,
-  participle: word('fiens'),
-  gerundStem: null
-};
-
-// Zusammensetzungen: Vorsilbe -> erkannt an der 1. Person.
-const SUM_PREFIXES = ['ab', 'ad', 'de', 'in', 'inter', 'ob', 'prae', 'pro', 'sub', 'super'];
-const EO_PREFIXES = ['ab', 'ad', 'circum', 'co', 'ex', 'in', 'inter', 'ob', 'per', 'praeter', 'prod', 'red', 'sub', 'trans'];
-const FERO_PREFIXES = ['af', 'au', 'circum', 'con', 'de', 'dif', 'ef', 'in', 'of', 'per', 'prae', 'pro', 're', 'suf', 'trans', 'ante'];
+function fioSystem(prefix) {
+  const make = (text) => prefixed(prefix, text);
+  return {
+    forms: {
+      'ind.act.praesens': make('fio fis fit fimus fitis fiunt'),
+      'ind.act.imperfekt': withEndings(`${prefix}fieba`, ACT),
+      'ind.act.futur1': make('fiam fies fiet fiemus fietis fient'),
+      'sub.act.praesens': make('fiam fias fiat fiamus fiatis fiant'),
+      'sub.act.imperfekt': withEndings(`${prefix}fiere`, ACT),
+      'imp1.act': make('fi fite')
+    },
+    inf: word(`${prefix}fieri`),
+    infPass: null,
+    participle: word(`${prefix}fiens`),
+    gerundStem: null
+  };
+}
 
 /** Liefert das Formensystem eines unregelmäßigen Verbs oder null. */
 function irregularSystem(p1, inf) {
@@ -245,20 +243,15 @@ function irregularSystem(p1, inf) {
   if (p1 === 'possum') return POSSUM;
   if (inf.endsWith('esse') && p1.endsWith('sum')) {
     const prefix = p1.slice(0, -3) === 'prod' ? 'pro' : p1.slice(0, -3);
-    if (SUM_PREFIXES.includes(prefix)) return sumSystem(prefix);
+    return sumSystem(prefix);
   }
-  if (inf.endsWith('ire') && p1.endsWith('eo')) {
-    const prefix = p1.slice(0, -2);
-    if (prefix === '' || EO_PREFIXES.includes(prefix)) return eoSystem(prefix);
-  }
-  if (inf.endsWith('ferre') && p1.endsWith('fero')) {
-    const prefix = p1.slice(0, -4);
-    if (prefix === '' || FERO_PREFIXES.includes(prefix)) return feroSystem(prefix);
-  }
+  // Alle Zusammensetzungen: ein Verb auf -eo mit Infinitiv -ire kann nur zu „ire“ gehören.
+  if (inf.endsWith('ire') && p1.endsWith('eo')) return eoSystem(p1.slice(0, -2));
+  if (inf.endsWith('ferre') && p1.endsWith('fero')) return feroSystem(p1.slice(0, -4));
   if (p1 === 'volo' && inf === 'velle') return VOLO();
   if (p1 === 'nolo') return NOLO();
   if (p1 === 'malo' && inf === 'malle') return MALO();
-  if (p1 === 'fio') return FIO;
+  if (p1.endsWith('fio') && inf.endsWith('fieri')) return fioSystem(p1.slice(0, -3));
   if (p1 === 'aio') return AIO;
   return null;
 }
@@ -365,8 +358,8 @@ export function conjugateVerb(parts, options = {}) {
   const factitive = p1.endsWith('facio') ? p1.slice(0, -5) : null;
   if (factitive !== null) {
     for (const key of PRESENT_KEYS.filter((k) => k.includes('.pass'))) {
-      const source = FIO.forms[key.replace('.pass', '.act')];
-      if (source) out[key] = source.map((cell) => cell && word(factitive + cellText(cell)));
+      const source = fioSystem(factitive).forms[key.replace('.pass', '.act')];
+      if (source) out[key] = source;
       else delete out[key];
     }
   }
@@ -468,7 +461,7 @@ function impersonal(p1, inf, perf, options) {
   const system = regularPresentSystem(conj, stem);
   const forms = {};
   // licet und decet haben auch „licent, decent“.
-  const plural = p1 === 'licet' || p1 === 'decet';
+  const plural = /(lic|dec)et$/.test(p1);
   const third = (cells) => cells.map((c, i) => (i === 2 || (i === 5 && plural) ? c : null));
   for (const [key, cells] of Object.entries(system.forms)) {
     if (!key.includes('.pass') && !key.startsWith('imp')) forms[key] = third(cells);

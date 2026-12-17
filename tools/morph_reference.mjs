@@ -86,6 +86,9 @@ export function compareEntry(entry, source) {
 
   let checked = 0;
   const wrong = [];
+  // Was statt unserer Form stehen müsste (Längenzeichen weg, Groß/Klein bleibt).
+  const fixes = {};
+  const spelled = (text) => text.normalize('NFD').replace(/\p{Mn}/gu, '').normalize('NFC').replace(/!$/, '').trim();
   for (const check of checks) {
     const found = findSource(source, check);
     // Keine Angabe in der Quelle: nichts zu prüfen.
@@ -97,7 +100,10 @@ export function compareEntry(entry, source) {
     // „-“ in der Quelle heißt: gibt es nicht.
     if (ours === '-' && allowed.includes('-')) continue;
     checked += 1;
-    if (!allowed.includes(ours)) wrong.push(`${check.label}: ${ours} statt ${[...new Set(allowed)].slice(0, 3).join('/')}`);
+    if (!allowed.includes(ours)) {
+      wrong.push(`${check.label}: ${ours} statt ${[...new Set(allowed)].slice(0, 3).join('/')}`);
+      fixes[check.label] = spelled(found[0][0]);
+    }
   }
-  return { checked, wrong };
+  return { checked, wrong, fixes };
 }

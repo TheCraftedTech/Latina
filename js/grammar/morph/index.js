@@ -12,6 +12,48 @@ const TYPES = { Verb: 'verb', Nomen: 'noun', Adjektiv: 'adjective', Pronomen: 'a
  * { type, pp, gender? } in alle Formen umsetzen.
  */
 export function lexemeForms(entry) {
+  const result = regularForms(entry);
+  return entry.x ? withExceptions(result, entry.x) : result;
+}
+
+const INFINITIVES = ['present.active', 'perfect.active', 'future.active', 'present.passive', 'perfect.passive', 'future.passive'];
+
+/**
+ * Ausnahmen eines einzelnen Wortes einsetzen: { „ind.act.praesens.1“: „queo“, „sg.3“: „-“ }.
+ * „-“ heißt: diese Form gibt es nicht. Verbpersonen zählen ab 1, alle anderen Zellen ab 0.
+ */
+function withExceptions(result, exceptions) {
+  const touched = new Set();
+  // Vor dem Ändern kopieren: manche Reihen gehören den festen Tabellen der Maschine.
+  const own = (holder, key) => {
+    if (!touched.has(holder[key])) {
+      holder[key] = holder[key].slice();
+      touched.add(holder[key]);
+    }
+    return holder[key];
+  };
+  for (const [label, form] of Object.entries(exceptions)) {
+    const path = label.split('.');
+    const cell = (empty) => (form === '-' ? null : [form, ...empty]);
+    if (result.type === 'noun') {
+      own(result.table, path[0])[Number(path[1])] = cell(['']);
+    } else if (result.type === 'adjective') {
+      own(result.forms[path[0]], path[1])[Number(path[2])] = cell(['']);
+    } else {
+      let key = label.slice(0, label.lastIndexOf('.'));
+      let index = Number(path.at(-1));
+      if (path[0] === 'ind' || path[0] === 'sub') index -= 1;
+      if (path[0] === 'inf') {
+        key = 'inf';
+        index = INFINITIVES.indexOf(`${path[1]}.${path[2]}`);
+      }
+      own(result.forms, key)[index] = cell(['', '', '']);
+    }
+  }
+  return result;
+}
+
+function regularForms(entry) {
   const type = entry.type ?? TYPES[entry.k];
   if (type === 'verb') {
     const [p1, inf, perf, sup] = entry.pp;

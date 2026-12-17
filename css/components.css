@@ -216,7 +216,8 @@ table.grammar.prose td { font-family: var(--font-body); font-size: var(--step-0)
 
 
 /* Wörterliste */
-.word-search { max-width: 32rem; margin-bottom: var(--space-2); }
+.word-search { max-width: 40rem; margin-bottom: var(--space-3); }
+.word-search input { font-size: var(--step-1); }
 .word-count, .source-note { color: var(--ink-soft); }
 .source-note { font-size: var(--step--1); margin-top: var(--space-4); }
 .word-list { list-style: none; padding: 0; max-width: 56rem; }
@@ -312,6 +313,18 @@ a.word-row:hover { background: var(--surface); }
 .word-facts .latin { color: var(--ink); font-weight: 700; }
 .word-title { margin-top: var(--space-4); }
 .examples-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-3); max-width: none; color: var(--ink-soft); }
+/* Trefferauswahl über den Formentabellen */
+.hit-list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.hit { display: flex; flex-direction: column; align-items: flex-start; min-height: var(--touch); padding: var(--space-1) var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); color: var(--ink); text-align: left; }
+.hit span:last-child { font-size: var(--step--1); color: var(--ink-soft); }
+.hit[aria-pressed="true"] { border-color: var(--rubrica); box-shadow: inset 4px 0 0 var(--rubrica); }
+.guess-note { max-width: none; padding: var(--space-2) var(--space-3); border-left: 4px solid var(--rubrica); background: var(--surface); }
+/* Gesucht wird oft am Laptop: die Tabellen sollen ohne Scrollen beginnen. */
+.search-area .word-title { margin: var(--space-3) 0 0; }
+.search-area .word-facts, .search-area .word-analysis { margin: var(--space-1) 0; }
+.search-area .form-controls { gap: var(--space-2) var(--space-3); margin: var(--space-2) 0; }
+.search-area .form-section h2 { margin-top: var(--space-2); }
+.form-tables td.found { background: #f4e3b5; font-weight: 700; }
 .link-button { min-height: var(--touch); padding: 0 0.2rem; border: 0; background: none; color: var(--rubrica); text-decoration: underline; }
 
 /* Formentabellen: Abschnitte wählen, Tabellen nebeneinander */

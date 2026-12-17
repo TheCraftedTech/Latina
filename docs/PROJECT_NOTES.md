@@ -11,8 +11,11 @@ Stand: 17.12.2026
   Vollbild, großer Schrift.
 - Wortschatz wählbar: Grundwortschatz (78 Wörter) oder groß (913 Verben, Nomen, Adjektive).
 - Grammatik: zwölf Themen, Merksprüche.
-- Wörter: 1580 Einträge mit Formensuche, vollständige Tabellen, „Eigenes Wort beugen“,
-  Vokabeltrainer mit Karteikasten.
+- Wörter: ein Eingabefeld für irgendeine Form; vollständige Tabellen sofort darunter. Gesuchte
+  Form markiert, Adresse enthält die Suche (teilbar).
+- Großes Formenverzeichnis mit 41 050 Wörtern (`data/lexicon/lexicon.txt`, 1,5 MB, erst beim
+  Suchen geladen). Unbekannte Wörter: Vermutung nach Endungsmustern, als solche gekennzeichnet.
+- „Stammformen selbst eingeben“, Vokabeltrainer mit Karteikasten.
 - Spiele: Tauziehen, Paare finden, Formenwürfel.
 - Arbeitsblätter mit Lösungsblatt, sieben fertige PDFs, Druckvermerk „© TheCraftedTech“.
 - Fortschritt, Einstellungen und Karteikasten in `localStorage`.
@@ -37,6 +40,10 @@ Stand: 17.12.2026
 - Die deutschen Bedeutungen und die deutschen Verbformen (`tools/vocab/`) sind eigene
   Formulierungen und noch nicht von einer Lehrkraft geprüft.
 - Die Merksprüche wurden aus dem Gedächtnis formuliert; bitte gegenlesen.
+- Deutsche Bedeutungen im großen Verzeichnis stammen ungeprüft aus dem deutschen Wiktionary und
+  fehlen bei den meisten Wörtern (rund 8 000 von 41 000 haben eine).
+- Rund 100 Wörter fehlen, weil sie sich nicht fehlerfrei bilden lassen (z. B. Zusammensetzungen
+  mit -oides, *unusquisque*). Mehrteilige Wörter fehlen ebenfalls.
 - Fünf seltene Formen lässt die Formen-Maschine weg (Infinitiv Futur von aio, decet, libet,
   licet; Infinitiv Perfekt von odi).
 - Ein per „Eigenes Wort beugen“ eingegebenes Wort wird nach den Regeln gebeugt. Ausnahmen, die

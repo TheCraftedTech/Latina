@@ -151,17 +151,40 @@ class AppTest(unittest.TestCase):
         page = self.open()
         page.click('#main-nav a[href="#/woerter"]')
         page.locator("#word-search").fill("amavit")
-        first = page.locator(".word-list li").first
-        expect(first).to_contain_text("amare, amo, amavi")
-        expect(first).to_contain_text("3. Person Singular Perfekt")
-        first.locator("a").click()
-        expect(page.locator("table.grammar").first).to_contain_text("amabimus")
+        area = page.locator(".search-area")
+        expect(area.locator("h2.word-title")).to_contain_text("amare, amo, amavi")
+        expect(area.locator(".word-analysis")).to_contain_text("3. Person Singular Perfekt")
+        expect(area.locator(".forms")).to_contain_text("amabimus")
+        expect(area.locator("td.found").first).to_have_text("amavit")
+        self.assertIn("q=amavit", page.url)
+        self.assertEqual(self.errors, [])
+
+    def test_any_word(self):
+        page = self.open("#/woerter")
+        box = page.locator("#word-search")
+        area = page.locator(".search-area")
+        # Nicht im Grundwortschatz: kommt aus dem großen Verzeichnis.
+        box.fill("corporibus")
+        expect(area.locator("h2.word-title")).to_contain_text("corpus, corporis")
+        box.fill("abominamini")
+        # Aktive Nebenform und Deponens haben diese Form: beide stehen zur Wahl.
+        area.locator(".hit", has_text="abominor").click()
+        expect(area.locator("h2.word-title")).to_contain_text("abominor")
+        expect(area.locator(".word-facts")).to_contain_text("Deponens")
+        # Stammformen mit Komma direkt ins Suchfeld.
+        box.fill("rex, regis m")
+        expect(area.locator(".forms")).to_contain_text("regibus")
+        # Erfundenes Wort: nach den Regeln vermutet und als Vermutung gekennzeichnet.
+        box.fill("blubare")
+        expect(area.locator(".guess-note")).to_contain_text("Vermutung")
+        expect(area.locator(".forms")).to_contain_text("blubabamus")
+        # Die Adresse öffnet dieselbe Suche wieder.
+        self.goto(page, "#/woerter?q=tulerunt")
+        expect(area.locator("h2.word-title")).to_contain_text("fero")
         self.assertEqual(self.errors, [])
 
     def test_full_tables(self):
-        page = self.open("#/woerter")
-        page.locator("#word-search").fill("tulerunt")
-        page.locator(".word-list li a").first.click()
+        page = self.open("#/woerter/fero")
         expect(page.locator("h1")).to_contain_text("fero ferre tuli latum")
         forms = page.locator(".forms")
         expect(forms).to_contain_text("tulero")

@@ -222,7 +222,15 @@ export function classification(result) {
     const gender = { m: 'maskulin', f: 'feminin', n: 'neutrum' }[result.table.gender?.charAt(0)];
     return [DECLENSION_NAMES[result.table.type], gender, result.table.pluralOnly ? 'nur Plural' : null].filter(Boolean).join(' · ');
   }
-  const kind = { ao: 'a- und o-Deklination', 3: '3. Deklination', komp: 'Komparativ', zahl: 'Zahlwort' }[result.forms.kind];
+  const kind = {
+    ao: 'a- und o-Deklination',
+    3: '3. Deklination',
+    komp: 'Komparativ',
+    zahl: 'Zahlwort',
+    a1: 'a-Deklination, eine Form für alle Geschlechter',
+    gr: 'o-Deklination, griechisch',
+    pl: 'nur Plural'
+  }[result.forms.kind];
   return result.comparison?.periphrastic ? `${kind} · Steigerung mit magis und maxime` : kind;
 }
 

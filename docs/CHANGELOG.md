@@ -1,5 +1,13 @@
 # Änderungen
 
+## 1.2.0 – 17.12.2026
+
+- Jedes Wort beugen: ein Feld für irgendeine Form, Tabellen sofort darunter
+- Großes Formenverzeichnis mit 41 050 Wörtern, jede Form gegen das Wiktionary geprüft
+- Neue Regeln: griechische Deklinationen, unveränderliche Namen, alle Zusammensetzungen von
+  *ire*, *ferre*, *esse* und *fieri*, weitere Adjektivklassen
+- Vermutung nach Endungsmustern für unbekannte Wörter; Stammformen mit Komma im Suchfeld
+
 ## 1.1.0 – 17.12.2026
 
 - Formen-Maschine: vollständige Konjugation und Deklination aus den Stammformen

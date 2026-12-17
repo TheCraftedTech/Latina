@@ -156,7 +156,8 @@ function verbForms(result, add) {
   for (const participle of participleParts(result)) genderedForms(declineAdjectiveForms(participle.pp), add, `${participle.title}:`);
 }
 
-function entryForms(entry, add) {
+/** Ruft add(Form, Bestimmung) für jede Form eines Eintrags auf. */
+export function entryForms(entry, add) {
   for (const form of entry.extraForms ?? []) add(form, '');
   if (entry.pronoun) {
     const personal = entry.pronoun.id === 'personal';
@@ -227,7 +228,7 @@ export function searchLexicon(lexicon, query) {
   const q = plainText(query);
   if (!q) return lexicon.map((entry) => ({ entry, analyses: [] }));
   const found = formIndex(lexicon).get(q) ?? new Map();
-  const exact = [...found].map(([entry, analyses]) => ({ entry, analyses: analyses.slice(0, MAX_ANALYSES) })).sort(byFrequency);
+  const exact = [...found].map(([entry, analyses]) => ({ entry, analyses: analyses.slice(0, MAX_ANALYSES), exact: true })).sort(byFrequency);
   const rest = lexicon
     .filter((entry) => !found.has(entry) && (startsAnyWord(entry.la, q) || startsAnyWord(entry.de, q)))
     .map((entry) => ({ entry, analyses: [] }))

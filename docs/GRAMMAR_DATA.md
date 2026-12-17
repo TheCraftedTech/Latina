@@ -77,6 +77,26 @@ node tools/derive_practice_words.mjs
 Übernimmt nur Wörter, bei denen die einfachen Übungsregeln alle Formen genauso bilden wie die
 Formen-Maschine. Verben brauchen zusätzlich deutsche Formen in `tools/vocab/german-verbs.txt`.
 
+## Großes Formenverzeichnis
+
+`lexicon/lexicon.txt` wird erzeugt. Eine Zeile je Wort, durch Tabulator getrennt:
+`Art (V N A)`, Stammformen (Komma), Genus, Merkmale (`np pl name fs=…`), deutsche Bedeutung,
+Ausnahmen (JSON, z. B. `{"pl.1":"lendum"}`; `-` = Form gibt es nicht).
+
+```
+python -I tools/extract_lexicon.py <latin.jsonl> <dewikt-latein.jsonl> <zwischenordner>
+node tools/build_lexicon.mjs <zwischenordner> --report
+```
+
+- `latin.jsonl`: <https://kaikki.org/dictionary/Latin/kaikki.org-dictionary-Latin.jsonl> (1,25 GB)
+- `--report` schreibt die verworfenen Wörter nach `<zwischenordner>/dropped.txt`.
+
+| Wortart | Wörter | allein nach Regeln | mit Ausnahmen | verworfen |
+| --- | --- | --- | --- | --- |
+| Nomen | 24 919 | 24 234 | 685 | 19 |
+| Adjektiv | 9 810 | 9 721 | 89 | 73 |
+| Verb | 6 321 | 6 265 | 56 | 14 |
+
 ## Formen-Maschine
 
 | Datei | Aufgabe |

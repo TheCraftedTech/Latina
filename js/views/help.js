@@ -44,8 +44,9 @@ export function render(ctx, { args } = {}) {
     section(
       'Wörter nachschlagen und beugen',
       list(false, [
-        '„Wörter“ findet Grundformen, gebeugte Formen („civium“) und deutsche Bedeutungen.',
-        '„Eigenes Wort beugen“ bildet aus den Stammformen alle Tabellen – auch für Wörter aus dem Lehrbuch.',
+        '„Wörter“: irgendeine Form eintippen („civium“, „tulerunt“) oder ein deutsches Wort – die Tabellen erscheinen darunter.',
+        'Steht ein Wort in keinem Verzeichnis, beugt Latina es nach den Regeln und sagt dazu, dass es eine Vermutung ist.',
+        '„Stammformen selbst eingeben“ bildet aus den Stammformen alle Tabellen. Im Suchfeld geht auch „rex, regis m“.',
         '„Vokabeltrainer“: häufigste Wörter, eine Wortart oder die eigene Lektionsliste im Karteikasten.'
       ])
     ),
@@ -55,14 +56,15 @@ export function render(ctx, { args } = {}) {
     ),
     section(
       'Quellen und Prüfung',
-      h('p', {}, 'Der Wortschatz umfasst rund 1500 Wörter. Gespeichert sind nur die Stammformen; alle anderen Formen bildet Latina selbst nach den Regeln.'),
+      h('p', {}, 'Grundwortschatz: rund 1500 Wörter. Großes Formenverzeichnis: rund 41 000 Wörter. Gespeichert sind nur die Stammformen (und seltene Ausnahmen); alle anderen Formen bildet Latina selbst nach den Regeln.'),
       list(false, [
         'Häufigste Wörter: Dickinson College Commentaries, Latin Core Vocabulary (CC BY-SA)',
         'Zusätzlicher Schulwortschatz: eigene Auswahl für Latina',
         'Stammformen: englisches Wiktionary (CC BY-SA 4.0), ausgelesen mit wiktextract / kaikki.org',
-        'Deutsche Kurzbedeutungen: für Latina formuliert – Fehler bitte melden'
+        'Deutsche Bedeutungen im Grundwortschatz: für Latina formuliert – Fehler bitte melden',
+        'Deutsche Bedeutungen im großen Verzeichnis: deutsches Wiktionary (CC BY-SA 4.0); nicht jedes Wort hat eine'
       ]),
-      h('p', {}, 'Geprüft: Über 59 000 gebildete Formen wurden mit den Tabellen des Wiktionary verglichen. Abweichungen gibt es nur bei einzelnen seltenen Infinitiven, die Latina weglässt. Die deutschen Bedeutungen sollte eine Lehrkraft gegenlesen.'),
+      h('p', {}, 'Geprüft: Für jedes Wort im großen Verzeichnis wurden die gebildeten Formen mit den Tabellen des Wiktionary verglichen (zusammen über 1,2 Millionen). Das Wiktionary ist ein Gemeinschaftswerk und kann selbst Fehler enthalten. Die deutschen Bedeutungen sollte eine Lehrkraft gegenlesen.'),
       h('p', {},
         h('a', { href: 'https://dcc.dickinson.edu/latin-core-list1', rel: 'noopener', target: '_blank' }, 'Zur Wortliste'),
         ' · ',

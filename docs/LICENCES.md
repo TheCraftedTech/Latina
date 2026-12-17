@@ -14,6 +14,10 @@ die deutschen Verbformen (`tools/vocab/german-verbs.txt`) und die Auswahl der Zu
 - `data/verbs/verbs-extra.json`, `data/nouns/nouns-extra.json`,
   `data/adjectives/adjectives-extra.json`
 - `tests/unit/fixtures/morph-reference.json` (Ausschnitt der Wiktionary-Tabellen für die Tests)
+- `data/lexicon/lexicon.txt`: Stammformen und Ausnahmen aus dem
+  [englischen Wiktionary](https://en.wiktionary.org/), deutsche Bedeutungen (gekürzt) aus dem
+  [deutschen Wiktionary](https://de.wiktionary.org/), beide CC BY-SA 4.0, ausgelesen mit
+  wiktextract / kaikki.org
 
 Diese Dateien dürfen unter
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de) weitergegeben werden: mit
@@ -30,8 +34,8 @@ Nennung der Quellen und unter gleichen Bedingungen.
   LREC 2022.
 - **Änderungen:** nur die Stammformen übernommen, Längenzeichen entfernt, Formen nach eigenen
   Regeln gebildet, deutsche Bedeutungen ergänzt (`tools/vocab/`, für dieses Projekt formuliert).
-- **Nur zur Gegenprobe:** [deutsches Wiktionary](https://de.wiktionary.org/) (CC BY-SA). Daraus
-  wurde nichts übernommen.
+- **Gegenprobe der Bedeutungen in `words.json`:** [deutsches Wiktionary](https://de.wiktionary.org/).
+  In `words.json` wurde daraus nichts übernommen.
 
 ## Schrift, Logo, Zeichen
 

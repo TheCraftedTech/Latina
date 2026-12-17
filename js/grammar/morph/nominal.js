@@ -19,6 +19,10 @@ export const DECLENSION_NAMES = {
   i: '3. Deklination, mit i-Endungen',
   u: 'u-Deklination',
   e: 'e-Deklination',
+  'gr-e': 'a-Deklination, griechisch',
+  'gr-3': '3. Deklination, griechisch',
+  'gr-o': 'griechisch auf -o',
+  indekl: 'unveränderlich',
   unregelmaessig: 'Unregelmäßig'
 };
 
@@ -39,8 +43,16 @@ const IRREGULAR_NOUNS = {
   bos: { sg: 'bos bovis bovi bovem bove bos', pl: 'boves boum bubus boves bubus boves', gender: 'm' },
   iuppiter: { sg: 'Iuppiter Iovis Iovi Iovem Iove Iuppiter', pl: 'Ioves Iovum Iovibus Ioves Iovibus Ioves', gender: 'm' },
   nemo: { sg: 'nemo nullius nemini neminem nullo nemo', pl: '- - - - - -', gender: 'm' },
-  nihil: { sg: 'nihil - - nihil - -', pl: '- - - - - -', gender: 'n' }
+  nihil: { sg: 'nihil - - nihil - -', pl: '- - - - - -', gender: 'n' },
+  zeus: { sg: 'Zeus Dios Dii Dia Die Zeus', pl: '- - - - - -', gender: 'm' },
+  jesus: { sg: 'Jesus Jesu Jesu Jesum Jesu Jesu', pl: '- - - - - -', gender: 'm' },
+  iesus: { sg: 'Iesus Iesu Iesu Iesum Iesu Iesu', pl: '- - - - - -', gender: 'm' }
 };
+// „vas, vasis“ (Gefäß) – im Unterschied zu „vas, vadis“ (Bürge).
+const VESSEL = { sg: 'vas vasis vasi vas vase vas', pl: 'vasa vasorum vasis vasa vasis vasa', gender: 'n' };
+
+// Griechische Wörter auf -sis: Akkusativ -im, Ablativ -i.
+const GREEK_SIS = /(esis|ysis|psis|asis|osis|xis)$/;
 
 // Besonderheiten der 3. Deklination.
 const NO_I = ['canis', 'iuvenis', 'senex', 'vates', 'panis', 'pater', 'mater', 'frater', 'accipiter', 'volucris'];
@@ -51,22 +63,29 @@ const ABL_I = ['volucris', 'aedilis', 'tigris'];
 const syllables = (text) => (text.toLowerCase().match(/ae|oe|au|[aeiouy]/g) ?? []).length;
 
 /** Deklinationsklasse aus Nominativ, Genitiv und Genus. */
-export function detectDeclension(nom, gen, gender = '') {
+export function detectDeclension(nom, gen, gender = '', options = {}) {
   const n = nom.toLowerCase();
   const g = gen.toLowerCase();
+  // Fremde Namen wie Adam oder Israel verändern sich nicht.
+  if (g === n && !/(is|es|us)$/.test(n)) return { type: 'indekl', stem: nom };
+  if (g.endsWith('uum') && n.endsWith('us')) return { type: 'u', stem: nom.slice(0, -2), pluralOnly: true };
+  if (g.endsWith('es') && n.endsWith('e')) return { type: 'gr-e', stem: gen.slice(0, -2) };
+  if (g.endsWith('os') && !n.endsWith('os')) return { type: 'gr-3', stem: gen.slice(0, -2) };
+  if (n.endsWith('o') && g === `${n.slice(0, -1)}us`) return { type: 'gr-o', stem: nom.slice(0, -1) };
   // Wörter, die nur im Plural vorkommen.
   if (g.endsWith('arum') && n.endsWith('ae')) return { type: 'a', stem: nom.slice(0, -2), pluralOnly: true };
   if (g.endsWith('orum') && /[ai]$/.test(n)) {
     return { type: n.endsWith('a') ? 'o-n' : 'o', stem: nom.slice(0, -1), pluralOnly: true };
   }
-  if (g.endsWith('um') && /(es|ia)$/.test(n)) {
+  if (g.endsWith('um') && /(es|a)$/.test(n)) {
     return { type: g.endsWith('ium') ? 'i' : 'kons', stem: gen.slice(0, g.endsWith('ium') ? -3 : -2), pluralOnly: true };
   }
   if (g.endsWith('ae')) return { type: 'a', stem: gen.slice(0, -2) };
   if (g.endsWith('ei') && n.endsWith('es')) return { type: 'e', stem: gen.slice(0, -2) };
   if (g.endsWith('is')) {
     const stem = gen.slice(0, -2);
-    return { type: isIStem(n, stem.toLowerCase(), gender) ? 'i' : 'kons', stem };
+    // Eigennamen (Hercules, Aristoteles) bilden den Genitiv Plural auf -um.
+    return { type: !options.proper && isIStem(n, stem.toLowerCase(), gender) ? 'i' : 'kons', stem };
   }
   if (g.endsWith('us') && /(us|u)$/.test(n)) return { type: 'u', stem: gen.slice(0, -2) };
   if (g.endsWith('i')) return { type: n.endsWith('um') || gender === 'n' ? 'o-n' : 'o', stem: gen.slice(0, -1) };
@@ -92,19 +111,38 @@ function isIStem(nom, stem, gender) {
  */
 export function declineNoun(nom, gen, gender = '', options = {}) {
   const key = nom.toLowerCase();
-  const irregular = IRREGULAR_NOUNS[key];
+  const irregular = key === 'vas' && gen.toLowerCase() === 'vasis' ? VESSEL : IRREGULAR_NOUNS[key];
   if (irregular) {
     return { sg: words(irregular.sg), pl: words(irregular.pl), type: 'unregelmaessig', gender: irregular.gender };
   }
-  const found = detectDeclension(nom, gen, gender);
+  const found = detectDeclension(nom, gen, gender, options);
   if (!found) throw new Error(`Die Deklination von „${nom}, ${gen}“ lässt sich nicht erkennen.`);
   const { type, stem, pluralOnly } = found;
   const neuter = gender === 'n' || type === 'o-n';
   let sg;
   let pl;
 
-  if (type === 'a') {
+  if (type === 'indekl') {
+    sg = attach(stem, nom, [null, null, null, null, null, null]);
+    pl = [null, null, null, null, null, null];
+  } else if (type === 'gr-e') {
+    sg = attach(stem, nom, [null, 'es', 'ae', 'en', 'e', 'e']);
+    pl = attach(stem, nom, ['ae', 'arum', 'is', 'as', 'is', 'ae']);
+  } else if (type === 'gr-o') {
+    sg = attach(stem, nom, [null, 'us', 'o', 'o', 'o', null]);
+    pl = [null, null, null, null, null, null];
+  } else if (type === 'gr-3') {
+    sg = attach(stem, nom, [null, 'os', 'i', neuter ? null : 'a', 'e', null]);
+    if (!neuter && key.endsWith('ys')) sg[3] = c(stem, 'n');
+    pl = attach(stem, nom, neuter ? ['a', 'um', 'ibus', 'a', 'ibus', 'a'] : ['es', 'um', 'ibus', 'as', 'ibus', 'es']);
+  } else if (type === 'a') {
     sg = attach(stem, nom, [null, 'ae', 'ae', 'am', 'a', null]);
+    // Griechische Namen und Wörter: Aeneas, cometes.
+    if (!pluralOnly && key.endsWith('as')) sg[5] = c(stem, 'a');
+    if (!pluralOnly && key.endsWith('es')) {
+      sg[3] = c(stem, 'en');
+      sg[4] = sg[5] = c(stem, 'e');
+    }
     pl = attach(stem, nom, ['ae', 'arum', 'is', 'as', 'is', 'ae']);
     // deae, filiae: -abus, damit man sie von den Männern unterscheiden kann.
     if (['dea', 'filia'].includes(key)) pl[2] = pl[4] = c(stem, 'abus');
@@ -113,6 +151,12 @@ export function declineNoun(nom, gen, gender = '', options = {}) {
     sg = attach(stem, nom, [null, 'i', 'o', 'um', 'o', vocative]);
     if (key === 'filius' || (options.proper && key.endsWith('ius'))) sg[5] = c(stem.slice(0, -1), 'i');
     pl = attach(stem, nom, ['i', 'orum', 'is', 'os', 'is', 'i']);
+    // Griechisch: Delos, Akk. Delon. Orpheus, Vok. Orpheu.
+    if (key.endsWith('os')) {
+      sg[3] = c(stem, 'on');
+      sg[5] = c(stem, 'e');
+    }
+    if (options.proper && key.endsWith('eus') && !key.endsWith('aeus')) sg[5] = c(stem, 'u');
   } else if (type === 'o-n') {
     sg = attach(stem, nom, [null, 'i', 'o', null, 'o', null]);
     pl = attach(stem, nom, ['a', 'orum', 'is', 'a', 'is', 'a']);
@@ -135,7 +179,7 @@ export function declineNoun(nom, gen, gender = '', options = {}) {
     const i = type === 'i';
     sg = attach(stem, nom, [null, 'is', 'i', 'em', 'e', null]);
     pl = attach(stem, nom, ['es', i ? 'ium' : 'um', 'ibus', 'es', 'ibus', 'es']);
-    if (ACC_IM.includes(key)) {
+    if (ACC_IM.includes(key) || (gender === 'f' && gen.toLowerCase() === key && GREEK_SIS.test(key))) {
       sg[3] = c(stem, 'im');
       sg[4] = c(stem, 'i');
     } else if (ABL_I.includes(key)) {
@@ -197,7 +241,8 @@ function declineFirstSecond(m, f, n) {
 /** Adjektive der 3. Deklination (ein, zwei oder drei Endungen). */
 function declineThird(m, f, n, stem) {
   const key = m.toLowerCase();
-  const plain = PLAIN_3RD.includes(key);
+  // pubes, caeles und ähnliche gehen wie vetus (Ablativ -e, Genitiv Plural -um).
+  const plain = PLAIN_3RD.includes(key) || /(pubes|caeles|praepes|indecor|ales)$/.test(key);
   const genitiveUm = plain || key === 'inops';
   const build = (nom, gender) => {
     const neuter = gender === 'n';
@@ -232,10 +277,24 @@ function declineThird(m, f, n, stem) {
 export function parseAdjective(parts) {
   const [a, b, d] = parts;
   if (IRREGULAR_ADJECTIVES[a]) return { kind: 'zahl', m: a, stem: a };
-  // Komparative wie prior, prius.
-  if (!d && a.endsWith('ior') && b?.endsWith('ius')) return { kind: 'komp', m: a, f: a, n: b, stem: a };
+  // Komparative wie prior, prius und minor, minus.
+  if (!d && a.endsWith('or') && b === `${a.slice(0, -2)}us`) return { kind: 'komp', m: a, f: a, n: b, stem: a };
+  // Nur eine Form für alle Geschlechter, a-Deklination: indigena, indigenae.
+  if (!d && a.endsWith('a') && b === `${a}e`) return { kind: 'a1', m: a, f: a, n: a, stem: a.slice(0, -1) };
+  // Griechisch: azygos, azygon.
+  if (!d && a.endsWith('os') && b === `${a.slice(0, -2)}on`) return { kind: 'gr', m: a, f: a, n: b, stem: a.slice(0, -2) };
+  // Monatsnamen: December, Decembris.
+  if (!d && /(September|October|November|December)$/.test(a) && b?.endsWith('bris')) {
+    return { kind: '3', m: a, f: b, n: `${b.slice(0, -2)}e`, stem: b.slice(0, -2) };
+  }
   if (d) {
-    if (b.endsWith('a') && (d.endsWith('um') || d === 'aliud')) return { kind: 'ao', m: a, f: b, n: d, stem: b.slice(0, -1) };
+    // Nur im Plural: ducenti, ducentae, ducenta.
+    if (a.endsWith('i') && b === `${a.slice(0, -1)}ae` && d === `${a.slice(0, -1)}a`) {
+      return { kind: 'pl', m: a, f: b, n: d, stem: a.slice(0, -1) };
+    }
+    if (b.endsWith('a') && (d.endsWith('um') || d.endsWith('on') || d === 'aliud')) {
+      return { kind: 'ao', m: a, f: b, n: d, stem: b.slice(0, -1) };
+    }
     if (b.endsWith('is') && d.endsWith('e')) return { kind: '3', m: a, f: b, n: d, stem: b.slice(0, -2) };
   } else if (b) {
     if (b.endsWith('e') && a.endsWith('is')) return { kind: '3', m: a, f: a, n: b, stem: a.slice(0, -2) };
@@ -249,10 +308,21 @@ export function declineAdjectiveForms(parts) {
   if (!found) throw new Error(`Das Adjektiv „${parts.filter(Boolean).join(', ')}“ lässt sich nicht deuten.`);
   let forms;
   if (found.kind === 'ao') forms = declineFirstSecond(found.m, found.f, found.n);
+  else if (found.kind === 'a1' || found.kind === 'gr' || found.kind === 'pl') forms = declineByNouns(found);
   else if (found.kind === '3') forms = declineThird(found.m, found.f, found.n, found.stem);
   else if (found.kind === 'komp') forms = declineComparative(found.m, found.n);
   else forms = declineNumeral(found.m);
   return { ...forms, kind: found.kind, stem: found.stem, positive: found };
+}
+
+/** Adjektive, deren Formen ganz wie Nomen gehen. */
+function declineByNouns({ kind, m, f, n, stem }) {
+  const genitive = { a1: [`${stem}ae`, `${stem}ae`], gr: [`${stem}i`, `${stem}i`], pl: [`${stem}orum`, `${stem}arum`] }[kind];
+  return {
+    m: declineNoun(m, genitive[0], 'm'),
+    f: declineNoun(f, kind === 'gr' ? genitive[0] : genitive[1], kind === 'gr' ? 'm' : 'f'),
+    n: kind === 'a1' ? declineNoun(n, genitive[0], 'm') : declineNoun(n, genitive[0], 'n')
+  };
 }
 
 function declineNumeral(key) {
@@ -306,7 +376,7 @@ const ADVERBS = {
 /** Komparativ, Superlativ und die Adverbien. */
 export function compare(parts) {
   const found = parseAdjective(parts);
-  if (!found || found.kind === 'komp' || found.kind === 'zahl') return null;
+  if (!found || (found.kind !== 'ao' && found.kind !== '3')) return null;
   const key = found.m.toLowerCase();
   const { stem } = found;
   if (PRONOMINAL.includes(key)) return null;
