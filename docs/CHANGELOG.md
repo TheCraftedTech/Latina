@@ -7,6 +7,8 @@
 - Eigene Liste im Vokabeltrainer: eigene Bedeutungen mit „=“, auch Wörter aus dem großen
   Verzeichnis
 - Vokabelkärtchen zum Ausdrucken: beidseitig oder zum Falten, zwei Größen
+- Übungen und Erklärseiten zu Partizipien (PPA, PPP, PFA) und zum AcI
+- Partizipientabellen: Ablativ Singular des PPA auf -e, Hinweis auf -i als Eigenschaftswort
 
 ## 1.2.0 – 17.12.2026
 

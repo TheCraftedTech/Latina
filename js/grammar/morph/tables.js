@@ -125,6 +125,25 @@ export function participleParts(result) {
   return list;
 }
 
+/**
+ * Alle Formen eines Partizips. Beim PPA steht im Ablativ Singular -e (puella ridente), wie es
+ * das Partizip im Satz braucht; als Eigenschaftswort gebraucht, endet er auf -i.
+ */
+export function participleForms({ id, pp }) {
+  const forms = declineAdjectiveForms(pp);
+  if (id !== 'ppa') return forms;
+  const result = { ...forms };
+  for (const g of ['m', 'f', 'n']) {
+    const sg = [...forms[g].sg];
+    const cell = [...sg[4]];
+    const last = cell.findLastIndex((part) => part.endsWith('i'));
+    cell[last] = `${cell[last].slice(0, -1)}e`;
+    sg[4] = cell;
+    result[g] = { ...forms[g], sg };
+  }
+  return result;
+}
+
 function genderTables(forms, title) {
   return ['sg', 'pl']
     .filter((number) => ['m', 'f', 'n'].some((g) => forms[g][number].some(Boolean)))
@@ -138,7 +157,11 @@ function genderTables(forms, title) {
 
 function verbSections(result) {
   const { forms, deponent } = result;
-  const participles = participleParts(result).flatMap((p) => genderTables(declineAdjectiveForms(p.pp), p.title));
+  const participles = participleParts(result).flatMap((p) => {
+    const tables = genderTables(participleForms(p), p.title);
+    if (p.id === 'ppa') tables[0].subtitle = 'Ablativ Singular: als Partizip auf -e, als Eigenschaftswort auf -i';
+    return tables;
+  });
   return [
     moodSection(forms, 'ind', 'indikativ', 'Indikativ', [
       [['praesens', 'imperfekt', 'futur1'], 'Präsensstamm'],

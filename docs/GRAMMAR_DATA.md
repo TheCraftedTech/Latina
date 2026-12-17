@@ -134,3 +134,15 @@ node tools/check_meanings.mjs <dewikt-latein.jsonl> --list
 
 Von 1580 Bedeutungen: 1167 bestätigt, 64 mit anderem Wortlaut (von Hand angesehen), 349 nicht im
 deutschen Wiktionary. Das ersetzt keine Prüfung durch eine Lehrkraft.
+
+## Partizipien und AcI
+
+Die Partizipien werden nicht gespeichert, sondern aus den Stammformen gebildet
+(`js/grammar/morph`). In den Übungen gibt es das PPP nur bei Verben aus
+`tools/vocab/passive-verbs.txt`, das PFA nur bei Verben mit Supinum. Beim PPA steht im Ablativ
+Singular -e.
+
+`data/exercises/aci.json` enthält die AcI-Sätze. Je Satz: `parts` (Wort und Rolle: `subj`,
+`praed`, `akk`, `inf`, `obj`, `praedn`, `adv`), `de`, `time` (`gleich` oder `vor`), zwei falsche
+Übersetzungen (`wrong`) und falsche Formen für Akkusativ (`akk`) und Infinitiv (`inf`). Ein neuer
+Satz braucht genau einen Subjektsakkusativ, einen Infinitiv und ein Prädikat; die Tests prüfen das.

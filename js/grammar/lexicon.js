@@ -2,7 +2,7 @@
 import { conjugate, infinitive, principalParts } from './verbs.js';
 import { decline, declineAdjective } from './nouns.js';
 import { lexemeForms, declineAdjectiveForms } from './morph/index.js';
-import { participleParts, TENSE_NAMES } from './morph/tables.js';
+import { participleParts, participleForms, TENSE_NAMES } from './morph/tables.js';
 
 const GENDER_NAMES = { m: 'maskulin', f: 'feminin', n: 'neutrum' };
 const NUMBER_NAMES = { sg: 'Singular', pl: 'Plural' };
@@ -153,7 +153,11 @@ function verbForms(result, add) {
   result.forms.inf?.forEach((cell, i) => cell && add(join(cell), i ? `Infinitiv ${INFINITIVE_NAMES[i]}` : 'Infinitiv'));
   result.forms.gerund?.forEach((cell, i) => cell && add(join(cell), `Gerundium ${FULL_CASE_NAMES[i + 1]}`));
   result.forms.supine?.forEach((cell) => cell && add(join(cell), 'Supinum'));
-  for (const participle of participleParts(result)) genderedForms(declineAdjectiveForms(participle.pp), add, `${participle.title}:`);
+  for (const participle of participleParts(result)) {
+    genderedForms(participleForms(participle), add, `${participle.title}:`);
+    if (participle.id !== 'ppa') continue;
+    add(join(declineAdjectiveForms(participle.pp).m.sg[4]), `${participle.title}: Ablativ Singular als Eigenschaftswort`);
+  }
 }
 
 /** Ruft add(Form, Bestimmung) für jede Form eines Eintrags auf. */

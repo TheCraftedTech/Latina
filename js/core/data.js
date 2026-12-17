@@ -9,6 +9,7 @@ export const DATA_FILES = {
   pronouns: 'data/pronouns/pronouns.json',
   vocabulary: 'data/vocabulary/words.json',
   sentences: 'data/exercises/sentences.json',
+  aci: 'data/exercises/aci.json',
   topics: 'data/grammar/topics.json',
   pdfs: 'data/exercises/pdfs.json',
   // Zusätzliche Übungswörter, erzeugt von tools/derive_practice_words.mjs.

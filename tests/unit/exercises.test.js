@@ -4,6 +4,7 @@ import { loadTestData } from './helpers.js';
 import { TOPICS, TYPES } from '../../js/exercises/catalog.js';
 import { buildSession, resolveSelection, solutionText, spreadSolutions, GENERATORS } from '../../js/exercises/session.js';
 import { createRandom } from '../../js/core/random.js';
+import { participlesOf, participleMeaning } from '../../js/exercises/generators/participles.js';
 import { createStore, STORAGE_KEY } from '../../js/core/storage.js';
 import { analyzeNounForm } from '../../js/grammar/nouns.js';
 
@@ -184,4 +185,34 @@ test('mit dem großen Wortschatz entstehen für jedes Thema gültige Aufgaben', 
     }
   }
   assert.ok(fromExtra > 0, 'keine Zusatzwörter verwendet');
+});
+
+test('Partizipien: Formen und Bedeutungen, PPA-Ablativ auf -e', () => {
+  const amare = participlesOf(data, data.verbs.find((v) => v.id === 'amare'));
+  assert.equal(amare.ppa.forms.m.sg[4], 'amante');
+  assert.equal(amare.ppp.forms.f.sg[3], 'amatam');
+  assert.equal(amare.pfa.nom, 'amaturus');
+  const venire = data.verbs.find((v) => v.id === 'venire');
+  assert.equal(participlesOf(data, venire).ppp, undefined);
+  assert.equal(participleMeaning(venire, 'ppa'), 'kommend');
+});
+
+test('AcI-Sätze: jeder hat Subjektsakkusativ, Infinitiv und falsche Antworten', () => {
+  for (const sentence of data.aci.sentences) {
+    const roles = sentence.parts.map((p) => p.role);
+    for (const role of ['akk', 'inf', 'praed']) assert.equal(roles.filter((r) => r === role).length, 1, sentence.de);
+    assert.ok(!sentence.wrong.includes(sentence.de), sentence.de);
+    for (const role of ['akk', 'inf']) {
+      assert.ok(!sentence[role].includes(sentence.parts.find((p) => p.role === role).text), sentence.de);
+    }
+    const perfect = /isse$/.test(sentence.parts.find((p) => p.role === 'inf').text) && !/esse$/.test(sentence.parts.find((p) => p.role === 'inf').text);
+    assert.equal(sentence.time === 'vor', perfect, sentence.de);
+  }
+});
+
+test('„Alles gemischt“ bleibt ohne Partizipien und AcI', () => {
+  for (let seed = 1; seed <= 40; seed += 1) {
+    const questions = buildSession({ topic: 'alles', type: 'mixed', count: 20 }, data, SETTINGS[1], createRandom(seed));
+    assert.ok(questions.every((q) => q.topic !== 'partizipien' && q.topic !== 'aci'));
+  }
 });

@@ -2,6 +2,8 @@
 import * as verbs from './generators/verbs.js';
 import * as nominal from './generators/nominal.js';
 import * as syntax from './generators/syntax.js';
+import * as participles from './generators/participles.js';
+import * as infinitives from './generators/aci.js';
 import { TOPICS, MIXED, topicById } from './catalog.js';
 import { practiceData } from '../core/data.js';
 
@@ -16,7 +18,9 @@ export const GENERATORS = {
   adjektive: nominal.adjektive,
   praepositionen: syntax.praepositionen,
   wortarten: syntax.wortarten,
-  satzglieder: syntax.satzglieder
+  satzglieder: syntax.satzglieder,
+  partizipien: participles.partizipien,
+  aci: infinitives.aci
 };
 
 const TABLE_TYPES = new Set(['table', 'errors', 'build']);
@@ -142,7 +146,7 @@ export function buildSession({ topic: topicId, type: wanted, count }, data, sett
     for (let attempt = 0; attempt < 60; attempt += 1) {
       const candidates =
         topic.id === 'alles'
-          ? TOPICS.filter((t) => t.id !== 'alles' && t.types.includes(questionType)).map((t) => t.id)
+          ? TOPICS.filter((t) => t.id !== 'alles' && !t.advanced && t.types.includes(questionType)).map((t) => t.id)
           : [topic.id];
       const source = rng.pick(candidates);
       const question = generate(source, questionType, ctx);

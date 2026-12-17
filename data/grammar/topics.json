@@ -72,6 +72,24 @@
     ]
   },
   {
+    "id": "partizipien",
+    "title": "Partizipien",
+    "summary": "PPA, PPP und PFA erkennen, bilden und übersetzen.",
+    "practice": "partizipien",
+    "blocks": [
+      {"type": "p", "text": "Ein Partizip kommt von einem Verb und wird wie ein Adjektiv dekliniert. Es richtet sich in Kasus, Numerus und Genus nach seinem Bezugswort."},
+      {"type": "table", "columns": ["Kennzeichen", "Beispiel", "Bedeutung", "Zeitverhältnis"], "rows": [{"label": "Partizip Präsens Aktiv", "cells": ["-ns, -ntis", "vocans, vocantis", "rufend", "gleichzeitig"]}, {"label": "Partizip Perfekt Passiv", "cells": ["-tus oder -sus, -a, -um", "vocatus, vocata, vocatum", "gerufen", "vorzeitig"]}, {"label": "Partizip Futur Aktiv", "cells": ["-urus, -a, -um", "vocaturus, vocatura, vocaturum", "im Begriff zu rufen", "nachzeitig"]}]},
+      {"type": "h", "text": "PPA bilden"},
+      {"type": "table", "columns": ["Infinitiv", "PPA", "Genitiv"], "rows": [{"label": "a-Konjugation", "cells": ["amare", "amans", "amantis"]}, {"label": "e-Konjugation", "cells": ["monere", "monens", "monentis"]}, {"label": "konsonantisch", "cells": ["regere", "regens", "regentis"]}, {"label": "i-Konjugation", "cells": ["audire", "audiens", "audientis"]}, {"label": "gemischt", "cells": ["capere", "capiens", "capientis"]}]},
+      {"type": "p", "text": "Das PPA wird nach der 3. Deklination gebeugt. Im Ablativ Singular endet es als Partizip auf -e (puella ridente), als Eigenschaftswort auf -i."},
+      {"type": "h", "text": "PPP und PFA bilden"},
+      {"type": "p", "text": "Beide kommen vom Supinstamm: vocat-um → vocatus und vocaturus, miss-um → missus und missurus. Sie werden wie bonus, bona, bonum dekliniert."},
+      {"type": "h", "text": "Übersetzen"},
+      {"type": "examples", "items": [{"la": "Puella ridens venit.", "de": "Das Mädchen kommt lachend. / Das Mädchen, das lacht, kommt."}, {"la": "Servus a domino vocatus venit.", "de": "Der vom Herrn gerufene Sklave kommt. / Weil der Sklave vom Herrn gerufen worden ist, kommt er."}]},
+      {"type": "tip", "text": "PPA passiert gerade, PPP ist schon passiert, PFA kommt erst noch."}
+    ]
+  },
+  {
     "id": "deklinationen",
     "title": "Deklinationen",
     "summary": "So verändern sich Nomen: a-, o-, konsonantische, u- und e-Deklination.",
@@ -163,6 +181,24 @@
       {"type":"h","text":"So gehst du vor"},
       {"type":"list","ordered":true,"items":["Suche das Prädikat (die Verbform). Seine Endung nennt die Person.","Frage „Wer oder was?“ und finde das Subjekt im Nominativ. Fehlt es, steckt es in der Endung.","Frage nach den Objekten: „Wen oder was?“, „Wem?“.","Ordne die übrigen Angaben zu: Attribute und Adverbiale."]},
       {"type":"examples","items":[{"la":"Mercator feminae donum dat.","de":"Der Kaufmann (Subjekt) gibt (Prädikat) der Frau (Dativobjekt) ein Geschenk (Akkusativobjekt)."},{"la":"Sedet.","de":"Er (sie, es) sitzt. Das Subjekt steckt in der Endung -t."}]}
+    ]
+  },
+  {
+    "id": "aci",
+    "title": "AcI: Akkusativ mit Infinitiv",
+    "summary": "Der Akkusativ mit Infinitiv und sein „dass“-Satz.",
+    "practice": "aci",
+    "blocks": [
+      {"type": "p", "text": "Nach Verben des Sehens, Hörens, Sagens, Denkens und Fühlens steht oft ein Akkusativ zusammen mit einem Infinitiv. Im Deutschen wird daraus meist ein „dass“-Satz."},
+      {"type": "table", "columns": ["im AcI", "im „dass“-Satz"], "rows": [{"label": "Akkusativ", "cells": ["filium", "Subjekt: der Sohn"]}, {"label": "Infinitiv", "cells": ["laborare", "Prädikat: arbeitet"]}]},
+      {"type": "examples", "items": [{"la": "Pater filium laborare videt.", "de": "Der Vater sieht, dass der Sohn arbeitet."}]},
+      {"type": "h", "text": "Häufige Auslöser"},
+      {"type": "table", "columns": ["Verben"], "rows": [{"label": "wahrnehmen", "cells": ["videre, audire, sentire"]}, {"label": "sagen", "cells": ["dicere, narrare, nuntiare"]}, {"label": "denken und wissen", "cells": ["putare, scire"]}, {"label": "fühlen", "cells": ["gaudere"]}, {"label": "befehlen", "cells": ["iubere"]}]},
+      {"type": "h", "text": "So gehst du vor"},
+      {"type": "list", "ordered": true, "items": ["Übersetze zuerst das Prädikat des Hauptsatzes (videt).", "Suche den Infinitiv und den Akkusativ, der die Handlung ausführt.", "Beginne den „dass“-Satz: Der Akkusativ wird Subjekt, der Infinitiv Prädikat.", "Gibt es einen zweiten Akkusativ, ist er meist das Objekt: Marcus amicum epistulam scribere videt."]},
+      {"type": "h", "text": "Zeitverhältnis"},
+      {"type": "examples", "items": [{"la": "Nuntius Romanos vincere narrat.", "de": "Der Bote erzählt, dass die Römer siegen. (Infinitiv Präsens: gleichzeitig)"}, {"la": "Nuntius Romanos vicisse narrat.", "de": "Der Bote erzählt, dass die Römer gesiegt haben. (Infinitiv Perfekt: vorzeitig)"}]},
+      {"type": "tip", "text": "Nach Sehen, Hören, Sagen, Meinen steht Akkusativ mit Infinitiv – und deutsch heißt es „dass“."}
     ]
   },
   {

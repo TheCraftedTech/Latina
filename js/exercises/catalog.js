@@ -26,6 +26,9 @@ export const TOPICS = [
   { id: 'praepositionen', title: 'Präpositionen', types: ['mc', 'assign', 'connect', 'cloze'] },
   { id: 'wortarten', title: 'Wortarten', types: ['mc', 'assign'] },
   { id: 'satzglieder', title: 'Satzglieder', types: ['mc', 'assign', 'connect'] },
+  // „advanced“: späterer Stoff, gehört nicht zu „Alles gemischt“.
+  { id: 'partizipien', title: 'Partizipien', types: ['mc', 'assign', 'connect', 'cloze', 'table', 'errors', 'build'], advanced: true },
+  { id: 'aci', title: 'AcI', types: ['mc', 'assign', 'connect', 'cloze'], advanced: true },
   { id: 'alles', title: 'Alles gemischt', types: ['mc', 'assign', 'connect', 'cloze', 'table', 'errors', 'build'] }
 ];
 
