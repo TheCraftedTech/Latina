@@ -1,6 +1,7 @@
 // Unterricht: Thema, Übungsart, Anzahl – Start. Alles vorausgewählt.
 import { h, clear, chipGroup } from '../ui/dom.js';
 import { pageHead } from '../ui/page.js';
+import { topicChips } from '../ui/topic-chips.js';
 import { icon } from '../ui/icons.js';
 import { TOPICS, TYPES, MIXED, COUNTS, defaultCount, typeName, topicName } from '../exercises/catalog.js';
 import { resolveSelection } from '../exercises/session.js';
@@ -57,10 +58,9 @@ export function render({ data, store, navigate }, { query }) {
     summary.textContent = `${topicName(state.topic)} · ${typeName(state.type)} · ${count()} Fragen`;
   }
 
-  const topicField = chipGroup({
+  const topicField = topicChips({
     label: 'Thema',
-    className: 'topic-grid',
-    options: TOPICS.map((t) => ({ value: t.id, label: t.title })),
+    topics: TOPICS,
     selected: state.topic,
     onChange: (value) => {
       state.topic = value;

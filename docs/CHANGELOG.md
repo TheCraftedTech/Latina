@@ -6,6 +6,8 @@
 - Übungen zu ire, ferre, velle, nolle, malle und zu Deponentien
 - i-Stämme und gemischte Deklination als zuschaltbare Deklination (14 Nomen)
 - Thema „Fragewörter“: quis, quid und die übrigen, 20 feste Fragesätze
+- Participium coniunctum und Ablativus absolutus: 16 feste Sätze und eine Erklärseite
+- Späterer Stoff steht in der Themenwahl hinter „Mehr Themen“
 
 ## 1.3.0 – 17.12.2026
 

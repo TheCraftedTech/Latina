@@ -6,6 +6,7 @@ import * as participles from './generators/participles.js';
 import * as infinitives from './generators/aci.js';
 import * as words from './generators/vocabulary.js';
 import * as pronouns from './generators/pronouns.js';
+import * as participial from './generators/constructions.js';
 import * as asking from './generators/questions.js';
 import { TOPICS, MIXED, topicById } from './catalog.js';
 import { practiceData } from '../core/data.js';
@@ -28,6 +29,7 @@ export const GENERATORS = {
   aci: infinitives.aci,
   vokabeln: words.vocabulary,
   relativ: pronouns.relativ,
+  pcabl: participial.constructions,
   fragen: asking.fragen,
   demonstrativ: pronouns.demonstrativ
 };

@@ -143,6 +143,8 @@ fieldset.step legend {
   margin-bottom: var(--space-2);
 }
 .topic-grid { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.topic-grid:not(.show-advanced) .is-advanced { display: none; }
+.topic-grid .more-topics { border-style: dashed; }
 .topic-grid .chip { border-radius: var(--radius); justify-content: flex-start; text-align: left; line-height: 1.25; padding-inline: 0.75rem; }
 
 details.advanced { margin-bottom: var(--space-4); }

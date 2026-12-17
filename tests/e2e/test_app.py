@@ -382,6 +382,17 @@ class AppTest(unittest.TestCase):
         expect(page.locator("#picker-names")).to_have_value("Anna\nBen")
         self.assertEqual(self.errors, [])
 
+    def test_more_topics(self):
+        page = self.open("#/unterricht")
+        chip = page.get_by_role("button", name="PC und Abl. abs.")
+        expect(chip).to_be_hidden()
+        page.click(".more-topics")
+        chip.click()
+        expect(page.locator(".start-bar p")).to_contain_text("PC und Abl. abs.")
+        self.goto(page, "#/unterricht?thema=deponentien")
+        expect(page.get_by_role("button", name="Deponentien")).to_be_visible()
+        self.assertEqual(self.errors, [])
+
     def test_offline_switch(self):
         page = self.open("#/hilfe/offline", workers="allow", clock=False)
         state = page.locator("#offline-state")

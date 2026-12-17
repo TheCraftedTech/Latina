@@ -19,7 +19,7 @@ const DIRECTORY = [
     ['fortschritt', 'Fortschritt', 'Was auf diesem Gerät schon geübt wurde']
   ]],
   ['Nachschlagen', [
-    ['grammatik', 'Grammatik', 'Erklärungen und Tabellen in fünfzehn Kapiteln'],
+    ['grammatik', 'Grammatik', 'Erklärungen und Tabellen in sechzehn Kapiteln'],
     ['woerter', 'Wörter', 'Jede Form bestimmen, jedes Wort beugen'],
     ['grammatik/merksaetze', 'Merksprüche', 'Reime und Eselsbrücken']
   ]]

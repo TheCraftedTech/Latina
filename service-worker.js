@@ -2,7 +2,7 @@
 // Die Liste zwischen den Markierungen schreibt tools/build_precache.py – nach jeder Änderung ausführen.
 
 /* precache:start */
-const VERSION = '5d2fe8c0a9d9';
+const VERSION = 'b75b10bb2925';
 const FILES = [
   "index.html",
   "offline.html",
@@ -40,6 +40,7 @@ const FILES = [
   "js/core/storage.js",
   "js/exercises/catalog.js",
   "js/exercises/generators/aci.js",
+  "js/exercises/generators/constructions.js",
   "js/exercises/generators/nominal.js",
   "js/exercises/generators/participles.js",
   "js/exercises/generators/pronouns.js",
@@ -75,6 +76,7 @@ const FILES = [
   "js/ui/lesson-notice.js",
   "js/ui/page.js",
   "js/ui/table.js",
+  "js/ui/topic-chips.js",
   "js/views/board/detective.js",
   "js/views/board/frame.js",
   "js/views/board/picker.js",
@@ -98,6 +100,7 @@ const FILES = [
   "data/adjectives/adjectives.json",
   "data/dictionary/words.json",
   "data/exercises/aci.json",
+  "data/exercises/participial.json",
   "data/exercises/pdfs.json",
   "data/exercises/questions.json",
   "data/exercises/relative.json",

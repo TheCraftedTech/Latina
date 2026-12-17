@@ -3,6 +3,7 @@ import { h, clear, chipGroup } from '../../ui/dom.js';
 import { icon } from '../../ui/icons.js';
 import { renderQuestion } from '../../exercises/ui/render.js';
 import { quizBoard, quizMove, quizTopics, leaders, MAX_CATEGORIES } from '../../games/board.js';
+import { topicChips } from '../../ui/topic-chips.js';
 import { frame, playing } from './frame.js';
 
 export const TEAM_NAMES = ['Romulus', 'Remus', 'Minerva', 'Mars'];
@@ -25,11 +26,10 @@ export function render({ data, store }) {
     clear(
       stage,
       h('h2', {}, 'Themen (bis zu fünf)'),
-      chipGroup({
+      topicChips({
         label: 'Themen',
-        className: 'topic-grid',
         multiple: true,
-        options: quizTopics().map((t) => ({ value: t.id, label: t.title })),
+        topics: quizTopics(),
         selected: categories,
         onChange: (value) => { categories = value; check(); }
       }),

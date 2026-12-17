@@ -12,6 +12,7 @@ export const DATA_FILES = {
   sentences: 'data/exercises/sentences.json',
   aci: 'data/exercises/aci.json',
   relative: 'data/exercises/relative.json',
+  participial: 'data/exercises/participial.json',
   questions: 'data/exercises/questions.json',
   topics: 'data/grammar/topics.json',
   pdfs: 'data/exercises/pdfs.json',

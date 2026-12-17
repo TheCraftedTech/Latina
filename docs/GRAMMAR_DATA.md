@@ -17,6 +17,7 @@ Regeln in `js/grammar/`.
 | `vocabulary/words.json` | Präpositionen, Wortarten |
 | `exercises/sentences.json` | Sätze mit ausgezeichneten Satzgliedern |
 | `exercises/questions.json` | Fragewörter und Fragesätze mit Antwort |
+| `exercises/participial.json` | Sätze mit PC und Ablativus absolutus samt Übersetzungen |
 | `grammar/topics.json` | Texte und Tabellen der Grammatikseiten, Merksprüche |
 
 `verbs/verbs-extra.json`, `nouns/nouns-extra.json` und `adjectives/adjectives-extra.json`

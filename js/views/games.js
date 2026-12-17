@@ -8,6 +8,7 @@ import { TOPICS } from '../exercises/catalog.js';
 import { buildSession } from '../exercises/session.js';
 import { renderQuestion } from '../exercises/ui/render.js';
 import { memoryPairs, rollForm, tugMove, PAIR_KINDS, TUG_GOAL } from '../games/logic.js';
+import { topicChips } from '../ui/topic-chips.js';
 import { frame } from './board/frame.js';
 import * as quizwall from './board/quizwall.js';
 import * as detective from './board/detective.js';
@@ -47,10 +48,9 @@ function tug({ data, store }) {
     clear(
       stage,
       h('h2', {}, 'Worum geht es?'),
-      chipGroup({
+      topicChips({
         label: 'Thema',
-        className: 'topic-grid',
-        options: TOPICS.filter((t) => t.types.includes('mc')).map((t) => ({ value: t.id, label: t.title })),
+        topics: TOPICS.filter((t) => t.types.includes('mc')),
         selected: topic,
         onChange: (value) => { topic = value; }
       }),

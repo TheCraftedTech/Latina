@@ -216,6 +216,139 @@
     ]
   },
   {
+    "id": "pcabl",
+    "title": "PC und Ablativus absolutus",
+    "summary": "Zwei Konstruktionen mit Partizip und wie man sie übersetzt.",
+    "practice": "pcabl",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Ein Partizip kann im Lateinischen einen ganzen Nebensatz ersetzen. Frage zuerst: Zu welchem Wort gehört das Partizip, und wird dieses Wort im Satz sonst gebraucht?"
+      },
+      {
+        "type": "table",
+        "columns": [
+          "Participium coniunctum",
+          "Ablativus absolutus"
+        ],
+        "rows": [
+          {
+            "label": "Bezugswort",
+            "cells": [
+              "ist selbst Satzglied (Subjekt, Objekt …)",
+              "gehört zu keinem anderen Satzglied"
+            ]
+          },
+          {
+            "label": "Kasus",
+            "cells": [
+              "wie das Bezugswort (KNG)",
+              "Bezugswort und Partizip im Ablativ"
+            ]
+          },
+          {
+            "label": "Beispiel",
+            "cells": [
+              "Servus vocatus properat.",
+              "Urbe capta milites gaudent."
+            ]
+          }
+        ]
+      },
+      {
+        "type": "h",
+        "text": "Zeitverhältnis"
+      },
+      {
+        "type": "examples",
+        "items": [
+          {
+            "la": "Domino dormiente servi rident.",
+            "de": "Während der Herr schläft, lachen die Sklaven. (PPA: gleichzeitig)"
+          },
+          {
+            "la": "Signo dato equi currunt.",
+            "de": "Nachdem das Zeichen gegeben worden ist, laufen die Pferde. (PPP: vorzeitig)"
+          }
+        ]
+      },
+      {
+        "type": "h",
+        "text": "Vier Wege ins Deutsche"
+      },
+      {
+        "type": "table",
+        "columns": [
+          "Beispiel: Puella in horto sedens cantat."
+        ],
+        "rows": [
+          {
+            "label": "wörtlich",
+            "cells": [
+              "Das im Garten sitzende Mädchen singt."
+            ]
+          },
+          {
+            "label": "Relativsatz (nur PC)",
+            "cells": [
+              "Das Mädchen, das im Garten sitzt, singt."
+            ]
+          },
+          {
+            "label": "Nebensatz",
+            "cells": [
+              "Das Mädchen singt, während es im Garten sitzt."
+            ]
+          },
+          {
+            "label": "Beiordnung",
+            "cells": [
+              "Das Mädchen sitzt im Garten und singt."
+            ]
+          }
+        ]
+      },
+      {
+        "type": "h",
+        "text": "Welches Wörtchen passt?"
+      },
+      {
+        "type": "table",
+        "columns": [
+          "gleichzeitig (PPA)",
+          "vorzeitig (PPP)"
+        ],
+        "rows": [
+          {
+            "label": "Zeit",
+            "cells": [
+              "während",
+              "nachdem"
+            ]
+          },
+          {
+            "label": "Grund",
+            "cells": [
+              "weil",
+              "weil"
+            ]
+          },
+          {
+            "label": "Gegensatz",
+            "cells": [
+              "obwohl",
+              "obwohl"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "tip",
+        "text": "Partizip allein im Ablativ mit seinem Wort: erst „nachdem“ oder „während“ probieren, dann „weil“ und „obwohl“."
+      }
+    ]
+  },
+  {
     "id": "merksaetze",
     "title": "Merksprüche und Eselsbrücken",
     "summary": "Kurze Reime und Regeln zum Behalten.",

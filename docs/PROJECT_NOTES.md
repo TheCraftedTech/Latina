@@ -7,7 +7,7 @@ Stand: 17.12.2026
 - Sieben Übungsarten (A–G) für die Themen Personalendungen, Konjugationen, esse/posse,
   Deklinationen, Kasus, Pronomen, hic, Adjektive, Präpositionen, Wortarten, Satzglieder,
   Partizipien, AcI, Relativsätze, ille/iste/ipse/idem, Vokabeln, ire/ferre/velle/nolle/malle,
-  Deponentien, Fragewörter. Unregelmäßige Verben, Deponentien, Partizipien, AcI, Relativsätze und die
+  Deponentien, Fragewörter, PC und Ablativus absolutus. Unregelmäßige Verben, Deponentien, Partizipien, AcI, Relativsätze und die
   Demonstrativpronomen fehlen als späterer Stoff in „Alles gemischt“.
 - Thema „Vokabeln“: Karten der aktiven Lektion (ab 4 mit Bedeutung), sonst der Übungswortschatz.
 - Partizipien: Formen aus der Formen-Maschine; Passivpartizip nur bei Verben mit Passiv.
@@ -19,7 +19,7 @@ Stand: 17.12.2026
   Passiv nur bei Verben aus `tools/vocab/passive-verbs.txt`; Konjunktiv wird bestimmt und gebildet,
   nicht übersetzt.
 - Wortschatz wählbar: Grundwortschatz (78 Wörter) oder groß (913 Verben, Nomen, Adjektive).
-- Grammatik: fünfzehn Themen, Merksprüche.
+- Grammatik: sechzehn Themen, Merksprüche.
 - Wörter: ein Eingabefeld für irgendeine Form; vollständige Tabellen sofort darunter. Gesuchte
   Form markiert, Adresse enthält die Suche (teilbar).
 - Großes Formenverzeichnis mit 41 050 Wörtern (`data/lexicon/lexicon.txt`, 1,5 MB, erst beim
