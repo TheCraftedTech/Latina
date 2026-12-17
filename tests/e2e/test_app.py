@@ -478,6 +478,22 @@ class AppTest(unittest.TestCase):
         self.assertEqual(page.evaluate("document.documentElement.scrollWidth - window.innerWidth"), 0)
         self.assertEqual(self.errors, [])
 
+    def test_copy_without_clipboard_api(self):
+        # So verhält sich der Browser, wenn die Seite ohne „https“ über eine IP-Adresse läuft.
+        page = self.open("#/spiele")
+        page.evaluate("""() => {
+            Object.defineProperty(Navigator.prototype, 'clipboard', { get: () => undefined, configurable: true });
+            document.addEventListener('copy', () => {
+                const field = document.activeElement;
+                window.copied = field.value.slice(field.selectionStart, field.selectionEnd);
+            });
+        }""")
+        page.get_by_role("button", name="Link kopieren").click()
+        expect(page.locator(".share-toast")).to_have_text("Link kopiert.")
+        self.assertEqual(page.evaluate("window.copied"), page.url)
+        self.assertEqual(page.locator("textarea").count(), 0)
+        self.assertEqual(self.errors, [])
+
     def test_offline_switch(self):
         page = self.open("#/hilfe/offline", workers="allow", clock=False)
         state = page.locator("#offline-state")

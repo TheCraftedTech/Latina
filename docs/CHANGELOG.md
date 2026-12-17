@@ -6,6 +6,7 @@
 - Lizenz festgelegt: MIT für den Code, CC BY-SA 4.0 für Daten und Texte
 - README für die GitHub-Seite neu aufgebaut, neue Screenshots
 - Für Suchmaschinen: Sitemap, strukturierte Daten, bessere Beschreibung und Starttext
+- Korrigiert: „Link kopieren“ funktioniert auch ohne „https“ (z. B. über die IP-Adresse im WLAN)
 - Korrigiert: „Fortschritt löschen“ löschte auch die gespeicherten Lektionen
 - Korrigiert: Auf der Seite „Lernspiele“ standen Aufzählungspunkte neben den Karten statt eines
   Kartenrasters

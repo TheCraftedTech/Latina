@@ -2,13 +2,39 @@
 import { h } from './dom.js';
 import { icon } from './icons.js';
 
-async function copy(text) {
+/** Älterer Weg über eine Textauswahl; geht auch ohne „https“, etwa im Schulnetz über die IP-Adresse. */
+function copySelection(text) {
+  const focused = document.activeElement;
+  const field = h('textarea', { 'aria-hidden': 'true', style: 'position: fixed; top: 0; left: 0; opacity: 0; font-size: 16px' });
+  field.value = text;
+  // Nur lesen: So öffnet sich auf iPad und iPhone keine Tastatur.
+  field.readOnly = true;
+  document.body.append(field);
+  field.focus({ preventScroll: true });
+  field.select();
+  field.setSelectionRange(0, text.length);
+  let copied = false;
   try {
-    await navigator.clipboard.writeText(text);
-    return true;
+    copied = document.execCommand('copy');
   } catch {
-    return false;
+    // Dann zeigt die Meldung den Link zum Abschreiben.
   }
+  field.remove();
+  focused?.focus({ preventScroll: true });
+  return copied;
+}
+
+async function copy(text) {
+  // Die Zwischenablage-Schnittstelle gibt es nur über „https“ und auf „localhost“.
+  if (navigator.clipboard) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Gesperrt: noch den zweiten Weg versuchen.
+    }
+  }
+  return copySelection(text);
 }
 
 function notify(message) {
