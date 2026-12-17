@@ -178,7 +178,7 @@ Die Partizipien werden nicht gespeichert, sondern aus den Stammformen gebildet
 Singular -e.
 
 `data/exercises/aci.json` enthält die AcI-Sätze. Je Satz: `parts` (Wort und Rolle: `subj`,
-`praed`, `akk`, `inf`, `obj`, `praedn`, `adv`), `de`, `time` (`gleich` oder `vor`), zwei falsche
+`praed`, `akk`, `inf`, `obj`, `praedn`, `adv`), `de`, `time` (`vor`, `gleich` oder `nach`), zwei falsche
 Übersetzungen (`wrong`) und falsche Formen für Akkusativ (`akk`) und Infinitiv (`inf`). Ein neuer
 Satz braucht genau einen Subjektsakkusativ, einen Infinitiv und ein Prädikat; die Tests prüfen das.
 

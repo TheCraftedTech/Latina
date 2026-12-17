@@ -11,7 +11,7 @@ Stand: 17.12.2026
   Demonstrativpronomen fehlen als späterer Stoff in „Alles gemischt“.
 - Thema „Vokabeln“: Karten der aktiven Lektion (ab 4 mit Bedeutung), sonst der Übungswortschatz.
 - Partizipien: Formen aus der Formen-Maschine; Passivpartizip nur bei Verben mit Passiv.
-  AcI: 20 Sätze in `data/exercises/aci.json` mit falschen Antworten zu jedem Satz.
+  AcI: 26 Sätze (vor-, gleich- und nachzeitig) in `data/exercises/aci.json` mit falschen Antworten zu jedem Satz.
   Nicht jedes Thema bietet jede Art an; „Gemischt“ geht immer.
 - Unterrichtsmodus mit Fortschrittsleiste, Rückmeldung, Ergebnis, Wiederholen der Fehler,
   Vollbild, großer Schrift.
@@ -53,7 +53,6 @@ Stand: 17.12.2026
 
 ## Was noch fehlt
 
-- Der Infinitiv Futur im AcI wird nicht geübt.
 - Verbformen-Spiel „Paare finden“ fragt nur den Indikativ ab (Aktiv und Passiv), die Sortierkisten
   „Zeitformen“ nur Indikativ Aktiv.
 - Die Übungen nutzen für den großen Wortschatz nur Wörter, deren Formen die einfachen

@@ -6,6 +6,7 @@
 - Zwei neue Übungsthemen: „Unregelmäßige Formen“ (auch für ein einzelnes Wort, „Dazu üben“) und
   „Stammformen“, beide auch für Arbeitsblätter
 - Korrigiert: Verbinden-Aufgaben auf Arbeitsblättern standen neben statt unter der Aufgabe
+- AcI mit Infinitiv Futur: sechs Sätze zur Nachzeitigkeit, ergänzte Erklärseite
 
 ## 1.6.0 – 17.12.2026
 

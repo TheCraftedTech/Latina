@@ -207,11 +207,12 @@
       {"type": "table", "columns": ["im AcI", "im „dass“-Satz"], "rows": [{"label": "Akkusativ", "cells": ["filium", "Subjekt: der Sohn"]}, {"label": "Infinitiv", "cells": ["laborare", "Prädikat: arbeitet"]}]},
       {"type": "examples", "items": [{"la": "Pater filium laborare videt.", "de": "Der Vater sieht, dass der Sohn arbeitet."}]},
       {"type": "h", "text": "Häufige Auslöser"},
-      {"type": "table", "columns": ["Verben"], "rows": [{"label": "wahrnehmen", "cells": ["videre, audire, sentire"]}, {"label": "sagen", "cells": ["dicere, narrare, nuntiare"]}, {"label": "denken und wissen", "cells": ["putare, scire"]}, {"label": "fühlen", "cells": ["gaudere"]}, {"label": "befehlen", "cells": ["iubere"]}]},
+      {"type": "table", "columns": ["Verben"], "rows": [{"label": "wahrnehmen", "cells": ["videre, audire, sentire"]}, {"label": "sagen", "cells": ["dicere, narrare, nuntiare"]}, {"label": "denken, wissen, hoffen", "cells": ["putare, scire, sperare"]}, {"label": "fühlen", "cells": ["gaudere"]}, {"label": "befehlen", "cells": ["iubere"]}]},
       {"type": "h", "text": "So gehst du vor"},
       {"type": "list", "ordered": true, "items": ["Übersetze zuerst das Prädikat des Hauptsatzes (videt).", "Suche den Infinitiv und den Akkusativ, der die Handlung ausführt.", "Beginne den „dass“-Satz: Der Akkusativ wird Subjekt, der Infinitiv Prädikat.", "Gibt es einen zweiten Akkusativ, ist er meist das Objekt: Marcus amicum epistulam scribere videt."]},
       {"type": "h", "text": "Zeitverhältnis"},
-      {"type": "examples", "items": [{"la": "Nuntius Romanos vincere narrat.", "de": "Der Bote erzählt, dass die Römer siegen. (Infinitiv Präsens: gleichzeitig)"}, {"la": "Nuntius Romanos vicisse narrat.", "de": "Der Bote erzählt, dass die Römer gesiegt haben. (Infinitiv Perfekt: vorzeitig)"}]},
+      {"type": "examples", "items": [{"la": "Nuntius Romanos vincere narrat.", "de": "Der Bote erzählt, dass die Römer siegen. (Infinitiv Präsens: gleichzeitig)"}, {"la": "Nuntius Romanos vicisse narrat.", "de": "Der Bote erzählt, dass die Römer gesiegt haben. (Infinitiv Perfekt: vorzeitig)"}, {"la": "Nuntius Romanos victuros esse narrat.", "de": "Der Bote erzählt, dass die Römer siegen werden. (Infinitiv Futur: nachzeitig)"}]},
+      {"type": "p", "text": "Den Infinitiv Futur bilden das Partizip Futur Aktiv und esse. Das Partizip richtet sich nach dem Akkusativ: filium venturum esse, filiam venturam esse, filios venturos esse."},
       {"type": "tip", "text": "Nach Sehen, Hören, Sagen, Meinen steht Akkusativ mit Infinitiv – und deutsch heißt es „dass“."}
     ]
   },

@@ -26,7 +26,7 @@ Dazu kommen Übungen zu den **unregelmäßigen Formen** (alle Wörter der Seite 
 Außerdem gibt es eigene Übungen zu **Participium coniunctum und Ablativus absolutus** (16 feste Sätze mit
 Erklärseite), zu den **Fragewörtern** (quis, quid, ubi, cur …), zu **ire, ferre, velle, nolle, malle**, zu den **i-Stämmen** (civis, urbs, mare; unter Deklinationen zuschalten), zu **Deponentien** (aktiv oder
 passiv übersetzen?), zu **Partizipien** (PPA, PPP, PFA: erkennen, übersetzen, KNG,
-Tabellen) und zum **AcI** (20 feste Sätze: Satzteile bestimmen, ergänzen, übersetzen,
+Tabellen) und zum **AcI** (26 feste Sätze: Satzteile bestimmen, ergänzen, übersetzen,
 Zeitverhältnis). Außerdem **Relativsätze** (21 feste Sätze: Form wählen, Kasus und Bezugswort
 bestimmen) und **ille, iste, ipse, idem**. Dieser spätere Stoff gehört nicht zu „Alles gemischt“.
 

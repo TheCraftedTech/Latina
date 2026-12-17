@@ -11,7 +11,12 @@ export const ROLE_NAMES = {
   adv: 'Adverbiale'
 };
 
-const TIMES = { gleich: 'gleichzeitig', vor: 'vorzeitig' };
+const TIMES = { vor: 'vorzeitig', gleich: 'gleichzeitig', nach: 'nachzeitig' };
+const TIME_REASONS = {
+  vor: 'Infinitiv Perfekt (-isse): vorzeitig.',
+  gleich: 'Infinitiv Präsens: gleichzeitig.',
+  nach: 'Infinitiv Futur (-urum esse): nachzeitig.'
+};
 
 const sentences = (ctx) => ctx.data.aci.sentences;
 export const latinOf = (sentence) => `${sentence.parts.map((p) => p.text).join(' ')}.`;
@@ -44,14 +49,11 @@ export const aci = {
       });
     }
     return fixedChoice({
-      prompt: `Geschieht „${part(sentence, 'inf')}“ gleichzeitig mit dem Hauptsatz oder vorher?`,
+      prompt: `Wann geschieht „${part(sentence, 'inf')}“, vom Hauptsatz aus gesehen?`,
       latin,
       options: Object.values(TIMES),
       correct: TIMES[sentence.time],
-      explanation:
-        sentence.time === 'gleich'
-          ? `Infinitiv Präsens: gleichzeitig. ${sentence.de}`
-          : `Infinitiv Perfekt (-isse): vorzeitig. ${sentence.de}`
+      explanation: `${TIME_REASONS[sentence.time]} ${sentence.de}`
     });
   },
   cloze(ctx) {

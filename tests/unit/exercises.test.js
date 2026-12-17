@@ -207,8 +207,13 @@ test('AcI-Sätze: jeder hat Subjektsakkusativ, Infinitiv und falsche Antworten',
     for (const role of ['akk', 'inf']) {
       assert.ok(!sentence[role].includes(sentence.parts.find((p) => p.role === role).text), sentence.de);
     }
-    const perfect = /isse$/.test(sentence.parts.find((p) => p.role === 'inf').text) && !/esse$/.test(sentence.parts.find((p) => p.role === 'inf').text);
-    assert.equal(sentence.time === 'vor', perfect, sentence.de);
+    // Die Form des Infinitivs verrät das Zeitverhältnis: -urum esse, -isse, sonst Präsens.
+    const inf = sentence.parts.find((p) => p.role === 'inf').text;
+    const akk = sentence.parts.find((p) => p.role === 'akk').text;
+    const time = / esse$/.test(inf) ? 'nach' : /isse$/.test(inf) ? 'vor' : 'gleich';
+    assert.equal(sentence.time, time, sentence.de);
+    // Das PFA richtet sich nach dem Akkusativ.
+    if (time === 'nach') assert.equal(inf.split(' ')[0].slice(-2), akk.endsWith('es') ? 'os' : akk.slice(-2), sentence.de);
   }
 });
 
